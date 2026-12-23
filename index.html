@@ -135,17 +135,7 @@
     gap: 11px;
     min-width: 0;
   }
-  .brand-logo {
-    width: 36px;
-    height: 36px;
-    border-radius: 11px;
-    background: var(--accent);
-    color: #15161e;
-    display: grid;
-    place-items: center;
-    flex-shrink: 0;
-  }
-  .brand-logo svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  /* đã xoá (không còn dùng): .brand-logo */
   .brand-info {
     display: flex;
     flex-direction: column;
@@ -216,8 +206,7 @@
   .btn.sm { padding: 6px 10px; min-height: 30px; font-size: 12px; border-radius: 9px; }
   .btn-purple { background: var(--accent); border-color: var(--accent); color: #15161e; font-weight: 700; }
   .btn-purple:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
-  .btn-blue { background: var(--accent-blue); border-color: var(--accent-blue); color: #0b1424; font-weight: 700; }
-  .btn-blue:hover { background: #7fbfff; border-color: #7fbfff; }
+  /* đã xoá (không còn dùng): .btn-blue */
   .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-sub); }
   .btn-ghost:hover { background: var(--bg-hover); color: var(--text-main); border-color: var(--border-strong); }
   .btn-danger { background: #ef4444; border-color: #ef4444; color: #fff; }
@@ -1887,7 +1876,7 @@
     line-height: 1.34;
   }
   
-  .phone-mockup.preset-zalo:not(.light) .msg-group.right .bubble:not(.media):not(.big) { box-shadow: inset 0 0 0 2px #2f6be0; }
+  .phone-mockup.preset-zalo:not(.light) .msg-group.right .bubble:not(.media):not(.big) { border: 2px solid #2f6be0; } /* dùng border: html2canvas vẽ lỗi bóng inset khi xuất ảnh */
   .phone-mockup.preset-zalo:not(.light) .system-date-notice, .phone-mockup.preset-zalo:not(.light) .stat { background: #222222; color: #ffffff; }
   .phone-mockup.preset-zalo .mn { color: #0068ff; }
   .phone-mockup.preset-zalo .bubble a { color: #0068ff; text-decoration: underline; }
@@ -2124,17 +2113,7 @@
     
     gap: 18px;
   }
-  .dc-plus-btn {
-    width: 86px;
-    height: 86px;
-    border-radius: 50%;
-    background: #404249;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-  .phone-mockup.preset-discord.light .dc-plus-btn { background: #e3e5e8; }
+  /* đã xoá (không còn dùng): .dc-plus-btn */
   .phone-mockup.preset-discord .footer-input-wrapper {
     height: 88px;
     border-radius: 44px;
@@ -2357,6 +2336,17 @@
     font-size: 29px; line-height: 1.3; padding: 4px 22px; border-radius: 999px;
   }
   .phone-mockup.preset-zalo .msg-group.right .reacts { left: auto; right: 14px; }
+  .phone-mockup.preset-zalo .bubble-box { position: relative; }
+  .zl-act { position: absolute; border-radius: 50%; background: #ffffff; color: #222b36; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 6px rgba(0,0,0,.12); z-index: 3; }
+  .zl-fwd { width: 90px; height: 90px; top: 50%; margin-top: -45px; }
+  .zl-fwd svg { width: 46px; height: 46px; }
+  .zl-heart { width: 68px; height: 68px; right: 4px; bottom: -34px; }
+  .zl-heart svg { width: 40px; height: 40px; }
+  .msg-group.right .zl-fwd { right: calc(100% + 18px); }
+  .msg-group.left .zl-fwd { left: calc(100% + 18px); }
+  .phone-mockup.preset-zalo:not(.light) .zl-act { background: #2c2c2c; color: #e8ebf0; }
+  .phone-mockup.preset-zalo .bubble-box:has(.zl-heart) { margin-bottom: 30px; }
+  .zl-call-t.miss { color: #f0524b; }
   .phone-mockup.preset-zalo .footer-input-wrapper { font-size: 44px; }
   .phone-mockup.preset-zalo.light .chat-footer { border-top-color: #e1e6ee; }
 
@@ -2523,7 +2513,7 @@
   .phone-mockup.preset-gi .chat-header-title { font-size: 40px; font-weight: 700; color: #ece5d8; max-width: 560px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .phone-mockup.preset-gi .chat-body { padding: 36px 34px; gap: 34px; background-image: radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 100%; background-position: 0 0; background-repeat: no-repeat; }
   .phone-mockup.preset-gi .msg-group { max-width: 94%; gap: 34px; }
-  .gi-pn { display: inline-block; margin-right: 12px; font-weight: 800; font-style: italic; color: #4cc9ff; text-shadow: 0 2px 0 rgba(0, 0, 0, 0.4); }
+  /* đã xoá (không còn dùng): .gi-pn */
   .phone-mockup.preset-gi .msg-row { align-items: flex-start; gap: 24px; }
   .phone-mockup.preset-gi .avatar-container { width: 120px; height: 120px; visibility: visible !important; }
     .phone-mockup.preset-gi .sender-name { font-size: 28px; font-weight: 600; color: #ece5d8; margin: 0 6px 8px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
@@ -3053,7 +3043,7 @@
   .phone-mockup.preset-x:not(.light) .chat-footer { border-top-color: #2f3336; }
   .phone-mockup.preset-x .footer-input-wrapper { height: 84px; border-radius: 42px; padding: 0 30px; font-size: 36px; background: #eff3f4; color: #536471; }
   .phone-mockup.preset-x:not(.light) .footer-input-wrapper { background: #202327; color: #71767b; }
-  .phone-mockup.preset-x .x-gif { flex: none; border: 3px solid #1d9bf0; color: #1d9bf0; border-radius: 12px; font-size: 24px; font-weight: 800; padding: 3px 8px; line-height: 1; }
+  /* đã xoá (không còn dùng): .x-gif */
 
   /* [R-22] ===== X (Twitter) v2: theo ảnh mẫu — bubble bo đều 4 góc, glass (liquid glass) header/footer, font Chirp ===== */
   .phone-mockup.preset-x { --x-glass: rgba(24, 24, 26, 0.62); --x-ring: rgba(255, 255, 255, 0.20); --x-hi: rgba(255, 255, 255, 0.14); --x-glass-sh: 0 8px 26px rgba(0, 0, 0, 0.5); --x-sub: #7b7f84; --x-line: #2a2c2f; }
@@ -3571,10 +3561,10 @@
 .vr select{width:auto;min-width:96px;flex:0 0 auto}
 .vr input[type=text]{flex:1;min-width:140px}
 .vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
-.vr .vch{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap}.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
+/* đã xoá (không còn dùng): .vch */.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
 .vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
 .vr.sel{flex-direction:column;align-items:stretch}
-.vr.sel .vsel{display:grid;grid-template-columns:1fr;gap:6px}
+/* đã xoá (không còn dùng): .vsel */
 .vr.sel small{color:var(--text-muted)}
 .vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
@@ -3621,7 +3611,7 @@
 .vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:15px!important;min-height:42px;padding-right:30px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
 .vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
 .vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}.vfs .vst{flex:0 0 auto}.vfs.vact{margin-top:6px;align-items:center}.vchip{display:inline-flex;align-items:center;gap:4px;padding:0 10px;min-height:30px;border-radius:999px;background:var(--accent-soft);color:var(--text-main);font-size:12px}.vchip svg{width:14px;height:14px}.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
+.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}/* đã xoá (không còn dùng): .vst */.vfs.vact{margin-top:6px;align-items:center}/* đã xoá (không còn dùng): .vchip */.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
 .vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
 .vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
 </style>
@@ -5813,7 +5803,7 @@
   const EMO_NEW=new Set('🫫 🫨 🙂‍↔️ 🙂‍↕️ 🫩 🫪 🩷 🩵 🩶 🫯 🫷 🫸 🫹 🫺 🫈 🚶‍➡️ 🚶‍♀️‍➡️ 🚶‍♂️‍➡️ 🧎‍➡️ 🧎‍♀️‍➡️ 🧎‍♂️‍➡️ 🧑‍🦯‍➡️ 👨‍🦯‍➡️ 👩‍🦯‍➡️ 🧑‍🦼‍➡️ 👨‍🦼‍➡️ 👩‍🦼‍➡️ 🧑‍🦽‍➡️ 👨‍🦽‍➡️ 👩‍🦽‍➡️ 🏃‍➡️ 🏃‍♀️‍➡️ 🏃‍♂️‍➡️ 🧑‍🩰 🧑‍🧑‍🧒 🧑‍🧑‍🧒‍🧒 🧑‍🧒 🧑‍🧒‍🧒 🫆 🫎 🫏 🪽 🐦‍⬛ 🪿 🐦‍🔥 🫍 🪼 🫌 🪻 🪾 🍋‍🟩 🫝 🫚 🫛 🍄‍🟫 🫜 🛘 🛙 🪋 🪭 🪮 🪊 🪇 🪈 🪉 🪎 🪌 🪍 ⛓️‍💥 🪏 🪯 🛜 🫟 🏁 🚩 🎌 🏴 🏳️ 🏳️‍🌈 🏳️‍⚧️ 🏴‍☠️ 🇦🇨 🇦🇩 🇦🇪 🇦🇫 🇦🇬 🇦🇮 🇦🇱 🇦🇲 🇦🇴 🇦🇶 🇦🇷 🇦🇸 🇦🇹 🇦🇺 🇦🇼 🇦🇽 🇦🇿 🇧🇦 🇧🇧 🇧🇩 🇧🇪 🇧🇫 🇧🇬 🇧🇭 🇧🇮 🇧🇯 🇧🇱 🇧🇲 🇧🇳 🇧🇴 🇧🇶 🇧🇷 🇧🇸 🇧🇹 🇧🇻 🇧🇼 🇧🇾 🇧🇿 🇨🇦 🇨🇨 🇨🇩 🇨🇫 🇨🇬 🇨🇭 🇨🇮 🇨🇰 🇨🇱 🇨🇲 🇨🇳 🇨🇴 🇨🇵 🇨🇶 🇨🇷 🇨🇺 🇨🇻 🇨🇼 🇨🇽 🇨🇾 🇨🇿 🇩🇪 🇩🇬 🇩🇯 🇩🇰 🇩🇲 🇩🇴 🇩🇿 🇪🇦 🇪🇨 🇪🇪 🇪🇬 🇪🇭 🇪🇷 🇪🇸 🇪🇹 🇪🇺 🇫🇮 🇫🇯 🇫🇰 🇫🇲 🇫🇴 🇫🇷 🇬🇦 🇬🇧 🇬🇩 🇬🇪 🇬🇫 🇬🇬 🇬🇭 🇬🇮 🇬🇱 🇬🇲 🇬🇳 🇬🇵 🇬🇶 🇬🇷 🇬🇸 🇬🇹 🇬🇺 🇬🇼 🇬🇾 🇭🇰 🇭🇲 🇭🇳 🇭🇷 🇭🇹 🇭🇺 🇮🇨 🇮🇩 🇮🇪 🇮🇱 🇮🇲 🇮🇳 🇮🇴 🇮🇶 🇮🇷 🇮🇸 🇮🇹 🇯🇪 🇯🇲 🇯🇴 🇯🇵 🇰🇪 🇰🇬 🇰🇭 🇰🇮 🇰🇲 🇰🇳 🇰🇵 🇰🇷 🇰🇼 🇰🇾 🇰🇿 🇱🇦 🇱🇧 🇱🇨 🇱🇮 🇱🇰 🇱🇷 🇱🇸 🇱🇹 🇱🇺 🇱🇻 🇱🇾 🇲🇦 🇲🇨 🇲🇩 🇲🇪 🇲🇫 🇲🇬 🇲🇭 🇲🇰 🇲🇱 🇲🇲 🇲🇳 🇲🇴 🇲🇵 🇲🇶 🇲🇷 🇲🇸 🇲🇹 🇲🇺 🇲🇻 🇲🇼 🇲🇽 🇲🇾 🇲🇿 🇳🇦 🇳🇨 🇳🇪 🇳🇫 🇳🇬 🇳🇮 🇳🇱 🇳🇴 🇳🇵 🇳🇷 🇳🇺 🇳🇿 🇴🇲 🇵🇦 🇵🇪 🇵🇫 🇵🇬 🇵🇭 🇵🇰 🇵🇱 🇵🇲 🇵🇳 🇵🇷 🇵🇸 🇵🇹 🇵🇼 🇵🇾 🇶🇦 🇷🇪 🇷🇴 🇷🇸 🇷🇺 🇷🇼 🇸🇦 🇸🇧 🇸🇨 🇸🇩 🇸🇪 🇸🇬 🇸🇭 🇸🇮 🇸🇯 🇸🇰 🇸🇱 🇸🇲 🇸🇳 🇸🇴 🇸🇷 🇸🇸 🇸🇹 🇸🇻 🇸🇽 🇸🇾 🇸🇿 🇹🇦 🇹🇨 🇹🇩 🇹🇫 🇹🇬 🇹🇭 🇹🇯 🇹🇰 🇹🇱 🇹🇲 🇹🇳 🇹🇴 🇹🇷 🇹🇹 🇹🇻 🇹🇼 🇹🇿 🇺🇦 🇺🇬 🇺🇲 🇺🇳 🇺🇸 🇺🇾 🇺🇿 🇻🇦 🇻🇨 🇻🇪 🇻🇬 🇻🇮 🇻🇳 🇻🇺 🇼🇫 🇼🇸 🇽🇰 🇾🇪 🇾🇹 🇿🇦 🇿🇲 🇿🇼 🏴󠁧󠁢󠁥󠁮󠁧󠁿 🏴󠁧󠁢󠁳󠁣󠁴󠁿 🏴󠁧󠁢󠁷󠁬󠁳󠁿'.split(' '));
 
   const EMO_VI={
-    'cuoi':'smile laugh grin lol','cuoi to':'laugh lol','khoc':'cry tear sob','khoc to':'sob','buon':'sad','gian':'angry mad rage','gian du':'angry rage','yeu':'love heart','tinh yeu':'love heart','trai tim':'heart','tim':'heart','thuong':'love heart','hon':'kiss','ngu':'sleep sleepy zzz','met':'tired weary','so':'fearful scared afraid','so hai':'fearful scared','ngac nhien':'surprised astonished shocked','bat ngo':'surprised shocked','xau ho':'embarrassed flushed blush','ngai':'blush shy','mat':'face','mat cuoi':'smile grin','mieng':'mouth','mat nhin':'eyes','nhin':'eyes look','tay':'hand','ngon tay':'finger point','vo tay':'clap','cam on':'pray thanks folded','cau nguyen':'pray folded','suc manh':'flexed biceps muscle','tot':'thumbs up good','ok':'ok','xau':'thumbs down bad','lua':'fire flame','nuoc':'water droplet','mua':'rain','tuyet':'snow','nang':'sun','mat troi':'sun','trang':'moon','sao':'star','may':'cloud','gio':'wind','song':'wave','bien':'sea ocean wave','hoa':'flower blossom rose','cay':'tree plant','la':'leaf','cho':'dog','meo':'cat','chuot':'mouse','tho':'rabbit','gau':'bear','ho':'tiger','su tu':'lion','khi':'monkey','ga':'chicken','vit':'duck','chim':'bird','ca':'fish','ran':'snake','rua':'turtle','buom':'butterfly','ong':'bee','con trung':'bug insect','heo':'pig','bo':'cow','ngua':'horse','voi':'elephant','ca map':'shark','ca heo':'dolphin','ca voi':'whale','an':'eat food','do an':'food','uong':'drink','com':'rice','pho':'noodle soup','banh':'cake bread pie','banh mi':'bread','banh kem':'cake','kem':'ice cream','keo':'candy','socola':'chocolate','tra':'tea','ca phe':'coffee','bia':'beer','ruou':'wine','trai cay':'fruit','tao':'apple','chuoi':'banana','dua hau':'watermelon','dua':'coconut watermelon','cam':'orange','dau':'strawberry','nho':'grapes','pizza':'pizza','qua':'gift present','tiec':'party','sinh nhat':'birthday cake','phao':'firework','phao hoa':'fireworks','bong':'ball','bong da':'soccer','game':'game video','nhac':'music musical','hat':'microphone singer','dan':'guitar','phim':'movie film clapper','sach':'book','xe':'car automobile','xe may':'motorcycle scooter','xe dap':'bicycle','may bay':'airplane','tau':'ship train','nha':'house home','truong':'school','benh vien':'hospital','tien':'money','vang':'gold','kim cuong':'gem diamond','dien thoai':'phone mobile','may tinh':'computer laptop','den':'light bulb','chia khoa':'key','khoa':'lock','thu':'mail envelope','gui':'send','lich':'calendar','dong ho':'clock watch','thoi gian':'time clock','kinh':'glasses','mu':'hat','ao':'shirt','giay':'shoe','tui':'bag','ma':'ghost','quy':'devil','nguoi ngoai hanh tinh':'alien','xin chao':'waving hello','chao':'waving hello','tam biet':'waving','dung':'check mark correct','sai':'cross mark','cam khong':'prohibited','canh bao':'warning','hoi':'question','than':'exclamation','mui ten':'arrow','vui':'happy joy','hanh phuc':'happy joy','xin loi':'sorry pleading','dang yeu':'cute','ngau':'cool sunglasses','ngoc':'dizzy','dien':'crazy zany','om':'hug hugging','bat tay':'handshake','chien thang':'victory','cup':'trophy','vuong mien':'crown','bom':'bomb','thuoc':'pill medicine','sot':'thermometer sick','om benh':'sick','khau trang':'mask','bong bay':'balloon','thien than':'angel halo','tan vo':'broken','lanh':'cold freezing','nong':'hot','say':'drunk dizzy','de thuong':'cute','xinh':'smiling hearts','dep':'smiling hearts','than thanh':'angel','nghi':'thinking','suy nghi':'thinking','im lang':'zipper shush','thi tham':'whisper','ghet':'angry nauseated','bat ngo':'surprised','hoang so':'scream fearful','chan':'bored unamused','khinh':'unamused rolling eyes','kieu ngao':'smirk','troll':'tongue wink','le luoi':'tongue','dan':'guitar','robot':'robot','hinh':'picture frame','anh':'camera picture','camera':'camera','video':'video','tin nhan':'speech message','loa':'speaker loud','chuong':'bell','nut':'button','so mot':'1 one','vuong':'square','tron':'circle','do':'red','xanh':'blue green','vang':'yellow gold','tim':'heart purple','den':'black','trang':'white'
+    'cuoi':'smile laugh grin lol','cuoi to':'laugh lol','khoc':'cry tear sob','khoc to':'sob','buon':'sad','gian':'angry mad rage','gian du':'angry rage','yeu':'love heart','tinh yeu':'love heart','trai tim':'heart','tim':'heart purple','thuong':'love heart','hon':'kiss','ngu':'sleep sleepy zzz','met':'tired weary','so':'fearful scared afraid','so hai':'fearful scared','ngac nhien':'surprised astonished shocked','bat ngo':'surprised shocked','xau ho':'embarrassed flushed blush','ngai':'blush shy','mat':'face','mat cuoi':'smile grin','mieng':'mouth','mat nhin':'eyes','nhin':'eyes look','tay':'hand','ngon tay':'finger point','vo tay':'clap','cam on':'pray thanks folded','cau nguyen':'pray folded','suc manh':'flexed biceps muscle','tot':'thumbs up good','ok':'ok','xau':'thumbs down bad','lua':'fire flame','nuoc':'water droplet','mua':'rain','tuyet':'snow','nang':'sun','mat troi':'sun','trang':'moon white','sao':'star','may':'cloud','gio':'wind','song':'wave','bien':'sea ocean wave','hoa':'flower blossom rose','cay':'tree plant','la':'leaf','cho':'dog','meo':'cat','chuot':'mouse','tho':'rabbit','gau':'bear','ho':'tiger','su tu':'lion','khi':'monkey','ga':'chicken','vit':'duck','chim':'bird','ca':'fish','ran':'snake','rua':'turtle','buom':'butterfly','ong':'bee','con trung':'bug insect','heo':'pig','bo':'cow','ngua':'horse','voi':'elephant','ca map':'shark','ca heo':'dolphin','ca voi':'whale','an':'eat food','do an':'food','uong':'drink','com':'rice','pho':'noodle soup','banh':'cake bread pie','banh mi':'bread','banh kem':'cake','kem':'ice cream','keo':'candy','socola':'chocolate','tra':'tea','ca phe':'coffee','bia':'beer','ruou':'wine','trai cay':'fruit','tao':'apple','chuoi':'banana','dua hau':'watermelon','dua':'coconut watermelon','cam':'orange','dau':'strawberry','nho':'grapes','pizza':'pizza','qua':'gift present','tiec':'party','sinh nhat':'birthday cake','phao':'firework','phao hoa':'fireworks','bong':'ball','bong da':'soccer','game':'game video','nhac':'music musical','hat':'microphone singer','dan':'guitar','phim':'movie film clapper','sach':'book','xe':'car automobile','xe may':'motorcycle scooter','xe dap':'bicycle','may bay':'airplane','tau':'ship train','nha':'house home','truong':'school','benh vien':'hospital','tien':'money','vang':'yellow gold','kim cuong':'gem diamond','dien thoai':'phone mobile','may tinh':'computer laptop','den':'light bulb black','chia khoa':'key','khoa':'lock','thu':'mail envelope','gui':'send','lich':'calendar','dong ho':'clock watch','thoi gian':'time clock','kinh':'glasses','mu':'hat','ao':'shirt','giay':'shoe','tui':'bag','ma':'ghost','quy':'devil','nguoi ngoai hanh tinh':'alien','xin chao':'waving hello','chao':'waving hello','tam biet':'waving','dung':'check mark correct','sai':'cross mark','cam khong':'prohibited','canh bao':'warning','hoi':'question','than':'exclamation','mui ten':'arrow','vui':'happy joy','hanh phuc':'happy joy','xin loi':'sorry pleading','dang yeu':'cute','ngau':'cool sunglasses','ngoc':'dizzy','dien':'crazy zany','om':'hug hugging','bat tay':'handshake','chien thang':'victory','cup':'trophy','vuong mien':'crown','bom':'bomb','thuoc':'pill medicine','sot':'thermometer sick','om benh':'sick','khau trang':'mask','bong bay':'balloon','thien than':'angel halo','tan vo':'broken','lanh':'cold freezing','nong':'hot','say':'drunk dizzy','de thuong':'cute','xinh':'smiling hearts','dep':'smiling hearts','than thanh':'angel','nghi':'thinking','suy nghi':'thinking','im lang':'zipper shush','thi tham':'whisper','ghet':'angry nauseated','hoang so':'scream fearful','chan':'bored unamused','khinh':'unamused rolling eyes','kieu ngao':'smirk','troll':'tongue wink','le luoi':'tongue','robot':'robot','hinh':'picture frame','anh':'camera picture','camera':'camera','video':'video','tin nhan':'speech message','loa':'speaker loud','chuong':'bell','nut':'button','so mot':'1 one','vuong':'square','tron':'circle','do':'red','xanh':'blue green',
   };
   const EMO_LS='fcs_recent_emo';
   let EMO_IDX=null,emoMode='react',emoIdx=-1,emoCaret=0,emoPend=[],emoManage=false,emoRenIdx=-1;
@@ -6058,7 +6048,7 @@
     reflow(){
       const go=()=>{
         if(!measurable()){if(typeof showToast==='function')showToast('Cần mở khung xem trước để đo');return;}
-        const old=ta().value.split('\n');let cnt=0;const pos=old.map(l=>/^\s*===\s*$/.test(l)?(cnt++,-1):old.indexOf(l)>=0?0:0);
+        const old=ta().value.split('\n');
         const keep=[],map=new Map();old.forEach((l,i)=>{if(/^\s*===\s*$/.test(l))map.set(i,-1);else{map.set(i,keep.length);keep.push(l);}});
         L=rewire(old,keep,k=>map.has(k)?map.get(k):-1);
         ta().value=L.join('\n');
@@ -7075,7 +7065,7 @@ const PRESET_CONFIGS = {
   zalo: {
     label: 'Zalo',
     dark:  { header: '#242424', icon: '#0068ff', bgType: 'color', bg: '#111111', right: '#3d4753', left: '#2c2c2c', leftAlt: '#2c2c2c' },
-    light: { header: '#4285f4', icon: '#0068ff', bgType: 'color', bg: '#e2e9f1', right: '#d9edff', left: '#ffffff', leftAlt: '#ffffff' },
+    light: { header: '#4285f4', icon: '#0068ff', bgType: 'color', bg: '#e2e9f1', right: '#d5f0ff', left: '#ffffff', leftAlt: '#ffffff' },
     bubbleStyle: 'grouped',
     showRightAvatar: false,
     subtitle: 'Vừa mới truy cập',
@@ -8121,7 +8111,7 @@ function renderCharSuggest() {
     fetchCharIndex(k).then(d => { if (validCharIndex(d)) _charIdx[k] = d; _charTried[k] = 2; renderCharSuggest(); });
   });
   const LIMIT = 20;
-  let html = '', total = 0;
+  let html = '';
   keys.forEach(k => {
     const d = _charIdx[k];
     if (!d) {
@@ -8133,7 +8123,7 @@ function renderCharSuggest() {
       if (!c || !c.name || users.some(u => u.src === k && u.cid === id)) return false;
       return charSearchText(c, id, d).includes(foldVi(q));
     });
-    total += hits.length;
+    
     hits.slice(0, LIMIT).forEach(id => {
       const c = d.characters[id], av = charAvatarUrl(k, (c.avatars || [])[0]);
       const ph = `<div class="u-av" style="background:#33333e;color:#fff">${esc(String(c.name)[0])}</div>`;
@@ -8598,7 +8588,8 @@ function bubbleHTML(c, side) {
     const dm = a.match(/^(\d+)\s*:\s*(\d+)$/);
     const dur = dm ? `${+dm[1]} phút ${+dm[2]} giây` : a;
     const title = (k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video') + (side === 'left' ? ' đến' : ' đi');
-    return {cls: 'zcall', html: `<div class="zl-call"><div class="zl-call-t">${title}</div><div class="zl-call-d">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 40)}<span>${esc(dur)}</span></div><div class="zl-call-btn">GỌI LẠI</div></div>`};
+    const miss = /^nhỡ$/i.test(String(a || '').trim());
+    return {cls: 'zcall', html: `<div class="zl-call"><div class="zl-call-t${miss ? ' miss' : ''}">${miss ? 'Bạn bị nhỡ' : title}</div><div class="zl-call-d">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 40)}<span>${miss ? (k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video') : esc(dur)}</span></div><div class="zl-call-btn">GỌI LẠI</div></div>`};
   }
   if ((k === 'call' || k === 'videocall') && currentPreset === 'telegram') return {cls: 'tgcard', html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
   if (k === 'call' || k === 'videocall') return {html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
@@ -8630,7 +8621,7 @@ function bubbleHTML(c, side) {
     if (currentPreset === 'zalo') {
       const name = n || 'File', ext = name.includes('.') ? name.split('.').pop().toLowerCase() : '';
       const chars = [...name], shown = chars.length > 28 ? chars.slice(0, 13).join('') + '…' + chars.slice(-14).join('') : name;
-      const [col, mark] = {txt: ['#54afde', 'TXT'], xls: ['#50975b', 'E'], xlsx: ['#50975b', 'E'], doc: ['#3f7fee', 'W'], docx: ['#3f7fee', 'W'], psd: ['#2a60d6', 'Ps']}[ext] || ['#54afde', ''];
+      const [col, mark] = {txt: ['#54afde', 'TXT'], xls: ['#50975b', 'E'], xlsx: ['#50975b', 'E'], doc: ['#3f7fee', 'W'], docx: ['#3f7fee', 'W'], psd: ['#2a60d6', 'Ps'], pdf: ['#f0574f', 'PDF'], zip: ['#7a55c7', 'ZIP'], rar: ['#7a55c7', 'RAR'], mp4: ['#7a55c7', '▶']}[ext] || ['#54afde', ''];
       const clip = '<path d="M30 52v22a6 6 0 0 0 12 0V48a10 10 0 0 0-20 0v28" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>';
       return {cls: 'zcall zlfile', html: `<div class="zl-file"><svg class="zl-fic" viewBox="0 0 64 82"><path d="M7 0h39l18 18v57a7 7 0 0 1-7 7H7a7 7 0 0 1-7-7V7a7 7 0 0 1 7-7z" fill="${col}"/><path d="M46 0l18 18H50a4 4 0 0 1-4-4z" fill="#fff" opacity=".3"/>${mark ? `<text x="32" y="52" text-anchor="middle" font-size="${mark.length > 2 ? 18 : 28}" font-weight="700" fill="#fff">${mark}</text>` : `<g transform="translate(0 -14)">${clip}</g>`}</svg><div class="zl-ftx"><b>${esc(shown)}</b><span>${ext ? esc(ext.toUpperCase()) + ' • ' : ''}${esc(sz || '')}</span></div></div>`};
     }
@@ -9267,7 +9258,6 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const showOutsideName = !hideNames && !isInsideNamePreset && (
     !hasReply && (side === 'left' ? firstLike : (showRightAv && firstLike))
   );
-  const pn = '';
   const nameHTML = showOutsideName ? senderNameHTML(u.name, preset) : '';
   const fwInName = preset === 'hi3' && fw && nameHTML;
 
@@ -9336,6 +9326,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
         ${tailKind ? appTailSVG(tailKind, side, u.color) : ''}
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}${preset === 'hi3' ? (((HI3_STYLE[u.name] || {}).text) || (u.color && !/^#f{3}(f{3})?$/i.test(u.color) ? u.color : '')).replace(/^(?=#)/, ';--hi3-tx:') : ''}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
+        ${preset === 'zalo' && /media|zlfile/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
         ${reacts.length ? `<div class="reacts"${preset === 'gi' && side === 'right' ? ` style="--react-bg:${u.color}"` : ''}>${reacts.map(rxHTML).join(' ')}</div>` : ''}
         ${hi3Tm ? `<div class="hi3-tm">${esc(tmText.replace(/\s*·\s*$/, ''))}</div>` : ''}
       </div>
@@ -9703,9 +9694,9 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight, selOpts) {
     return `<div class="chat-footer" style="background:${fb};color:${contrast(fb)}">
       ${svgLine('smile', gray, '', 60)}
       <div class="footer-input-wrapper">${span}</div>
-      ${svgLine('dotsCircle', gray, '', 60)}
+      <svg viewBox="0 0 24 24" style="width:66px;height:66px;flex:none;fill:none;stroke:${gray};stroke-width:1.8"><circle cx="4" cy="12" r="2.6"/><circle cx="12" cy="12" r="2.6"/><circle cx="20" cy="12" r="2.6"/></svg>
       ${svgLine('mic', gray, '', 58)}
-      ${svgLine('image', gray, '', 58)}
+      <svg viewBox="0 0 24 24" style="width:66px;height:66px;flex:none"><rect x="1.5" y="2.5" width="21" height="19" rx="5" fill="#ff8a1f"/><circle cx="16.5" cy="8" r="2" fill="#fff"/><path d="M3.5 19l6-8 4.5 5.5 2.5-2.5 4 5z" fill="#fff"/></svg>
       ${draft ? sendIconSVG(ic) : ''}
     </div>`;
   }
@@ -9741,7 +9732,7 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight, selOpts) {
       </div>`;
     }
     if (preset === 'x') {
-      const k = isLight ? '#0f1419' : '#f1f3f4', g = isLight ? '#6b7075' : '#8b8f94';
+      const k = isLight ? '#0f1419' : '#f1f3f4';
       return `<div class="chat-footer x-ft" style="background:${cbgv};color:${contrast(cbgv)}">
         <div class="x-ft-row">
           <div class="x-circ x-glass">${XI.plus(k)}</div>
@@ -10141,7 +10132,7 @@ function renderChat() {
   const pollBg = (preset === 'hsr' || ((preset === 'telegram' || preset === 'zalo') && isLight)) ? '#ffffff' : bg;
   const cbg = (v('bgType') === 'color' || v('bgType') === 'overlay') ? (v('chatBgColor') || '#000000') : 'rgba(0,0,0,0.45)';
   const tgBg = bodyBg;
-  const hdrBgCss = (preset === 'zalo' && isLight && bg.toLowerCase() === '#4285f4') ? 'linear-gradient(100deg,#4285f4 0%,#55b6f6 100%)' : bg;
+  const hdrBgCss = (preset === 'zalo' && isLight && bg.toLowerCase() === '#4285f4') ? 'linear-gradient(100deg,#2478ff 0%,#00bcf9 100%)' : bg;
   const tgInk = isLight ? '#000000' : '#ffffff';
 
   for (let i = 0; i < renderedCount; i++) {
@@ -10852,7 +10843,7 @@ document.addEventListener('click', e => {
     'Dòng script khác': 'Other script line', 'Dòng script chưa nhận dạng': 'Unrecognized script line',
     'Chưa có tin nào phía trên để trả lời': 'No messages above to reply to yet', 'Người được trả lời': 'Replying to',
     'Hoặc tự nhập nội dung được trích dẫn…': 'Or type the quoted text yourself…', 'Tự suy ra tên': 'Detect the name automatically',
-    'Dùng': 'Use', 'Đã xem: tên, tên hoặc số (trống = 1 người)': 'Seen: names, names or a number (blank = 1 person)',
+    'Đã xem: tên, tên hoặc số (trống = 1 người)': 'Seen: names, names or a number (blank = 1 person)',
     'Trả lời': 'Reply', 'Cảm xúc': 'Reaction', 'Đã sửa': 'Edited',
     'Xoá màn hình này': 'Delete this screen', 'Tách sang màn mới từ tin này': 'Start a new screen from this message', '✂ Tách màn': '✂ Split screen', 'Tự tách đến khi vừa': 'Auto-split until it fits', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
     '⚠ Bị che hoàn toàn — không hiện trên màn hình': '⚠ Completely hidden — not visible on the screen',
@@ -10890,7 +10881,7 @@ document.addEventListener('click', e => {
     'Đổi sang avatar khác của nhân vật này': 'Switch to another avatar of this character',
     'File index.json không hợp lệ hoặc chưa chọn': 'The index.json file is invalid or wasn’t selected',
     'Hình ảnh': 'Photo',
-    'Cắt ảnh avatar': 'Crop avatar', 'Hủy': 'Cancel', 'Không cắt': 'Skip crop', 'Cắt & dùng': 'Crop & use',
+    'Cắt ảnh avatar': 'Crop avatar', 'Không cắt': 'Skip crop', 'Cắt & dùng': 'Crop & use',
     'Dùng cả ảnh, không cắt': 'Use the whole image, no crop', 'Thu': 'Out', 'Phóng': 'In', 'Phóng to': 'Zoom',
     'Kéo ảnh để căn vị trí, cuộn chuột / kẹp hai ngón / thanh trượt để phóng to. Vòng nét đứt là vùng hiển thị khi avatar bo tròn.': 'Drag to position, scroll / pinch / use the slider to zoom. The dashed ring is the visible area when the avatar is round.',
     'Thư viện ảnh nhân vật': 'Character image library', 'Tìm nhân vật hoặc nhóm...': 'Search character or group...',
