@@ -3442,6 +3442,9 @@
   /* [R-29] HI3 theo ảnh mẫu */
   .phone-mockup.preset-hi3 .avatar-container { width: 128px; height: 128px; margin: 0 22px 22px 0; }
   .phone-mockup.preset-hi3 .msg-group.right .avatar-container { margin: 0 0 22px 22px; }
+  .phone-mockup.preset-hi3 .bubble:not(.media):not(.big) { box-shadow: none; color: var(--hi3-tx, #333438) !important; }
+  .phone-mockup.preset-hi3 .msg-group.left .sender-name { margin-left: 0; }
+  .phone-mockup.preset-hi3 .hi3-fw { margin-left: 18px; font-size: 26px; font-weight: 500; letter-spacing: 0; color: #cfe3f6; }
   .hi3-badge { display: inline-block; margin-left: 16px; padding: 2px 14px; border-radius: 6px; background: #7b4dff; color: #fff; font-size: 0.92em; vertical-align: baseline; text-shadow: none; }
   /* [R-29] Genshin theo ảnh mẫu */
   .phone-mockup.preset-gi .msg-group, .phone-mockup.preset-gi .chat-body { gap: 52px; }
@@ -9266,6 +9269,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   );
   const pn = '';
   const nameHTML = showOutsideName ? senderNameHTML(u.name, preset) : '';
+  const fwInName = preset === 'hi3' && fw && nameHTML;
 
   let insideHeaderHTML = '';
   if (showInsideName) {
@@ -9324,8 +9328,8 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   return `<div class="msg-row ${cls}${tmBelow ? ' has-tm' : ''}">
     ${showAvatar ? `<div class="avatar-container">${avHTML(u, 'avatar')}</div>` : ''}
     <div class="bubble-wrapper ${reacts.length ? 'hasr' : ''}">
-      ${nameHTML}
-      ${fw ? `<div class="tag">↪ Chuyển tiếp từ ${esc(fw)}</div>` : ''}
+      ${fwInName ? nameHTML.replace(/<\/div>$/, () => `<span class="hi3-fw">↪ Chuyển tiếp từ ${esc(fw)}</span></div>`) : nameHTML}
+      ${fw && !fwInName ? `<div class="tag">↪ Chuyển tiếp từ ${esc(fw)}</div>` : ''}
       ${hasReply && !inlineReply ? `<div class="reply-label">${REPLY_ARROW_SVG}<span>${esc(replyAttr + (replyMediaLabel(reply) ? ' - ' + replyMediaLabel(reply) : ''))}</span></div>${replyHTML(reply)}` : ''}
       <div class="bubble-box">
         ${hasTopTail ? topTailSVG(side, u.color, preset, /unsent/.test(b.cls || '')) : ''}
