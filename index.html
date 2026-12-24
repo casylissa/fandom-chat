@@ -7,8 +7,9 @@
 <link rel="icon" type="image/svg+xml" href="asset/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@300..900&display=swap" rel="stylesheet" crossorigin="anonymous">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/modern-screenshot@4.6.0/dist/index.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
   :root {
@@ -2619,11 +2620,11 @@
 .phone-mockup.preset-hsr .hsr-send { height: 84px; padding: 0 64px; border-radius: 42px; background: #f1f1f1; border: 2px solid #cfcfcf; color: #222222; font-size: 38px; font-weight: 600; display: flex; align-items: center; flex-shrink: 0; }
 .phone-mockup.preset-hsr .chat-footer.hsr-sel { height: auto; flex-direction: column; align-items: stretch; gap: 18px; padding: 32px 54px 72px; background: transparent; box-shadow: inset 0 0 0 100vmax rgba(0, 0, 0, 0.07); border-top: 2px solid rgba(70, 76, 88, 0.38); }
 .phone-mockup.preset-hsr .hsr-opt { background: #eeeded; color: #15171b; text-align: center; font-size: var(--fs); font-weight: 700; line-height: 1.25; padding: 12px 24px; border: none; border-radius: 3px; box-shadow: 0 2px 0 rgba(60, 64, 72, 0.22), 0 5px 9px rgba(0, 0, 0, 0.09); }
-  .bubble.mission { border-radius: 0 16px 0 0 !important; overflow: visible !important; }
+  .bubble.mission { border-radius: 0 40px 0 0 !important; overflow: visible !important; }
   .hsr-mission-wrap { align-self: center; width: 100%; max-width: 918px; margin: 40px 0 14px; }
-  .hsr-mission { width: 100%; position: relative; background: #f7f7f9; color: #111; border-top-right-radius: 16px; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16); }
+  .hsr-mission { width: 100%; position: relative; background: #f7f7f9; color: #111; border-top-right-radius: 40px; box-shadow: 0 6px 10px rgba(0, 0, 0, 0.16); }
   .bubble.mission .hsr-mission { width: 780px; max-width: 100%; }
-  .hsr-mission .hm-top { background: var(--hm); color: #fff; font-size: 28px; font-weight: 500; line-height: 1.2; min-height: 44px; padding: 5px 30px 5px 155px; border-top-right-radius: 16px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
+  .hsr-mission .hm-top { background: var(--hm); color: #fff; font-size: 28px; font-weight: 500; line-height: 1.2; min-height: 44px; padding: 5px 30px 5px 155px; border-top-right-radius: 40px; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25); }
   .hsr-mission .hm-body { min-height: 78px; padding: 12px 30px 12px 155px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 39px; line-height: 1.2; border-bottom: 5px solid var(--hm); }
   .hsr-mission .hm-body b { font-weight: 600; }
   .hsr-mission .hm-body span { width: 18px; height: 18px; margin-right: 6px; flex: none; font-size: 0; border: solid #111; border-width: 4px 4px 0 0; transform: rotate(45deg); }
@@ -3335,6 +3336,12 @@
   #visEd .vr { padding: 8px 9px !important; }
   .vr.vs, .vr.vn { border-left-width: 3px; }
   #visEd .vfs.vact { flex-wrap: nowrap; gap: 5px; }
+  #visEd .vfs.vmis { flex-direction: column; flex-wrap: nowrap; }
+  #visEd .vfs.vmis .vf { flex: none; width: 100%; }
+  #visEd .vseg { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); padding: 3px; margin-bottom: 6px; background: var(--bg-input); border: 1px solid var(--border); border-radius: 10px; }
+  #visEd .vseg i { position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / 4); border-radius: 7px; background: var(--c); transform: translateX(calc(var(--i) * 100%)); transition: transform 0.18s, background 0.18s; }
+  #visEd .vseg button { position: relative; min-width: 0; min-height: 34px; padding: 0 2px; border: 0; background: none; color: var(--text-sub); font-size: 11.5px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+  #visEd .vseg button[aria-checked="true"] { color: #15161e; }
   #visEd .vfs.vact .vwho { flex: 1 1 0; min-width: 0; max-width: none; width: auto; }
   #visEd .vfs .vi { flex: none; width: 38px; min-width: 38px !important; }
   
@@ -3571,7 +3578,7 @@
   .wa-voice { display: flex; align-items: center; gap: 34px; padding: 12px 18px 0; }
   .wa-vav { position: relative; width: 140px; height: 140px; flex: none; }
   .wa-vav img[src^="data:image/svg"], .wap-v img[src^="data:image/svg"] { filter: brightness(.6) saturate(1.5); }
-  .wa-vav .avatar { display: block; width: 100%; height: 100%; }
+  .wa-vav .avatar { display: flex; width: 100%; height: 100%; }
   .wa-vav b { position: absolute; right: -12px; bottom: -4px; font-size: 48px; font-weight: 400; }
   .wa-play { flex: none; opacity: .55; }
   .wa-wave { position: relative; flex: 1; display: flex; align-items: center; gap: 6px; height: 90px; }
@@ -3910,13 +3917,13 @@
       const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button>${m===1?`<button class="vb vsplit" title="Tách sang màn mới từ tin này" aria-label="Tách sang màn mới từ tin này" onclick="vis.split(${i})">${IC.split}</button>`:m===2?`<button class="vb vjoin" title="Gắn vào màn trước" aria-label="Gắn vào màn trước" onclick="vis.join(${si})">${IC.join}</button>`:''}<button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
       const stK=T.s?statusKinds(o.k,pre()):[],stOn=stK.length>0;
       const stRow=stOn?(stOpen===i?`<div class="vpick">${stK.map(k=>`<button class="vb${o.st===k?' on':''}" style="padding:0 10px;gap:6px" onclick="vis.st(${i},'${k}')">${IC['st_'+k]}<span>${k}</span></button>`).join('')}</div>`:'')+(o.st==='seen'&&stK.includes('seen')?`<div class="vfs vact"><input class="vsn" type="text" value="${esc((o.sn||[]).join(', '))}" placeholder="Đã xem: tên, tên hoặc số (trống = 1 người)" oninput="vis.sn(${i},this)"></div>`:''):'';
-      const fl=T.f.map((p,k)=>`<input class="vf" type="text" data-li="${i}" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('');
+      const fl=(o.k==='mission'?T.f.slice(0,2):T.f).map((p,k)=>`<input class="vf" type="text" data-li="${i}" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('');
       const fb=o.k==='text'?`<button class="vb vi" type="button" title="Chèn emoji" onclick="vis.emi(${i})">${IC.smilePlus}</button>`:(o.k==='sticker'?`<button class="vb vi" type="button" title="Chọn sticker" onclick="vis.stp(${i})">${IC.sticker}</button>`:'');
       const act=who+(canRp?`<button class="vb vi${(o.re||o.rt)?' on':''}" title="Trả lời" onclick="vis.rpo(${i})">${IC.reply}</button>`:'')+(o.k==='text'?`<button class="vb vi${o.rx?' on':''}" title="Cảm xúc" onclick="vis.rxo(${i})">${IC.smile}</button><button class="vb vi${o.ed?' on':''}" title="Đã sửa" onclick="vis.ed(${i})">${IC.edit}</button>`:'')+(stOn?`<button class="vb vi${o.st?' on':''}" title="Trạng thái tin${o.st?': '+o.st:''}" onclick="vis.sto(${i})">${o.st?IC['st_'+o.st]:IC.stat}</button>`:'');
       const ch=(o.k==='text'&&rxOpen===i)?`<div class="vpick">${['❤️','👍','😂','😮','😢','😤','🔥','🎉'].map(e=>`<button class="vb${o.rx===e?' on':''}" onclick="vis.rx(${i},'${e}')">${e}</button>`).join('')}${o.rx?`<button class="vb" onclick="vis.rx(${i},'${o.rx}')">${IC.x}</button>`:''}</div>`:'';
       const rp=canRp?replyUI(o,i,sc,selfN):'';
-      const styRow=o.k==='mission'?`<div class="vfs"><select class="vtype" title="Kiểu thẻ" onchange="vis.sty(${i},this.value)">${MISSION_PRESETS.hsr.styles.map((x,n)=>`<option value="${n+1}"${n+1===(o.sty||3)?' selected':''}>${x.name}</option>`).join('')}</select></div>`:'';
-      h+=`<div class="vr ${T.s?'vs':'vn'}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${styRow}${fl?`<div class="vfs vtx">${fl}${fb}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
+      const styRow=o.k==='mission'?`<div class="vseg" role="radiogroup" aria-label="Loại nhiệm vụ" style="--i:${(o.sty||3)-1};--c:${(MISSION_PRESETS.hsr.styles[(o.sty||3)-1]||{}).color}"><i></i>${MISSION_PRESETS.hsr.styles.map((x,n)=>`<button type="button" role="radio" aria-checked="${n+1===(o.sty||3)}" title="${x.name}" onclick="vis.sty(${i},${n+1},this)">${['Khai phá','Tiếp diễn','Phụ','Đồng hành'][n]}</button>`).join('')}</div>`:'';
+      h+=`<div class="vr ${T.s?'vs':'vn'}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${styRow}${fl?`<div class="vfs vtx${o.k==='mission'?' vmis':''}">${fl}${fb}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
       return h;
     };
     const S=segs();
@@ -6163,8 +6170,8 @@
       const keepRp=T.s&&!NOREP.includes(k);
       const keepSt=T.s&&statusKinds(k,pre()).includes(o.st);L[i]=ser({k,w,v,rx:null,ed:false,re:keepRp?o.re:0,rt:keepRp?o.rt:'',st:keepSt?o.st:null,sn:keepSt?o.sn:[]});L=rewire(old,L,j=>j);sync();build();},
     who(i,n){edit(i,o=>{o.w=n;});},
-    sty(i,n){edit(i,o=>{o.sty=+n;});build();},
-    fld(i,el){const r=el.closest('.vr');const v=[...r.querySelectorAll('.vf')].map(x=>x.value.trim());edit(i,o=>{o.v=D[o.k].raw?[el.value]:v;});},
+    sty(i,n,btn){const g=btn.parentNode;g.style.setProperty('--i',n-1);g.style.setProperty('--c',MISSION_PRESETS.hsr.styles[n-1].color);g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-checked',b===btn));edit(i,o=>{o.sty=+n;o.v=o.v.slice(0,2);});setTimeout(build,200);},
+    fld(i,el){const r=el.closest('.vr');const v=[...r.querySelectorAll('.vf')].map(x=>x.value.trim());edit(i,o=>{if(o.k==='mission'&&o.v[2])v[2]=o.v[2];o.v=D[o.k].raw?[el.value]:v;});},
     rpo(i){rpOpen=rpOpen===i?-1:i;build();},
     rp(i,n){edit(i,o=>{o.re=n;o.rt='';});rpOpen=-1;build();},
     rpt(i){const row=document.getElementById('vcr'+i);if(!row)return;const nm=row.querySelector('select').value,tx=row.querySelector('input').value.trim().replace(/\]/g,')');if(!tx)return;
@@ -7158,6 +7165,7 @@ const LOCAL_FONTS = {
     return `@font-face { font-family: '${family}'; src: ${src.join(', ')};${f.weight ? ` font-weight: ${f.weight};` : ''} font-display: swap; }`;
   });
   const style = document.createElement('style');
+  style.id = 'localFontFaces';
   style.textContent = css.join('\n');
   document.head.appendChild(style);
 })();
@@ -8984,9 +8992,153 @@ function flattenShadows(root) {
   });
 }
 
+/* html2canvas không vẽ được nền chấm bi (radial-gradient lặp) -> vẽ sẵn 1 ô chấm thành ảnh */
+function fixColorFn(root) {
+  /* color-mix() được trình duyệt trả về dạng color(srgb …) mà html2canvas không đọc được → đổi sang rgba() */
+  const win = root.ownerDocument.defaultView;
+  const conv = v => v.replace(/color\(srgb ([\d.e-]+) ([\d.e-]+) ([\d.e-]+)(?: \/ ([\d.e-]+%?))?\)/g,
+    (m, r, g, b, a) => `rgba(${[r, g, b].map(x => Math.round(Math.max(0, Math.min(1, +x)) * 255)).join(', ')}, ${a === undefined ? 1 : parseFloat(a) / (a.endsWith('%') ? 100 : 1)})`);
+  const PROPS = ['color', 'background-color', 'background-image', 'border-top-color', 'border-right-color', 'border-bottom-color', 'border-left-color', 'box-shadow', 'text-shadow', 'outline-color', 'text-decoration-color', '-webkit-text-stroke-color', '-webkit-text-fill-color', 'fill', 'stroke'];
+  const jobs = [];
+  [root, ...root.querySelectorAll('*')].forEach(el => {
+    const cs = win.getComputedStyle(el);
+    PROPS.forEach(p => { const v = cs.getPropertyValue(p); if (v.includes('color(')) jobs.push([el, p, conv(v)]); });
+  });
+  jobs.forEach(([el, p, v]) => el.style.setProperty(p, v, 'important'));
+}
+
+/* html2canvas cắt lệch huy hiệu nhiệm vụ và làm mất/nhạt vài icon SVG → tự vẽ thành canvas */
+function rasterizeIcons(root) {
+  const d = root.ownerDocument, win = d.defaultView;
+  root.querySelectorAll('svg.hm-badge, svg.tg-file-dots, svg.wa-play').forEach(svg => {
+    const cs = win.getComputedStyle(svg), w = parseFloat(cs.width), h = parseFloat(cs.height);
+    if (!w || !h || cs.display === 'none') return;
+    const c = d.createElement('canvas'), k = 2, badge = svg.classList.contains('hm-badge');
+    c.width = Math.round(w * k); c.height = Math.round(h * k);
+    const g = c.getContext('2d');
+    /* ma trận của từng hình so với khung SVG (gồm viewBox và các transform) */
+    const base = svg.getScreenCTM().inverse(), vb = svg.viewBox.baseVal;
+    const z = Math.min(w / vb.width, h / vb.height);
+    const view = new win.DOMMatrix([z, 0, 0, z, (w - vb.width * z) / 2 - vb.x * z, (h - vb.height * z) / 2 - vb.y * z]);
+    svg.querySelectorAll('path, circle, rect').forEach((el, i) => {
+      let m = new win.DOMMatrix();
+      for (let n = el; n && n !== svg; n = n.parentNode) {
+        const t = n.transform && n.transform.baseVal.consolidate();
+        if (t) m = new win.DOMMatrix([t.matrix.a, t.matrix.b, t.matrix.c, t.matrix.d, t.matrix.e, t.matrix.f]).multiply(m);
+      }
+      const num = a => el[a].baseVal.value;
+      let p;
+      if (el.tagName === 'path') p = new win.Path2D(el.getAttribute('d'));
+      else if (el.tagName === 'circle') { p = new win.Path2D(); p.arc(num('cx'), num('cy'), num('r'), 0, Math.PI * 2); }
+      else { p = new win.Path2D(); p.rect(num('x'), num('y'), num('width'), num('height')); }
+      const t = view.multiply(m), st = win.getComputedStyle(el);
+      g.setTransform(k * t.a, k * t.b, k * t.c, k * t.d, k * t.e, k * t.f);
+      g.shadowColor = badge && i === 0 ? 'rgba(0,0,0,0.18)' : 'transparent'; g.shadowBlur = 4 * k; g.shadowOffsetY = 2 * k;
+      if (st.fill !== 'none') { g.globalAlpha = +st.fillOpacity; g.fillStyle = st.fill; g.fill(p, st.fillRule); }
+      if (st.stroke !== 'none') {
+        g.globalAlpha = +st.strokeOpacity; g.strokeStyle = st.stroke; g.lineWidth = parseFloat(st.strokeWidth);
+        g.lineCap = st.strokeLinecap; g.lineJoin = st.strokeLinejoin; g.stroke(p);
+      }
+    });
+    c.setAttribute('class', svg.getAttribute('class'));
+    c.style.cssText = `display:${cs.display};width:${w}px;height:${h}px;filter:none;`;
+    if (cs.position === 'absolute') Object.assign(c.style, {position: 'absolute', left: svg.getBoundingClientRect().width ? cs.left : 'auto', top: cs.top, zIndex: cs.zIndex});
+    svg.replaceWith(c);
+  });
+}
+
+function rasterizeDots(root) {
+  const d = root.ownerDocument, win = d.defaultView;
+  [root, ...root.querySelectorAll('*')].forEach(el => {
+    const cs = win.getComputedStyle(el), bg = cs.backgroundImage;
+    if (!bg.includes('radial-gradient')) return;
+    /* html2canvas pha "transparent" qua màu đen làm nền bị xỉn -> đổi thành cùng màu với alpha 0 */
+    el.style.backgroundImage = bg.replace(/(rgba?\((\d+, \d+, \d+)[^)]*\)[^,()]*), rgba\(0, 0, 0, 0\)/g, '$1, rgba($2, 0)');
+    const sizes = cs.backgroundSize.split(',');
+    let changed = false;
+    const layers = win.getComputedStyle(el).backgroundImage.split(/,\s*(?=(?:repeating-)?(?:radial|linear)-gradient|url\()/).map((layer, i) => {
+      const m = layer.match(/^radial-gradient\((rgba?\([^)]*\)) ([\d.]+)px, (?:transparent|rgba\(0, 0, 0, 0\)) [\d.]+px\)$/);
+      const [w, h] = (sizes[i % sizes.length].match(/[\d.]+(?=px)/g) || []).map(Number);
+      if (!m || !w || !h) return layer;
+      const c = d.createElement('canvas'); c.width = w; c.height = h;
+      const g = c.getContext('2d');
+      g.fillStyle = m[1]; g.beginPath(); g.arc(w / 2, h / 2, +m[2] + 0.25, 0, Math.PI * 2); g.fill();
+      changed = true;
+      return `url(${c.toDataURL()})`;
+    });
+    if (changed) el.style.backgroundImage = layers.join(', ');
+  });
+}
+
+/* Cách 1 (chuẩn nhất): để chính trình duyệt vẽ lại màn hình qua SVG foreignObject -> giữ đủ bóng mờ, gradient, filter.
+   Cách 2 (dự phòng): html2canvas, dùng khi trình duyệt chặn cách 1 */
+async function snapNative(el) {
+  const c = await modernScreenshot.domToCanvas(el, {
+    width: 1080, height: 1920, scale: 1, timeout: 15000,
+    style: {transform: 'none', margin: '0'},
+    fetch: {requestInit: {cache: 'force-cache'}, placeholderImage: placeholderImg(8, 8)}
+  });
+  const g = c.getContext('2d');
+  g.getImageData(0, 0, 1, 1); /* ném lỗi nếu canvas bị khoá (không xuất được) */
+  /* lót đen bên dưới, không truyền backgroundColor vì sẽ đè mất màu nền của giao diện */
+  g.globalCompositeOperation = 'destination-over'; g.fillStyle = '#000'; g.fillRect(0, 0, c.width, c.height);
+  return c;
+}
+/* html2canvas bỏ qua CSS filter -> ảnh đại diện mẫu ở tin thoại bị trắng; tự tính màu rồi vẽ sẵn */
+async function bakePlaceholderFilter(root) {
+  await Promise.all([...root.querySelectorAll('.wa-vav img[src^="data:image/svg"], .wap-v img[src^="data:image/svg"]')].map(async im => {
+    try {
+      const src = new Image(); src.src = im.src; await src.decode();
+      const c = document.createElement('canvas'); c.width = c.height = 200;
+      const g = c.getContext('2d'); g.drawImage(src, 0, 0, 200, 200);
+      const px = g.getImageData(0, 0, 200, 200), a = px.data, S = 1.5;
+      for (let i = 0; i < a.length; i += 4) {
+        const r = a[i] * .6, gr = a[i + 1] * .6, b = a[i + 2] * .6, l = .213 * r + .715 * gr + .072 * b;
+        a[i] = l + (r - l) * S; a[i + 1] = l + (gr - l) * S; a[i + 2] = l + (b - l) * S;
+      }
+      g.putImageData(px, 0, 0);
+      im.style.filter = 'none'; im.src = c.toDataURL(); await im.decode();
+    } catch (e) {}
+  }));
+}
+
+/* Font trong asset/font/ phải được nhúng thẳng (dataURL) thì ảnh SVG mới dùng được.
+   Trả về false khi font đang hiển thị nhưng không đọc được tệp (mở bằng file://) -> dùng cách xuất cũ để giữ đúng font */
+const _fontDone = new Set();
+async function embedLocalFont() {
+  const family = currentFontStack().split(',')[0].replace(/['"]/g, '').trim();
+  if (!LOCAL_FONTS[family] || _fontDone.has(family)) return true;
+  const rules = [...(($('localFontFaces') || {}).sheet || {cssRules: []}).cssRules];
+  const rule = rules.find(r => r.style.getPropertyValue('font-family').replace(/['"]/g, '') === family);
+  if (!rule) return true;
+  for (const m of rule.style.getPropertyValue('src').matchAll(/url\(["']?(asset\/[^"')]+)/g)) {
+    try {
+      const data = await toDataUrlFetch(m[1]);
+      const style = $('localFontFaces'), idx = rules.indexOf(rule), w = LOCAL_FONTS[family].weight;
+      style.sheet.deleteRule(idx);
+      style.sheet.insertRule(`@font-face { font-family: '${family}'; src: url(${data});${w ? ` font-weight: ${w};` : ''} }`, idx);
+      /* ghi lại vào nội dung thẻ style để bản chụp đọc được */
+      style.textContent = [...style.sheet.cssRules].map(r => r.cssText).join('\n');
+      await ensureFonts();
+      /* đổi font làm bong bóng đổi cỡ -> dựng lại rồi chờ trình duyệt dàn trang */
+      renderChat();
+      await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+      _fontDone.add(family);
+      return true;
+    } catch (e) {
+      if (location.protocol === 'file:') break;
+    }
+  }
+  return ![...document.fonts].some(f => f.family.replace(/['"]/g, '') === family && f.status === 'loaded');
+}
+
 const snap = async i => {
   flushRender();
   await ensureFonts();
+  if (window.modernScreenshot && !/^((?!chrome|android).)*safari/i.test(navigator.userAgent)) {
+    try { if (await embedLocalFont()) return await snapNative($('phone' + i)); }
+    catch (e) { console.warn('Xuất kiểu trình duyệt lỗi, chuyển sang html2canvas', e); }
+  }
   return html2canvas($('phone' + i), {
     scale: 1,
     useCORS: true,
@@ -8998,22 +9150,36 @@ const snap = async i => {
       e.style.transform = 'none';
       e.parentElement.style.cssText = 'width:1080px;height:1920px';
       /* html2canvas vẽ bóng đổ lệch thành mảng caro -> bỏ bóng đổ Hi3 khi xuất */
-      if (e.classList.contains('preset-hi3')) e.querySelectorAll('.bubble, .reply-box, .hi3-room, .hi3-room *, .chat-footer *').forEach(n => { n.style.boxShadow = 'none'; });
+      if (e.classList.contains('preset-hi3')) e.querySelectorAll('.bubble, .reply-box, .hi3-room, .hi3-room *').forEach(n => { n.style.boxShadow = 'none'; });
+      /* html2canvas bỏ qua viền inset -> thay bằng border cho khung tên phòng */
+      if (e.classList.contains('preset-hi3')) e.querySelectorAll('.hi3-room').forEach(n => { n.style.border = '2px solid rgba(190, 228, 255, 0.28)'; n.style.padding = '0 28px'; });
       /* html2canvas không vẽ được sọc bản đồ và ghim -> vẽ sẵn thành canvas */
       e.querySelectorAll('.bubble .map').forEach(m => {
         const pin = m.querySelector('svg'), win = d.defaultView, w = m.offsetWidth, h = m.offsetHeight;
         if (!pin || !w || !h) return;
         const c = d.createElement('canvas'); c.width = w; c.height = h;
         const g = c.getContext('2d');
-        g.fillStyle = win.getComputedStyle(m).backgroundColor.replace('rgba(0, 0, 0, 0)', '#c5dcc0'); g.fillRect(0, 0, w, h);
-        g.strokeStyle = 'rgba(0,0,0,0.1)'; g.lineWidth = 3;
-        for (let x = -h; x < w; x += 46) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); }
+        if (m.classList.contains('tg-map')) {
+          /* bản đồ Telegram: sông + lưới đường, vẽ đúng góc như CSS */
+          const axis = (deg, fn) => { const a = deg * Math.PI / 180, L = Math.abs(w * Math.sin(a)) + Math.abs(h * Math.cos(a)); g.save(); g.translate(w / 2, h / 2); g.rotate(a - Math.PI / 2); g.translate(-L / 2, 0); fn(L, w + h); g.restore(); };
+          g.fillStyle = '#efede4'; g.fillRect(0, 0, w, h);
+          [[98, 62, 69], [8, 44, 52]].forEach(([deg, from, to]) => axis(deg, (L, R) => { g.fillStyle = '#fff'; for (let x = from; x < L; x += to) g.fillRect(x, -R, to - from, R * 2); }));
+          axis(115, (L, R) => { g.fillStyle = '#c6dcf5'; g.fillRect(-R, -R, R + L * 0.38, R * 2); });
+        } else {
+          g.fillStyle = win.getComputedStyle(m).backgroundColor.replace('rgba(0, 0, 0, 0)', '#c5dcc0'); g.fillRect(0, 0, w, h);
+          g.strokeStyle = 'rgba(0,0,0,0.1)'; g.lineWidth = 3;
+          for (let x = -h; x < w; x += 46) { g.beginPath(); g.moveTo(x, 0); g.lineTo(x + h, h); g.stroke(); }
+        }
         const vb = (pin.getAttribute('viewBox') || '0 0 24 24').split(/\s+/).map(Number), z = parseFloat(win.getComputedStyle(pin).width) || 82;
         g.translate((w - z) / 2, (h - z) / 2); g.scale(z / vb[2], z / vb[3]); g.fillStyle = '#ef4444';
         pin.querySelectorAll('path').forEach(q => g.fill(new Path2D(q.getAttribute('d')), 'evenodd'));
         c.style.cssText = `display:block;width:${w}px;height:${h}px;`;
         m.style.background = 'none'; m.replaceChildren(c);
       });
+      fixColorFn(e);
+      await bakePlaceholderFilter(e);
+      rasterizeIcons(e);
+      rasterizeDots(e);
       rasterizeTails(e);
       unclipGiShapes(e);
       flattenShadows(e);
