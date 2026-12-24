@@ -2847,6 +2847,57 @@
   .tr-box { display: block; margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(127,127,127,.35); font-size: .86em; line-height: 1.3; opacity: .92; }
   .tr-lb { display: block; font-size: .7em; font-weight: 600; opacity: .6; margin-bottom: 4px; letter-spacing: .02em; }
   .stat-fail span { color: #ff3b30; }
+  /* tin lỗi: tự ẩn giờ và dấu tick */
+  .phone-mockup:not(.preset-discord):not(.preset-zalo) .msg-row:is(.is-failed, :has(+ .stat-fail)) :is(.tm, .hi3-tm, .df-tm, .side-tm, .zalo-time, .zalo-pill, .gi-time, .tg-sp, .tg-meta, .wa-sp, .wa-meta) { display: none; }
+  .phone-mockup:not(.preset-discord) .msg-row.has-tm:is(.is-failed, :has(+ .stat-fail)) > .avatar-container { margin-bottom: 0; }
+  /* Zalo: giãn khỏi bong bóng, nền đen trong suốt */
+  .phone-mockup.preset-zalo .stat.stat-fail, .phone-mockup.preset-zalo:not(.light) .stat.stat-fail { margin-top: 11px; color: #fff; }
+  .phone-mockup.preset-telegram .stat.stat-fail { margin-top: 4px; }
+  .phone-mockup.preset-zalo .stat-fail span { color: #fff; }
+  /* Zalo: mọi thông báo hệ thống / viên trạng thái đều nền đen có độ mờ */
+  .phone-mockup.preset-zalo.light :is(.system-date-notice, .stat, .zalo-pill) { background: rgba(0, 0, 0, 0.21); color: #fff; }
+  .phone-mockup.preset-zalo .msg-group .stat { margin-top: 11px; font-size: 30px; padding: 10px 20px; }
+  .phone-mockup.preset-telegram .msg-group .stat.stat-fail { margin-top: 8px; }
+  /* Zalo: số đo lấy từ ảnh chụp app thật */
+  .phone-mockup.preset-zalo.light .chat-header { background: linear-gradient(90deg, #447af5, #54b9f2) !important; }
+  .phone-mockup.preset-zalo .chat-body { padding-left: 34px; padding-right: 46px; gap: 34px; }
+  .phone-mockup.preset-zalo .msg-group { gap: 15px; }
+  .phone-mockup.preset-zalo .msg-row { gap: 18px; }
+  .phone-mockup.preset-zalo .bubble:not(.media):not(.big) { font-size: 46px; line-height: 55px; padding: 27px 30px 25px; border-radius: 30px; }
+  .phone-mockup.preset-zalo .bubble:not(.media):not(.big):has(.zalo-time) { padding-bottom: 14px; }
+  .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big) { color: #222 !important; }
+  .phone-mockup.preset-zalo.light .msg-group.right .bubble:not(.media):not(.big) { border-color: #6fbcdc; }
+  .phone-mockup.preset-zalo .zalo-time { font-size: 33px; }
+  .phone-mockup.preset-zalo .zalo-inside-name { font-size: 35px; }
+  .phone-mockup.preset-zalo .msg-group .stat { font-size: 33px; margin-top: -3px; }
+  .phone-mockup.preset-zalo .zalo-inside-name { margin-bottom: 12px; }
+  .phone-mockup.preset-zalo .bubble:not(.media):not(.big):has(.zalo-inside-name) { padding-top: 20px; }
+  /* Joylada, HI3, Genshin, HSR: chỉ icon ! đỏ cạnh trái tin lỗi */
+  .msg-row .fail-side { position: absolute; width: 46px; height: 46px; display: block; }
+  /* Def / fake chat: icon ở chỗ của giờ */
+  .phone-mockup:is(.preset-default, .preset-fakechat) .fail-side { bottom: 0; }
+  .phone-mockup:is(.preset-default, .preset-fakechat) .msg-group.right .fail-side { right: calc(100% + 16px); }
+  .phone-mockup:is(.preset-default, .preset-fakechat) .msg-group.left .fail-side { left: calc(100% + 16px); }
+  /* HI3 (riêng) */
+  .phone-mockup.preset-hi3 .fail-side { bottom: 0; }
+  .phone-mockup.preset-hi3 .msg-group.right .fail-side { right: calc(100% + 18px); }
+  .phone-mockup.preset-hi3 .msg-group.left .fail-side { left: calc(100% + 18px); }
+  .phone-mockup.preset-hi3.hide-tm .hi3-tm.is-sending { display: block; }
+  /* Genshin (riêng): giữ như cũ, giữa bong bóng */
+  .phone-mockup.preset-gi .fail-side { right: calc(100% + 16px); top: 50%; transform: translateY(-50%); }
+  /* HSR (riêng): giữ như cũ */
+  .phone-mockup.preset-hsr .fail-side { right: calc(100% + 16px); top: 50%; transform: translateY(-50%); }
+  .msg-row .fail-side svg { width: 100% !important; height: 100% !important; display: block; }
+  /* Def / fake chat: giờ cạnh cuối bong bóng */
+  .phone-mockup:is(.preset-default, .preset-fakechat) .bubble-box { position: relative; }
+  .phone-mockup:is(.preset-default, .preset-fakechat) .msg-group { max-width: 84%; }
+  .df-tm { position: absolute; bottom: 2px; white-space: nowrap; font-size: 26px; line-height: 1.2; opacity: 0.62; pointer-events: none; }
+  .msg-group.left .df-tm { left: calc(100% + 14px); }
+  .msg-group.right .df-tm { right: calc(100% + 14px); text-align: right; }
+  .hide-tm .df-tm:not(.is-sending) { display: none; }
+  /* Messenger: trạng thái hạ xuống; Zalo: avatar đã xem giãn khỏi bong bóng */
+  .phone-mockup.preset-messenger .msg-group .stat { margin-top: 8px; }
+  .phone-mockup.preset-zalo .seen-row { margin-top: 4px; }
   .dc-tag { display: inline-flex; align-items: center; gap: 8px; height: 46px; padding: 0 14px; border-radius: 12px; background: #4e5058; color: #f2f3f5; font-size: 28px; font-weight: 700; line-height: 1; align-self: center; flex: none; }
   .phone-mockup.preset-discord.light .dc-tag { background: #e3e5e8; color: #313338; }
   .dc-tag-ic { width: 22px; height: 22px; border-radius: 6px; background: currentColor; opacity: .8; display: inline-block; }
@@ -3456,6 +3507,42 @@
   .phone-mockup.preset-gi .msg-row:not(.first) .sender-name { display: none; }
   .phone-mockup.preset-gi .sender-name { font-size: 30px; }
   .phone-mockup.preset-gi .bubble:not(.media):not(.big) { padding: 20px 32px; }
+
+  /* ===== WhatsApp sáng: theo ảnh chụp app thật ===== */
+  .phone-mockup.preset-whatsapp.light :is(.chat-body:not([style*="url("]), .chat-footer) { background-color: #f5f1eb !important; background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22250%22%20height%3D%22250%22%20viewBox%3D%220%200%20250%20250%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23e4ddd2%22%20stroke-width%3D%222.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2230%22%20cy%3D%2230%22%20r%3D%2217%22/%3E%3Cpath%20d%3D%22M80%2020l6%2013%2014%202-10%2010%203%2014-13-7-13%207%203-14-10-10%2014-2zM140%2055c-30-18-20-42%200-24%2020-18%2030%206%200%2024zM190%2025h34v24a17%2017%200%200%201-34%200zM224%2030c14%200%2014%2018-2%2018M20%20100c20-24%2044-4%2030%2010H20c-14%200-14-12%200-10M90%2090l50%2016-50%2016%2012-16zM170%2090c28%200%2028%2036%200%2036-6%2010-14%2010-14%2010l3-13c-16-8-10-33%2011-33M225%2095l14%2040-28-12zM25%20160h36v36H25zM33%20172h20M33%20183h14M100%20205c0-40%2030-55%2045-55-2%2030-20%2055-45%2055l30-37M185%20165a20%2020%200%201%200%20.1%200M185%20150v-8M185%20214v-8M213%20185h9M150%20230h30M60%20225l10%2012%2018-22M225%20215l10%2010-10%2010-10-10z%22/%3E%3C/g%3E%3C/svg%3E") !important; background-size: 340px 340px !important; }
+  .phone-mockup.preset-whatsapp.light .chat-header { border-bottom: 2px solid #ece9e4; }
+  .phone-mockup.preset-whatsapp .header-group-avatar { width: 104px; height: 104px; }
+  .phone-mockup.preset-whatsapp .chat-header-title { font-size: 47px; }
+  .phone-mockup.preset-whatsapp .chat-header-sub { font-size: 35px; }
+  .phone-mockup.preset-whatsapp.style-grouped .msg-group .msg-row .bubble { border-radius: 42px; }
+  .phone-mockup.preset-whatsapp .bubble a, .phone-mockup.preset-whatsapp .wa-url { color: #2f7a55; text-decoration: underline; word-break: break-all; }
+  .phone-mockup.preset-whatsapp .bubble.media:not(.stkmsg) { background: var(--bc) !important; color: var(--bfg) !important; padding: 10px !important; box-shadow: 0 1px 1px rgba(11,20,26,.18); }
+  .phone-mockup.preset-whatsapp .bubble.media .wa-meta { position: static; display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 10px 14px 4px; }
+  .phone-mockup.preset-whatsapp .bubble.media:has(.imgs, .vid):not(:has(.cap)) .wa-meta { position: absolute; right: 18px; bottom: 14px; padding: 0; color: #fff; text-shadow: 0 1px 3px #000; }
+  .wa-map { position: relative; width: 740px; max-width: 100%; border-radius: 34px; overflow: hidden; }
+  .wa-map svg { display: block; width: 100%; height: 400px; }
+  .wa-map b { position: absolute; left: 36px; bottom: 30px; font-size: 38px; color: #2c6fd6; text-shadow: 0 0 6px #fff; }
+  .wa-link { width: 800px; max-width: 100%; box-sizing: border-box; background: rgba(0,0,0,.04); border-radius: 32px; padding: 30px 28px; display: flex; flex-direction: column; gap: 24px; font-size: 42px; }
+  .wa-link b { font-weight: 400; } .wa-link span { font-size: 40px; }
+  .phone-mockup.preset-whatsapp .wa-url { padding: 24px 24px 0; max-width: 800px; font-size: 46px; }
+  .wa-btns { display: grid; grid-template-columns: 1fr 1fr; margin: 12px -10px -10px; border-top: 2px solid rgba(0,0,0,.09); color: #3f805b; text-align: center; font-size: 45px; min-width: 780px; }
+  .wa-btns span { padding: 30px 20px; } .wa-btns span + span { border-left: 2px solid rgba(0,0,0,.09); }
+  .wa-fwd { position: absolute; top: 50%; margin-top: -46px; width: 92px; height: 92px; border-radius: 50%; background: rgba(110,110,110,.3); display: flex; align-items: center; justify-content: center; }
+  .msg-group.right .wa-fwd { right: calc(100% + 28px); } .msg-group.left .wa-fwd { left: calc(100% + 28px); }
+  .wa-fwd svg { width: 62px; height: 62px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .phone-mockup.preset-whatsapp.light .system-date-notice { font-size: 36px; padding: 16px 28px; border-radius: 22px; }
+  .phone-mockup.preset-whatsapp .system-date-notice.wa-enc { max-width: 860px; font-size: 39px; line-height: 1.25; text-align: center; font-weight: 400; }
+  .phone-mockup.preset-whatsapp.light .system-date-notice.wa-enc { background: #fdf0d5; }
+  .wa-enc svg { width: 34px; height: 34px; fill: currentColor; margin-right: 12px; vertical-align: -3px; }
+  .phone-mockup.preset-whatsapp.light .chat-footer .wa-btn { background: #52a56a; }
+  .phone-mockup.preset-whatsapp .bubble.media .card { background: transparent !important; }
+  .phone-mockup.preset-whatsapp .bubble.media .card:has(.cav) { padding: 14px; min-width: 780px; }
+  .phone-mockup.preset-whatsapp .bubble.media .card .cav { width: 126px; height: 126px; }
+  .phone-mockup.preset-whatsapp .bubble.media .card .cav + div b { font-size: 50px; font-weight: 400; color: #3f805b; }
+  .wa-link svg { width: 44px; height: 44px; vertical-align: -8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .phone-mockup.preset-whatsapp .msg-group.right .reacts { left: auto; right: 14px; bottom: -52px; }
+  .phone-mockup.preset-whatsapp .msg-row .bubble-box:has(.reacts) { margin-bottom: 48px; }
+  .phone-mockup.preset-whatsapp .bubble :is(.wa-sp, .wa-meta) { font-size: 34px; }
 </style>
 </head>
 <body>
@@ -3558,6 +3645,11 @@
           <button type="button" class="pill" onclick="insertAtCursor('\n[Hôm nay 09:00]\n')">[Thông báo]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[unsent]')">[unsent]</button>
           <button type="button" class="pill" id="pillMission" style="display:none" onclick="insertAtCursor('\n[mission: Đã nhận nhiệm vụ | Tên nhiệm vụ | #b78bef]\n')">[mission: ]</button>
+          <span class="pill" id="pillHi3Color" style="display:none;gap:8px;align-items:center">
+            <input type="color" id="hi3Pick" value="#ff5c8a" title="Chọn màu (hoặc gõ mã hex trong mã lệnh)" style="width:30px;height:22px;padding:0;border:none;background:none">
+            <button type="button" class="pill" title="Bôi đen đoạn chữ rồi bấm; không bôi đen thì chèn thẻ tại con trỏ" onclick="hi3Color('text')">Màu chữ</button>
+            <button type="button" class="pill" title="Đổi màu tên ở tin tại con trỏ" onclick="hi3Color('name')">Màu tên</button>
+          </span>
           <button type="button" class="pill" id="pillSelect" hidden onclick="insertAtCursor('\n[select: Đáp án 1 | Đáp án 2]\n')">[select: ]</button>
           <button type="button" class="pill" onclick="insertAtCursor('[typing]')">[typing]</button>
         </div>
@@ -6772,7 +6864,7 @@
       </div>
       <div class="gp-row" onclick="pickSyntax(' [sent]')">
         <div class="gp-codes"><code>[sending]</code> <code>[sent]</code> <code>[delivered]</code> <code>[seen]</code> <code>[seen: Nam, Linh]</code> <code>[seen: 3]</code> <code>[failed]</code></div>
-        <span>Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)</span>
+        <span>Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram chỉ nhận sending/failed · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)</span>
       </div>
 
       <div class="gp-row" onclick="pickSyntax(' [translated: Bản dịch ở đây]')">
@@ -7123,8 +7215,8 @@ const PRESET_CONFIGS = {
   whatsapp: {
     label: 'WhatsApp',
     dark:  { header: '#202c33', icon: '#aebac1', bgType: 'color', bg: '#0b141a', right: '#005c4b', left: '#202c33', leftAlt: '#202c33' },
-    light: { header: '#008069', icon: '#ffffff', bgType: 'color', bg: '#efeae2', right: '#d9fdd3', left: '#ffffff', leftAlt: '#ffffff' },
-    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: 'trực tuyến', draftPlaceholder: 'Tin nhắn', font: 'roboto', fs: 44
+    light: { header: '#ffffff', icon: '#0a1014', bgType: 'color', bg: '#f5f1eb', right: '#dcfdd3', left: '#ffffff', leftAlt: '#ffffff' },
+    bubbleStyle: 'grouped', showRightAvatar: false, subtitle: 'trực tuyến', draftPlaceholder: 'Nhắn tin', font: 'roboto', fs: 46
   },
   instagram: {
     label: 'Instagram',
@@ -7570,6 +7662,26 @@ function insertAtCursor(t) {
   ta.value = ta.value.slice(0, s) + t + ta.value.slice(e);
   ta.focus();
   ta.selectionStart = ta.selectionEnd = s + t.length;
+  renderChat();
+}
+
+/* HI3: chèn mã màu. 'text' bọc đoạn đang chọn, 'name' gắn [namecolor] vào dòng đang đứng */
+function hi3Color(kind) {
+  const ta = $('scriptInput');
+  if (!ta) return;
+  const c = $('hi3Pick').value, v = ta.value, s = ta.selectionStart, e = ta.selectionEnd;
+  if (kind === 'text') {
+    insertAtCursor(`<color=${c}>${v.slice(s, e)}</color>`);
+    if (s === e) ta.selectionStart = ta.selectionEnd = ta.selectionStart - 8;
+    return;
+  }
+  const from = v.lastIndexOf('\n', s - 1) + 1, next = v.indexOf('\n', from), to = next < 0 ? v.length : next;
+  let line = v.slice(from, to).replace(/\s*\[namecolor:[^\]]*\]/i, '');
+  if (!line.trim()) return;
+  line += ` [namecolor: ${c}]`;
+  ta.value = v.slice(0, from) + line + v.slice(to);
+  ta.focus();
+  ta.selectionStart = ta.selectionEnd = from + line.length;
   renderChat();
 }
 
@@ -8525,10 +8637,10 @@ function readHi3Directives(src) {
     .replace(/^[ \t]*\[badge:[ \t]*(.+?)[ \t]*\|[ \t]*(.+?)[ \t]*\][ \t]*$/gim, (_, n, t) => { get(n).badge = t; return ''; });
 }
 const colorTags = t => t.replace(/&lt;color=(#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4}))&gt;([\s\S]*?)(?:&lt;\/color&gt;|$)/gi, '<span style="color:$1">$2</span>');
-function senderNameHTML(name, preset) {
+function senderNameHTML(name, preset, color) {
   if (preset === 'hi3') {
     const c = HI3_STYLE[name] || {};
-    return `<div class="sender-name"${c.name ? ` style="color:${c.name}"` : ''}>${esc(name)}${c.badge ? `<span class="hi3-badge">${esc(c.badge)}</span>` : ''}</div>`;
+    return `<div class="sender-name"${color || c.name ? ` style="color:${color || c.name}"` : ''}>${esc(name)}${c.badge ? `<span class="hi3-badge">${esc(c.badge)}</span>` : ''}</div>`;
   }
   const m = preset === 'gi' && /^([1-4])P\s+(.+)$/.exec(name);
   return `<div class="sender-name">${m ? `<span class="gi-pbadge"><i>${m[1]}P</i></span>${esc(m[2])}` : esc(name)}</div>`;
@@ -8544,7 +8656,9 @@ const fmt = s => {
     .replace(/(https?:\/\/[^\s<\u0003]+)/g, '<a>$1</a>')
     .replace(/(^|\s)(@[^\s<\u0003]+)/g, '$1<span class="mn">$2</span>')
     .replace(/:([A-Za-z0-9_]{2,32}):/g, (m, n) => { const e = emoByName(n); return e ? `<img class="cemo" src="${esc(e.src)}" alt=":${n}:">` : m; });
-  const out = currentPreset === 'hi3' ? colorTags(t) : t;
+  const t2 = currentPreset === 'whatsapp' ? t.replace(/(^|\s)((?:[a-z0-9-]+\.)+(?:com|io|org|net|vn)(?:\/[^\s<]*)?)(?=\s|$)/gi, '$1<a>$2</a>') : null;
+  if (t2 !== null) return t2.replace(/\u0003(\d+)\u0003/g, (_, k) => '<code>' + codes[k] + '</code>');
+  const out = currentPreset === 'hi3' ? colorTags(t) : t.replace(/&lt;color=#[0-9a-f]{3,8}&gt;|&lt;\/color&gt;/gi, ''); /* mã màu chỉ dành cho HI3, giao diện khác ẩn thẻ */
   return out.replace(/\u0003(\d+)\u0003/g, (_, k) => '<code>' + codes[k] + '</code>');
 };
 
@@ -8578,6 +8692,8 @@ function bubbleHTML(c, side) {
     const s = imgSrc(P[0]);
     return {cls: 'media', html: `<div class="vid">${s ? `<img src="${esc(s)}" ${crs(s)}>` : ''}<i>${svgSolid('play', '#ffffff', '', 64)}</i><span>${esc(P[1] || '')}</span></div>`};
   }
+  if (currentPreset === 'whatsapp' && k === 'location') return card(`<div class="wa-map"><svg viewBox="0 0 370 200"><rect width="370" height="200" fill="#f2f0f3"/><path d="M0 0H190L140 70 100 200H0Z" fill="#a5d8ea"/><path d="M110 130L370 40M150 0L210 200M230 0l40 200M300 0l20 200M120 175L370 130M190 20l180 80" stroke="#c9ced8" stroke-width="4" fill="none"/><path d="M185 48c-11 0-18 8-18 18 0 13 18 32 18 32s18-19 18-32c0-10-7-18-18-18z" fill="#ea4f55"/><circle cx="185" cy="66" r="6" fill="#8f1f26"/></svg>${a ? `<b>${esc(a)}</b>` : ''}</div>`);
+  if (currentPreset === 'whatsapp' && k === 'link') return card(`<div class="wa-link"><b>${esc(P[1] || P[0])}</b><span><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8 12h8"/></svg> ${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</span></div><div class="wa-url">${esc(P[0])}</div>`);
   if (k === 'mission') return {cls: 'media mission', html: missionRender(_missionPreset, P, false)};
   if (k === 'sticker') {
     const st = stkByName(a), src = st ? st.src : (/^(https?:|data:)/i.test(a) ? a : '');
@@ -8728,6 +8844,50 @@ function rasterizeTails(root) {
   });
 }
 
+/* html2canvas cắt phần SVG tràn ra ngoài khung -> nới khung SVG của Genshin để giữ đuôi bong bóng */
+function unclipGiShapes(root) {
+  const P = 40;
+  root.querySelectorAll('svg.gi-shape').forEach(svg => {
+    const w = +svg.getAttribute('width'), h = +svg.getAttribute('height');
+    if (!w || !h) return;
+    svg.setAttribute('width', w + P * 2); svg.setAttribute('height', h + P * 2);
+    svg.setAttribute('viewBox', `${-P} ${-P} ${w + P * 2} ${h + P * 2}`);
+    Object.assign(svg.style, {left: -P + 'px', top: -P + 'px', width: w + P * 2 + 'px', height: h + P * 2 + 'px', maxWidth: 'none'});
+  });
+}
+/* html2canvas vẽ box-shadow thành mảng xám méo -> thay bằng một lớp nền bo góc đặt ngay dưới phần tử */
+function flattenShadows(root) {
+  const d = root.ownerDocument, win = d.defaultView;
+  const jobs = [];
+  root.querySelectorAll('*').forEach(el => {
+    const up = el.parentElement;
+    if (up && el.namespaceURI === 'http://www.w3.org/1999/xhtml' && win.getComputedStyle(el).boxShadow !== 'none' && win.getComputedStyle(up).position === 'static') up.style.position = 'relative';
+  });
+  root.querySelectorAll('*').forEach(el => {
+    if (el.namespaceURI !== 'http://www.w3.org/1999/xhtml') return;
+    const cs = win.getComputedStyle(el);
+    if (cs.boxShadow === 'none') return;
+    jobs.push({el, shadows: cs.boxShadow.split(/,(?![^(]*\))/), w: el.offsetWidth, h: el.offsetHeight, x: el.offsetLeft, y: el.offsetTop,
+      r: [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].map(v => v.includes('%') ? Math.min(el.offsetWidth, el.offsetHeight) * parseFloat(v) / 100 : parseFloat(v) || 0),
+      pos: cs.position, z: cs.zIndex});
+  });
+  jobs.forEach(({el, shadows, w, h, x, y, r, pos, z}) => {
+    el.style.boxShadow = 'none';
+    if (!w || !h || !el.parentElement) return;
+    shadows.forEach(sh => {
+      if (/inset/.test(sh)) return;
+      const color = (sh.match(/rgba?\([^)]*\)|#[0-9a-f]+/i) || [])[0];
+      const [dx = 0, dy = 0, blur = 0, spread = 0] = sh.replace(color, '').trim().split(/\s+/).map(parseFloat);
+      /* bóng nhoè lớn (nổi khối) bỏ hẳn; chỉ giữ viền và bóng mảnh */
+      if (!color || blur > 4 || (!dx && !dy && !spread)) return;
+      const u = d.createElement('i');
+      u.style.cssText = `position:absolute;display:block;margin:0;padding:0;pointer-events:none;left:${x + dx - spread}px;top:${y + dy - spread}px;width:${w + spread * 2}px;height:${h + spread * 2}px;background:${color};border-radius:${r.map(v => (v ? v + spread : 0) + 'px').join(' ')};z-index:${z === 'auto' ? 0 : z};`;
+      el.parentElement.insertBefore(u, el);
+    });
+    if (pos === 'static') el.style.position = 'relative';
+  });
+}
+
 const snap = async i => {
   flushRender();
   await ensureFonts();
@@ -8759,6 +8919,8 @@ const snap = async i => {
         m.style.background = 'none'; m.replaceChildren(c);
       });
       rasterizeTails(e);
+      unclipGiShapes(e);
+      flattenShadows(e);
       await inlineExternalImages(e);
     }
   });
@@ -8957,6 +9119,83 @@ function hsrFitSelect() {
     });
   });
 }
+function placeFailIcons() {
+  /* Telegram đang gửi: đồng hồ thay dấu tick ngay trong bong bóng */
+  document.querySelectorAll('.phone-mockup .tg-sending').forEach(m => {
+    const row = m.previousElementSibling;
+    if (row) row.querySelectorAll('.tg-sp svg, .tg-meta svg, .wa-sp svg, .wa-meta svg').forEach(v => {
+      v.setAttribute('viewBox', '0 0 24 24');
+      v.innerHTML = '<circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.5V12l-2.8 2.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+    });
+    m.remove();
+  });
+  /* WhatsApp: trạng thái chỉ là icon cạnh giờ, không có dòng chữ bên dưới */
+  document.querySelectorAll('.phone-mockup.preset-whatsapp .msg-group.right .error-badge').forEach(b => {
+    const row = b.closest('.msg-row'), m = document.createElement('i');
+    m.className = 'wa-st'; m.dataset.st = 'failed'; m.hidden = true;
+    b.remove(); row.after(m);
+  });
+  document.querySelectorAll('.phone-mockup .wa-st').forEach(m => {
+    const row = m.previousElementSibling, kind = m.dataset.st;
+    m.remove();
+    if (!row || !row.closest('.msg-group.right')) return;
+    let ics = row.querySelectorAll('.wa-sp svg, .wa-meta svg');
+    if (!ics.length) {
+      let t = row.querySelector('.tm');
+      if (!t) { t = document.createElement('div'); t.className = 'tm'; row.querySelector('.bubble-wrapper').appendChild(t); }
+      t.insertAdjacentHTML('beforeend', '<svg style="width:34px;height:24px;margin-left:6px;vertical-align:-3px"></svg>');
+      ics = [t.lastElementChild];
+    }
+    ics.forEach(v => {
+      v.setAttribute('viewBox', '0 0 18 12');
+      v.style.color = kind === 'seen' ? '#3b7ff5' : kind === 'failed' ? '#f15c6d' : '';
+      v.style.fill = 'none';
+      const line = d => `<path d="${d}" fill="none" stroke="${kind === 'seen' ? '#3b7ff5' : 'currentColor'}" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+      if (kind !== 'seen' && kind !== 'failed') v.style.color = 'rgba(134,150,160,1)';
+      v.innerHTML = kind === 'sending' ? '<circle cx="9" cy="6" r="5" fill="none" stroke="currentColor" stroke-width="1.3"/>' + line('M9 3.2V6l-1.8 1.4')
+        : kind === 'failed' ? '<circle cx="9" cy="6" r="6" fill="currentColor"/><path d="M9 2.8v3.8M9 8.9v.1" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>'
+        : kind === 'sent' ? line('M4 6.5L7.2 9.7L14 2.3')
+        : line('M1 6.5L4.2 9.7L11 2.3M8.3 8.8L9.2 9.7L16 2.3');
+    });
+  });
+  /* Def / fake chat: đang gửi ghi ngay chỗ giờ */
+  document.querySelectorAll('.phone-mockup .df-sending').forEach(m => {
+    const box = m.previousElementSibling && m.previousElementSibling.querySelector('.bubble-box');
+    m.remove();
+    if (!box) return;
+    let t = box.querySelector('.df-tm');
+    if (!t) { t = document.createElement('div'); box.appendChild(t); }
+    t.className = 'df-tm is-sending'; t.textContent = 'Đang gửi';
+  });
+  /* HI3 (riêng): đang gửi ghi ở chỗ giờ */
+  document.querySelectorAll('.phone-mockup.preset-hi3 .hi3-sending').forEach(m => {
+    const box = m.previousElementSibling && m.previousElementSibling.querySelector('.bubble-box');
+    m.remove();
+    if (!box) return;
+    let t = box.querySelector('.hi3-tm');
+    if (!t) { t = document.createElement('div'); box.appendChild(t); }
+    t.className = 'hi3-tm is-sending'; t.textContent = 'Đang gửi';
+  });
+  /* dấu ! (tin bắt đầu bằng !) cũng về cùng chỗ với giờ */
+  document.querySelectorAll(['default', 'fakechat', 'hi3'].map(k => `.phone-mockup.preset-${k} .error-badge`).join(',')).forEach(b => {
+    const row = b.closest('.msg-row'), box = row && row.querySelector('.bubble-box');
+    if (!box) return;
+    const ic = document.createElement('span');
+    ic.className = 'fail-side'; ic.title = 'Gửi không thành công';
+    ic.innerHTML = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="#ff3b30"/><path d="M12 7v6.2M12 16.4v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>';
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    row.classList.add('is-failed'); box.appendChild(ic); b.remove();
+  });
+  document.querySelectorAll(['default', 'fakechat', 'hi3', 'gi', 'hsr'].map(k => `.phone-mockup.preset-${k} .stat-fail`).join(',')).forEach(st => {
+    const row = st.previousElementSibling, box = row && row.querySelector('.bubble-box');
+    if (!box) return;
+    const ic = document.createElement('span');
+    ic.className = 'fail-side'; ic.title = 'Gửi không thành công'; ic.appendChild(st.querySelector('svg'));
+    if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+    if (!box.querySelector('.fail-side')) box.appendChild(ic);
+    row.classList.add('is-failed'); st.remove();
+  });
+}
 function giFitShapes() {
   if (!giRO && window.ResizeObserver) giRO = new ResizeObserver(es => es.forEach(e => giFitOne(e.target, e.target.classList.contains('bubble') ? 'bubble' : 'tab')));
   document.querySelectorAll('.phone-mockup.preset-gi').forEach(ph => {
@@ -9109,6 +9348,8 @@ function stripInlineTags(raw) {
        .replace(/\[time:\s*[^\]]*\]\s*/i, '')
        .replace(/\[fwd:\s*[^\]]*\]\s*/i, '')
        .replace(/\[edited\]\s*/i, '')
+       .replace(/\[namecolor:\s*[^\]]*\]\s*/i, '')
+       .replace(/<\/?color[^>]*>/gi, '')
        .replace(/\[translated:\s*[^\]]*\]\s*/i, '')
        .replace(/\[react:\s*[^\]]*\]\s*/gi, '')
        .trim();
@@ -9202,6 +9443,8 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const u = it.u;
   let c = it.c.trim(), err = false, reply = null, reacts = [];
   if (c[0] === '!') { err = true; c = c.slice(1).trim(); }
+  let nameColor = '';
+  c = c.replace(/\[namecolor:\s*(#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4}))\s*\]\s*/i, (_, v) => { nameColor = v; return ''; });
   c = c.replace(/\[reply:\s*([^\]]*)\]\s*/i, (_, t) => { reply = resolveReply(t, it.n); return ''; });
   let tm = '', fw = '', ed = false;
   c = c.replace(/\[time:\s*([^\]]*)\]\s*/i, (_, t) => { tm = t; return ''; })
@@ -9247,7 +9490,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const showOutsideName = !hideNames && !isInsideNamePreset && (
     !hasReply && (side === 'left' ? firstLike : (showRightAv && firstLike))
   );
-  const nameHTML = showOutsideName ? senderNameHTML(u.name, preset) : '';
+  const nameHTML = showOutsideName ? senderNameHTML(u.name, preset, nameColor) : '';
   const fwInName = preset === 'hi3' && fw && nameHTML;
 
   let insideHeaderHTML = '';
@@ -9286,24 +9529,27 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
     inlineStamp = /tgfile|tgcard/.test(b.cls || '')
       ? `<span class="tg-meta">${metaIn}</span>`
       : `<span class="tg-sp">${metaIn}</span><span class="tg-meta">${metaIn}</span>`;
-  } else if (preset === 'whatsapp' && !isMediaOrBig && !isTyping) {
-    const metaIn = `${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}${side === 'right' ? svgSolid('checkDouble', '#53bdeb', '', 34) : ''}`;
-    inlineStamp = `<span class="wa-sp">${metaIn}</span><span class="wa-meta">${metaIn}</span>`;
+  } else if (preset === 'whatsapp' && !/big|stkmsg/.test(b.cls || '') && !isTyping) {
+    const metaIn = `${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}${side === 'right' ? '<svg viewBox="0 0 18 12" style="width:36px;height:24px"><path d="M1 6.5L4.2 9.7L11 2.3M8.3 8.8L9.2 9.7L16 2.3" fill="none" stroke="#3b7ff5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>' : ''}`;
+    inlineStamp = (isMediaOrBig ? '' : `<span class="wa-sp">${metaIn}</span>`) + `<span class="wa-meta">${metaIn}</span>`
+      + (/^\[contact\b/i.test(c) ? '<div class="wa-btns"><span>Nhắn tin</span><span>Thêm người liên hệ</span></div>' : '');
   } else if (zaloInlineOn) {
     const tLabel = tm || '09:41';
     inlineStamp = `<span class="zalo-time">${ed ? 'đã sửa · ' : ''}${esc(tLabel)}</span>`;
   }
 
-  const waInline = preset === 'whatsapp' && !isMediaOrBig && !isTyping;
+  const waInline = preset === 'whatsapp' && !/big|stkmsg/.test(b.cls || '') && !isTyping;
   const sideTmOn = preset === 'line' || preset === 'kakao';
   const noAutoTm = preset === 'messenger' || preset === 'imessage' || preset === 'instagram';
   const autoShow = !tmExplicit && clock.on && lastOfGroup && Boolean(tm) && !noAutoTm;
-  const showOutsideTime = (tmExplicit || ed || autoShow) && preset !== 'telegram' && !waInline && !sideTmOn && preset !== 'hi3' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
+  const dfSide = preset === 'default' || preset === 'fakechat';
+  const dfTm = dfSide && (tmExplicit || ed || autoShow) && Boolean(tm || ed) && !isTyping;
+  const showOutsideTime = !dfSide && (preset === 'instagram' ? ed : (tmExplicit || ed || autoShow)) && preset !== 'telegram' && !waInline && !sideTmOn && preset !== 'hi3' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
   const sideTm = (sideTmOn && !isTyping && (lastOfGroup || tmExplicit)) ? `<div class="side-tm">${preset === 'kakao' && side === 'right' ? '<b class="kk-un">1</b>' : ''}${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}</div>` : '';
-  const tmText = (preset === 'imessage' && ed && !tmExplicit) ? 'đã chỉnh sửa' : ((ed ? 'đã chỉnh sửa · ' : '') + tm);
+  const tmText = preset === 'instagram' ? 'đã chỉnh sửa' : (preset === 'imessage' && ed && !tmExplicit) ? 'đã chỉnh sửa' : ((ed ? 'đã chỉnh sửa · ' : '') + tm);
 
   const hi3Tm = preset === 'hi3' && (tmExplicit || ed || autoShow) && Boolean(tm || ed) && !isTyping;
-  const tmBelow = Boolean((showOutsideTime && tm) || (zaloPill && tm));
+  const tmBelow = Boolean((showOutsideTime && tm && preset !== 'instagram') || (zaloPill && tm));
   return `<div class="msg-row ${cls}${tmBelow ? ' has-tm' : ''}">
     ${showAvatar ? `<div class="avatar-container">${avHTML(u, 'avatar')}</div>` : ''}
     <div class="bubble-wrapper ${reacts.length ? 'hasr' : ''}">
@@ -9317,6 +9563,8 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}${preset === 'hi3' ? (((HI3_STYLE[u.name] || {}).text) || (u.color && !/^#f{3}(f{3})?$/i.test(u.color) ? u.color : '')).replace(/^(?=#)/, ';--hi3-tx:') : ''}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
         ${preset === 'zalo' && /media|zlfile/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
         ${reacts.length ? `<div class="reacts"${preset === 'gi' && side === 'right' ? ` style="--react-bg:${u.color}"` : ''}>${reacts.map(rxHTML).join(' ')}</div>` : ''}
+        ${preset === 'whatsapp' && /^\[(location|contact|link)\b/i.test(c) ? '<span class="wa-fwd"><svg viewBox="0 0 24 24"><path d="M4 18v-3a5 5 0 0 1 5-5h3M9 5l5 5-5 5M14 5l5 5-5 5"/></svg></span>' : ''}
+        ${dfTm ? `<div class="df-tm">${ed ? 'đã sửa' + (tm ? '<br>' : '') : ''}${esc(tm)}</div>` : ''}
         ${hi3Tm ? `<div class="hi3-tm">${esc(tmText.replace(/\s*·\s*$/, ''))}</div>` : ''}
       </div>
       ${zaloPill && tm ? `<div class="zalo-pill">${esc(tm)}</div>` : ''}
@@ -9414,6 +9662,7 @@ function missionRender(preset, P, wrap) {
   return st.render(P, missionColor(P[2], st.color), wrap);
 }
 function syncMissionUI(preset) {
+  const hc = $('pillHi3Color'); if (hc) hc.style.display = preset === 'hi3' ? 'inline-flex' : 'none';
   const on = !!MISSION_PRESETS[preset];
   ['pillMission', 'gpMission'].forEach(id => { const e = $(id); if (e) e.style.display = on ? '' : 'none'; });
   const ps = $('pillStatus'); if (ps) {
@@ -9525,14 +9774,25 @@ function tgPollHTML(p, clock) {
 
 function statHTML(kind, preset) {
   if (preset === 'discord') return '';
+  /* Zalo lỗi: icon nét trắng cùng kiểu đồng hồ "Đang gửi" */
+  if (preset === 'zalo' && kind === 'failed') return `<div class="stat stat-fail"><svg viewBox="0 0 24 24" style="width:36px;height:36px;flex-shrink:0"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7.2v6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="16.6" r="1.3" fill="currentColor"/></svg><span>Gửi không thành công</span></div>`;
+  if (preset === 'whatsapp') return `<i class="wa-st" data-st="${kind}" hidden></i>`;
+  if ((preset === 'default' || preset === 'fakechat') && kind === 'sending') return '<i class="df-sending" hidden></i>';
+  if (preset === 'hi3' && kind === 'sending') return '<i class="hi3-sending" hidden></i>';
+  if (preset === 'messenger' && kind === 'sending') return '<div class="stat"><span>Đang gửi</span></div>';
+  if (preset === 'telegram' && kind === 'sending') return '<i class="tg-sending" hidden></i>';
   const label = {sent: 'Đã gửi', delivered: 'Đã nhận', sending: 'Đang gửi', failed: 'Gửi không thành công'}[kind] || 'Đã nhận';
   if (kind === 'failed') return `<div class="stat stat-fail"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0"><circle cx="12" cy="12" r="10" fill="#ff3b30"/><path d="M12 7v6.2M12 16.4v.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg><span>${label}</span></div>`;
-  if (kind === 'sending') return `<div class="stat"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0">${preset === 'messenger' ? '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/>' : '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><span>${label}</span></div>`;
+  if (kind === 'sending') return `<div class="stat"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0">${'<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M12 7v5.2l3.2 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'}</svg><span>${label}</span></div>`;
   if (preset === 'messenger') {
     const body = kind === 'sent'
       ? '<circle cx="12" cy="12" r="9.2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M8 12.4l2.7 2.7L16 9.6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>'
       : '<circle cx="12" cy="12" r="10" fill="currentColor"/><path class="msn-tick" d="M7.8 12.4l3 3L16.4 9.6" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>';
     return `<div class="stat"><svg viewBox="0 0 24 24" style="width:32px;height:32px;flex-shrink:0">${body}</svg><span>${label}</span></div>`;
+  }
+  if (preset === 'zalo') {
+    const d = kind === 'sent' ? 'M1.5 8.5L6 13.5L16 2' : 'M1.5 8.5L6 13.5L16 2M13 10.5L16.5 13.800L26.500 2';
+    return `<div class="stat"><svg viewBox="0 0 28 16" style="width:${kind === 'sent' ? 36 : 40}px;height:23px;flex-shrink:0"><path d="${d}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${label}</span></div>`;
   }
   const chk = kind === 'sent' ? svgSolid('checkSingle', 'currentColor', '', 30) : svgSolid('checkDouble', 'currentColor', '', 32);
   return `<div class="stat">${chk}<span>${label}</span></div>`;
@@ -9599,6 +9859,7 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
       html += preset === 'gi'
         ? (/\d{1,2}:\d{2}|^(Hôm nay|Hôm qua)/i.test(it.x) ? `<div class="gi-time">-${esc(it.x)}-</div>` : `<div class="gi-sys">${esc(it.x)}</div>`)
         : (preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x)) ? `<div class="system-date-notice dc-new">${esc(it.x.toUpperCase())}</div>`
+        : (preset === 'whatsapp' && it.x.startsWith('🔒')) ? `<div class="system-date-notice wa-enc"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>${esc(it.x.replace('🔒', '').trim())}</div>`
         : `<div class="system-date-notice">${preset === 'hi3' ? colorTags(esc(it.x)) : esc(it.x)}</div>`;
     }
   }
@@ -9790,7 +10051,7 @@ const IMI = (() => {
 function headerActions(preset, c) {
   if (preset === 'messenger') return svgSolid('phone', c, 'action-icon', 52) + svgSolid('video', c, 'action-icon', 56) + svgSolid('info', c, 'action-icon', 52);
   if (preset === 'telegram') return svgLine('phone', c, '', 54) + svgSolid('moreV', c, 'action-icon', 54);
-  if (preset === 'zalo') return svgLine('phone', c, '', 54) + svgLine('video', c, '', 58) + svgLine('listDots', c, '', 54);
+  if (preset === 'zalo') return svgLine('video', c, '', 62) + svgLine('search', c, '', 56) + svgLine('listDots', c, '', 56);
   if (preset === 'discord') return svgLine('search', c, '', 62);
   if (preset === 'imessage') return svgLine('video', c, '', 64);
   if (preset === 'whatsapp') return svgSolid('video', c, 'action-icon', 54) + svgSolid('phone', c, 'action-icon', 48) + svgSolid('moreV', c, 'action-icon', 50);
@@ -9855,8 +10116,11 @@ function seenHTML(n, preset) {
 const ST_AFTER_NO = /^(call|videocall|missed|unsent|poll|typing)$/;
 function statusKinds(kind, preset) {
   if (preset === 'discord') return /^(typing|unsent|poll)$/.test(kind) ? [] : ['failed']; /* Discord: chỉ [failed]: chữ đỏ, còn tệp/ảnh/gọi có dấu ! đỏ ở cuối */
-  if (kind === 'typing' || preset === 'telegram') return [];
+  if (kind === 'typing') return [];
+  if (preset === 'telegram') return ['sending', 'failed'];
   const after = !ST_AFTER_NO.test(kind);
+  if (preset === 'default' || preset === 'fakechat') return after ? ['sending', 'seen', 'failed'] : ['sending', 'failed']; /* không có đã gửi / đã nhận */
+  if (preset === 'imessage' && after) return ['sending', 'sent', 'delivered', 'failed']; /* không có đã xem */
   if (['hi3', 'gi', 'hsr'].includes(preset)) return ['sending', 'failed']; /* game: không có đã gửi / đã nhận / đã xem */
   return after ? ['sending', 'sent', 'delivered', 'seen', 'failed'] : ['sending', 'failed'];
 }
@@ -9867,6 +10131,7 @@ function itemKind(it) {
 }
 function itemStatusHTML(it, preset) {
   if (!it.st || !statusKinds(itemKind(it), preset).includes(it.st)) return '';
+  if (preset === 'whatsapp') return statHTML(it.st, preset);
   return it.st === 'seen' ? seenHTML(it.sn || [], preset) : statHTML(it.st, preset);
 }
 /* cont = người nói của dòng NGAY TRƯỚC (nếu dòng đó là tin nhắn). Dòng trơn (không [tên]:) ngay sau tin nhắn = tin tiếp theo của cùng người. */
@@ -10200,6 +10465,7 @@ function renderChat() {
   if (typeof chatLangApply === 'function') chatLangApply();
 
   applyResponsiveScale();
+  placeFailIcons();
   giFitShapes();
   hsrFitSelect();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); hsrFitSelect(); scheduleCheck(100); });
@@ -10856,7 +11122,7 @@ document.addEventListener('click', e => {
     '[reply: số tin]': '[reply: msg no.]', '[reply: Tên | nội dung tự nhập]': '[reply: Name | custom quoted text]',
     'Trả lời tin nhắn có số thứ tự đó (chỉ đếm tin có người gửi, xem cột số bên trái; chỉ reply được tin phía trên; tự lấy tên người gửi; ảnh ghi "Hình ảnh")': 'Replies to the message with that number (only messages with a sender are counted, see the number column on the left; you can only reply to messages above; the sender’s name is picked up automatically; an image is shown as "Photo")',
     'Thả cảm xúc': 'React with an emoji', '[fwd: Tên]': '[fwd: Name]', 'Giờ · Đã chỉnh sửa · Chuyển tiếp': 'Time · Edited · Forwarded',
-    'Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram bỏ qua · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)': 'Message status · put it at the end of the message line, one status per message · calls, unsent messages and polls only support sending/failed · ignored by Telegram · Discord only accepts failed (red text; files, images and calls get a red ! at the end)',
+    'Trạng thái của tin · đặt cuối dòng tin, mỗi tin 1 trạng thái · cuộc gọi, thu hồi, poll chỉ có sending/failed · Telegram chỉ nhận sending/failed · Discord chỉ nhận failed (chữ đỏ; tệp, ảnh, cuộc gọi có dấu ! đỏ ở cuối)': 'Message status · put it at the end of the message line, one status per message · calls, unsent messages and polls only support sending/failed · ignored by Telegram · Discord only accepts failed (red text; files, images and calls get a red ! at the end)',
     '[translated: nội dung]': '[translated: text]', 'Bản dịch hiện dưới tin gốc': 'The translation is shown under the original message',
     'Dòng riêng': 'Standalone lines',
     'Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)': 'Activity status for that screen only (overrides the setting in the Appearance tab)',
