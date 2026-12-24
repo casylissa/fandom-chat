@@ -1737,6 +1737,42 @@
     background-image: radial-gradient(rgba(255, 255, 255, 0.028) 2px, transparent 2px);
     background-size: 34px 34px;
   }
+  .phone-mockup.preset-telegram .bubble.tgm { padding: 6px !important; border-radius: 40px; position: relative; width: 700px; max-width: 100%; }
+  .tg-med { position: relative; border-radius: 34px 34px 10px 10px; overflow: hidden; }
+  .bubble.tgm:not(.tgm-cap) .tg-med { border-radius: 34px; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.msg-row.msg-row.msg-row.msg-row.msg-row .bubble.tgm:not(.tgm-cap) { border-bottom-left-radius: 26px !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.msg-row.msg-row.msg-row.msg-row.msg-row .bubble.tgm:not(.tgm-cap) { border-bottom-right-radius: 26px !important; }
+  .msg-group.left .tgm:not(.tgm-cap) .tg-med { border-bottom-left-radius: 20px; }
+  .msg-group.right .tgm:not(.tgm-cap) .tg-med { border-bottom-right-radius: 20px; }
+  .phone-mockup.preset-telegram .msg-group.left .msg-row.msg-row.msg-row.msg-row.msg-row.msg-row .bubble.tgfile { border-bottom-left-radius: 26px !important; }
+  .phone-mockup.preset-telegram .msg-group.right .msg-row.msg-row.msg-row.msg-row.msg-row.msg-row .bubble.tgfile { border-bottom-right-radius: 26px !important; }
+  .tg-med .gifbox { height: 660px; font-size: 0; }
+  .tg-med .map { height: 600px; background: linear-gradient(115deg, #c6dcf5 38%, transparent 38%), repeating-linear-gradient(8deg, transparent 0 44px, #fff 44px 52px), repeating-linear-gradient(98deg, transparent 0 62px, #fff 62px 69px), #efede4; }
+  .tg-badge, .tg-dots { position: absolute; top: 12px; color: #fff; font-weight: 500; font-size: 30px; }
+  .tg-badge { left: 12px; background: rgba(0,0,0,.4); border-radius: 30px; padding: 0 20px; }
+  .tg-dots { right: 26px; font-size: 52px; text-shadow: 0 0 6px #0008; }
+  .tg-cap { padding: 12px 20px 0; overflow-wrap: anywhere; }
+  .tg-cap > i { display: inline-block; width: 230px; height: 1px; }
+  .bubble.tgm > :not(.tg-med, .tg-cap, .tg-meta) { margin: 8px 18px 10px; }
+  .bubble.tgm > .tg-inside-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bubble.tgm > .tg-meta { margin: -40px 14px 4px 22px; }
+  .bubble.tgm:not(.tgm-cap) > .tg-meta { position: absolute; right: 18px; bottom: 18px; margin: 0; padding: 9px 16px; border-radius: 30px; background: rgba(0,0,0,.28); color: #fff !important; }
+  .bubble.tgq { --q: #3390ec; width: 760px; max-width: 100%; }
+  .phone-mockup.preset-telegram .bubble.tgq > .tg-meta { position: static !important; float: none; display: flex; width: max-content; margin: 16px 0 0 auto !important; }
+  .msg-group.right .bubble.tgq { --q: #5aa856; }
+  .phone-mockup.preset-telegram:not(.light) .bubble.tgq { --q: #8ec3f7; }
+  .tg-q { display: flex; flex-direction: column; margin-top: 10px; padding: 14px 22px; border-radius: 14px; border-left: 7px solid var(--q); background: color-mix(in srgb, var(--q) 10%, transparent); }
+  .tg-q > b { color: var(--q); }
+  .tg-who { display: flex; gap: 24px; align-items: center; }
+  .tg-who i { width: 112px; height: 112px; flex: none; border-radius: 50%; background: linear-gradient(#e28a66, #c0604d); color: #fff; font-style: normal; font-size: 46px; display: flex; align-items: center; justify-content: center; }
+  .tg-who div { display: flex; flex-direction: column; }
+  .tg-who b { color: var(--q); }
+  .bubble.tgq:has(.tg-who) { width: 742px; padding: 32px 30px 18px !important; }
+  .tg-q:has(.tg-who) { margin: 0; padding: 26px 20px 24px 30px; }
+  .tg-who { font-size: 40px; line-height: 1.5; gap: 28px !important; }
+  .tg-who i { width: 133px !important; height: 133px !important; font-weight: 600; line-height: 1; }
+  .tg-who + .tg-view { font-size: 37px; }
+  .tg-view { margin-top: 32px; padding-top: 22px; border-top: 2px solid color-mix(in srgb, var(--q) 20%, transparent); text-align: center; color: var(--q); font-weight: 600; }
   .phone-mockup.preset-telegram .msg-group { gap: 5px; max-width: 84%; }
   
   .phone-mockup.preset-telegram .avatar-container { width: 76px; height: 76px; }
@@ -3505,9 +3541,6 @@
   .phone-mockup.preset-whatsapp .wa-url { padding: 24px 24px 0; max-width: 800px; font-size: 46px; }
   .wa-btns { display: grid; grid-template-columns: 1fr 1fr; margin: 12px -10px -10px; border-top: 2px solid rgba(0,0,0,.09); color: #3f805b; text-align: center; font-size: 45px; min-width: 780px; }
   .wa-btns span { padding: 30px 20px; } .wa-btns span + span { border-left: 2px solid rgba(0,0,0,.09); }
-  .wa-fwd { position: absolute; top: 50%; margin-top: -46px; width: 92px; height: 92px; border-radius: 50%; background: rgba(110,110,110,.3); display: flex; align-items: center; justify-content: center; }
-  .msg-group.right .wa-fwd { right: calc(100% + 28px); } .msg-group.left .wa-fwd { left: calc(100% + 28px); }
-  .wa-fwd svg { width: 62px; height: 62px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .phone-mockup.preset-whatsapp.light .system-date-notice { font-size: 36px; padding: 16px 28px; border-radius: 22px; }
   .phone-mockup.preset-whatsapp.light .chat-footer .wa-btn { background: #52a56a; }
   .phone-mockup.preset-whatsapp .bubble.media .card { background: transparent !important; }
@@ -3520,6 +3553,48 @@
   .phone-mockup.preset-whatsapp .bubble-wrapper.hasr { margin-bottom: 0; }
   .phone-mockup.preset-whatsapp .msg-row .bubble-box:has(.reacts) { margin-bottom: 80px; }
   .phone-mockup.preset-whatsapp .bubble :is(.wa-sp, .wa-meta) { font-size: 34px; }
+  /* ===== WhatsApp: ghi âm, file, trả lời, bình chọn ===== */
+  .phone-mockup.preset-whatsapp .bubble.wavoice { width: 865px; max-width: 100%; }
+  .wa-voice { display: flex; align-items: center; gap: 34px; padding: 12px 18px 0; }
+  .wa-vav { position: relative; width: 140px; height: 140px; flex: none; }
+  .wa-vav img[src^="data:image/svg"], .wap-v img[src^="data:image/svg"] { filter: brightness(.6) saturate(1.5); }
+  .wa-vav .avatar { display: block; width: 100%; height: 100%; }
+  .wa-vav b { position: absolute; right: -12px; bottom: -4px; font-size: 48px; font-weight: 400; }
+  .wa-play { flex: none; opacity: .55; }
+  .wa-wave { position: relative; flex: 1; display: flex; align-items: center; gap: 6px; height: 90px; }
+  .wa-wave i { flex: 1; border-radius: 4px; background: currentColor; opacity: .25; }
+  .wa-wave em { position: absolute; left: -16px; width: 34px; height: 34px; border-radius: 50%; background: #6b7378; }
+  .wa-wave small { position: absolute; left: 0; top: 100%; font-size: 34px; opacity: .6; }
+  .phone-mockup.preset-whatsapp .bubble.wafile { width: 865px; max-width: 100%; }
+  .wa-doc { border-radius: 32px; overflow: hidden; background: rgba(11,20,26,.05); text-align: left; }
+  .wa-pv { height: 250px; overflow: hidden; background: #fff; }
+  .wa-pv img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  .wa-page { margin: 55px 90px 0; height: 220px; border: 3px solid #555; padding-top: 36px; }
+  .wa-page i { display: block; height: 12px; margin: 0 auto 24px; width: 48%; background: #999; }
+  .wa-page i:nth-child(even) { width: 58%; }
+  .wa-dtx { padding: 34px 28px; }
+  .wa-dtx b { display: block; font-size: 48px; font-weight: 400; line-height: 1.3; word-break: break-word; }
+  .wa-dtx span { display: block; margin-top: 20px; font-size: 38px; opacity: .6; }
+  .wa-reply { display: flex; margin: -6px -18px 16px; min-width: 300px; border-radius: 26px; overflow: hidden; background: rgba(11,20,26,.06); text-align: left; }
+  .wa-reply > i { width: 12px; flex: none; background: #52a56a; }
+  .wa-reply > div { padding: 18px 28px; min-width: 0; }
+  .wa-reply b, .wa-reply span { display: block; font-size: 40px; line-height: 1.4; }
+  .wa-reply b { font-weight: 500; color: #3f805b; }
+  .wa-reply span { opacity: .65; }
+  .wa-poll { align-self: flex-end; width: 885px; flex: none; box-sizing: border-box; padding: 36px 36px 0; border-radius: 46px; background: #dcfdd3; color: #111b21; box-shadow: 0 1px 1px rgba(11,20,26,.18); text-align: left; }
+  .phone-mockup.preset-whatsapp:not(.light) .wa-poll { background: #005c4b; color: #e9edef; }
+  .wap-q { font-size: 50px; } .wap-sub { font-size: 37px; opacity: .65; margin: 30px 0 20px; }
+  .wap-opt { display: flex; gap: 28px; padding: 30px 0; }
+  .wap-opt > i { flex: none; width: 60px; height: 60px; box-sizing: border-box; border: 6px solid currentColor; border-radius: 50%; opacity: .65; font-style: normal; font-size: 40px; line-height: 48px; text-align: center; }
+  .wap-opt.on > i { background: #52a56a; border-color: #52a56a; color: #fff; opacity: 1; }
+  .wap-opt > div { flex: 1; min-width: 0; }
+  .wap-opt p { display: flex; justify-content: space-between; gap: 20px; font-size: 48px; min-height: 64px; margin: 0 0 16px; }
+  .wap-v { display: flex; align-items: center; gap: 10px; }
+  .wap-v em { font-style: normal; font-size: 38px; }
+  .wap-v .ap-av { width: 56px; height: 56px; border-radius: 50%; object-fit: cover; font-size: 26px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .wap-opt u { display: block; height: 24px; border-radius: 12px; background: rgba(11,20,26,.09); overflow: hidden; }
+  .wap-opt s { display: block; height: 100%; background: #52a56a; }
+  .wap-foot { border-top: 2px solid rgba(11,20,26,.1); margin: 40px -36px 0; padding: 44px; text-align: center; font-size: 46px; color: #3f805b; }
 </style>
 </head>
 <body>
@@ -8661,6 +8736,14 @@ function zaloCardHTML(k, a, P) {
   return wrap(`<div class="zl-card zl-link"><div class="zlc-url">${esc(P[0])}</div><div class="zlc-meta"><span class="zlc-dom">🔗 ${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</span><b>${esc(P[1] || '')}</b>${P[2] ? `<span>${esc(P[2])}</span>` : ''}</div></div>`);
 }
 
+function telegramCardHTML(k, a, P) {
+  const media = (h, cap) => ({cls: 'tgcard tgm' + (cap ? ' tgm-cap' : ''), html: `<div class="tg-med">${h}</div>${cap ? `<div class="tg-cap">${fmt(cap)}<i></i></div>` : ''}`});
+  if (k === 'gif') return media('<div class="gifbox"></div><b class="tg-badge">GIF</b><b class="tg-dots">⋮</b>', a);
+  if (k === 'location') return media(`<div class="map tg-map">${svgSolid('location', '#e5574c', 'map-pin', 82)}</div>`, '');
+  if (k === 'contact') return {cls: 'tgcard tgq', html: `<div class="tg-q"><div class="tg-who"><i>${esc((w => (Array.from(w[0] || '?')[0] + (w.length > 1 ? Array.from(w[w.length - 1])[0] : '')).toUpperCase())((P[0] || '').normalize('NFC').split(/\s+/).filter(Boolean)))}</i><div><b>${esc(P[0])}</b><span>${esc(P[1] || '')}</span></div></div><div class="tg-view">XEM LIÊN LẠC</div></div>`};
+  return {cls: 'tgcard tgq', html: `<a>${esc(P[0])}</a><div class="tg-q"><b>${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</b><strong>${esc(P[1] || '')}</strong><span>${esc(P[2] || '')}</span></div>`};
+}
+
 function bubbleHTML(c, side) {
   const m = c.match(/^\[(\w+)(?::\s*(.*))?\]$/), k = m && m[1].toLowerCase(), a = (m && m[2] || '').trim(), P = a.split('|').map(x => x.trim());
   const card = h => ({cls: /^(whatsapp|discord|zalo)$/.test(currentPreset) ? 'media' : 'boxcard', html: `<div class="card">${h}</div>`});
@@ -8679,6 +8762,7 @@ function bubbleHTML(c, side) {
   if (currentPreset === 'whatsapp' && k === 'location') return card(`<div class="wa-map"><svg viewBox="0 0 370 200"><rect width="370" height="200" fill="#f2f0f3"/><path d="M0 0H190L140 70 100 200H0Z" fill="#a5d8ea"/><path d="M110 130L370 40M150 0L210 200M230 0l40 200M300 0l20 200M120 175L370 130M190 20l180 80" stroke="#c9ced8" stroke-width="4" fill="none"/><path d="M185 48c-11 0-18 8-18 18 0 13 18 32 18 32s18-19 18-32c0-10-7-18-18-18z" fill="#ea4f55"/><circle cx="185" cy="66" r="6" fill="#8f1f26"/></svg>${a ? `<b>${esc(a)}</b>` : ''}</div>`);
   if (currentPreset === 'whatsapp' && k === 'link') return card(`<div class="wa-link"><b>${esc(P[1] || P[0])}</b><span><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8 12h8"/></svg> ${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</span></div><div class="wa-url">${esc(P[0])}</div>`);
   if (currentPreset === 'zalo' && /^(gif|location|contact|link)$/.test(k || '')) return zaloCardHTML(k, a, P);
+  if (currentPreset === 'telegram' && /^(gif|location|contact|link)$/.test(k || '')) return telegramCardHTML(k, a, P);
   if (k === 'mission') return {cls: 'media mission', html: missionRender(_missionPreset, P, false)};
   if (k === 'sticker') {
     const st = stkByName(a), src = st ? st.src : (/^(https?:|data:)/i.test(a) ? a : '');
@@ -8720,6 +8804,16 @@ function bubbleHTML(c, side) {
     const wd = Math.round(sec <= 3 ? 374 : sec <= 17 ? 374 + (sec - 3) * 327 / 14 : Math.min(860, 701 + (sec - 17) * 159 / 9));
     const dots = Math.floor((wd - 288) / 17.7) + 1;
     return {cls: 'dcvoice', html: `<div class="dc-voice" style="width:${wd}px"><span class="dc-vplay">${svgSolid('play', '#ffffff', '', 52)}</span><span class="dc-vdots">${'<i></i>'.repeat(dots)}</span><span class="dc-vdur">${esc(a)}</span></div>`};
+  }
+  if ((k === 'audio' || k === 'voice') && currentPreset === 'whatsapp') {
+    const bars = Array.from({length: 36}, (_, i) => `<i style="height:${22 + (Math.abs(Math.sin(i * 1.7 + a.length) * Math.cos(i * .45)) * 56 | 0)}px"></i>`).join('');
+    return {cls: 'media wavoice', html: `<div class="wa-voice"><span class="wa-vav"></span>${svgSolid('play', 'currentColor', 'wa-play', 84)}<div class="wa-wave"><em></em>${bars}<small>${esc(a || '0:04')}</small></div></div>`};
+  }
+  if (k === 'file' && currentPreset === 'whatsapp') {
+    const [n, sz, pages, img] = P, name = n || 'File', ext = name.includes('.') ? name.split('.').pop().toUpperCase() : 'FILE';
+    const src = img ? imgSrc(img) : '';
+    const pv = src ? `<img src="${esc(src)}" ${crs(src)}>` : `<div class="wa-page"><i></i><i></i><i></i><i></i></div>`;
+    return {cls: 'media wafile', html: `<div class="wa-doc"><div class="wa-pv">${pv}</div><div class="wa-dtx"><b>${esc(name)}</b><span>${[pages, sz, ext].filter(Boolean).map(esc).join(' • ')}</span></div></div>`};
   }
   if (k === 'audio' || k === 'voice') {
     const w = [...Array(22)].map((_, i) => 10 + (Math.abs(Math.sin(i * 1.7 + a.length)) * 42 | 0));
@@ -9440,6 +9534,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   c = c.replace(/\[react:\s*([^\]]*)\]\s*/gi, (_, t) => { reacts.push(t.trim()); return ''; }).trim();
 
   const b = bubbleHTML(c, side), fg = contrast(u.color);
+  if (b.html.includes('class="wa-vav"')) b.html = b.html.replace('<span class="wa-vav"></span>', () => `<span class="wa-vav">${avHTML(u, 'avatar')}<b>🎙</b></span>`);
   const isTyping = /^\[typing\]$/i.test(c);
   const tmExplicit = Boolean(tm);
   if (tmExplicit) clock.set(tm); else if (clock.on && !isTyping) tm = clock.next();
@@ -9453,7 +9548,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
 
   const hasReply = reply !== null;
   const replyAttr = hasReply ? buildReplyAttribution(u, reply, history) : '';
-  const inlineReply = hasReply && !isMediaOrBig && (preset === 'telegram' || preset === 'zalo');
+  const inlineReply = hasReply && !isMediaOrBig && (preset === 'telegram' || preset === 'zalo' || preset === 'whatsapp');
   let inlineReplyHTML = '';
   if (inlineReply) {
     const rp = replyParts(u, reply, history);
@@ -9464,7 +9559,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
       const n = parseInt(hx.slice(1), 16);
       rStyle = ` style="--rc:${hx};--rb:rgba(${n >> 16},${(n >> 8) & 255},${n & 255},0.13)"`;
     }
-    inlineReplyHTML = `<div class="${preset === 'telegram' ? 'tg-reply' : 'zl-reply'}"${rStyle}><i></i><div><b>${esc(rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
+    inlineReplyHTML = `<div class="${preset === 'telegram' ? 'tg-reply' : preset === 'whatsapp' ? 'wa-reply' : 'zl-reply'}"${rStyle}><i></i><div><b>${esc(preset === 'whatsapp' && rp.name === (users.find(x => x.side === 'right') || {}).name ? 'Bạn' : rp.name)}</b><span>${esc(rp.text)}</span></div></div>`;
   }
 
   const isInsideNamePreset = (preset === 'telegram' || preset === 'zalo' || preset === 'whatsapp') && !isMediaOrBig && !isZcall && !hideNames;
@@ -9495,7 +9590,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   }
 
   const hasTopTail = (isTopTail && preset !== 'gi' && Boolean(u)) && !/media|big|zcall/.test(b.cls || '') && preset !== 'telegram';
-  const hasTgTail = preset === 'telegram' && !isMediaOrBig && (cls.includes('last') || cls === 'only');
+  const hasTgTail = preset === 'telegram' && !isMediaOrBig && !/\btgm$|tgfile/.test(b.cls || '') && (cls.includes('last') || cls === 'only');
   const showAvatar = side === 'left' || showRightAv;
   const tailOK = !isMediaOrBig && !isZcall && !/unsent/.test(b.cls || '');
   const tailKind = !tailOK ? '' : (preset === 'imessage' && (cls.includes('last') || cls === 'only')) ? 'b'
@@ -9548,7 +9643,6 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}${preset === 'hi3' ? (((HI3_STYLE[u.name] || {}).text) || (u.color && !/^#f{3}(f{3})?$/i.test(u.color) ? u.color : '')).replace(/^(?=#)/, ';--hi3-tx:') : ''}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
         ${preset === 'zalo' && /media|zlfile|zlcard/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
         ${reacts.length ? `<div class="reacts"${preset === 'gi' && side === 'right' ? ` style="--react-bg:${u.color}"` : ''}>${reacts.map(rxHTML).join(' ')}</div>` : ''}
-        ${preset === 'whatsapp' && /^\[(location|contact|link)\b/i.test(c) ? '<span class="wa-fwd"><svg viewBox="0 0 24 24"><path d="M4 18v-3a5 5 0 0 1 5-5h3M9 5l5 5-5 5M14 5l5 5-5 5"/></svg></span>' : ''}
         ${dfTm ? `<div class="df-tm">${ed ? 'đã sửa' + (tm ? '<br>' : '') : ''}${esc(tm)}</div>` : ''}
         ${hi3Tm ? `<div class="hi3-tm">${esc(tmText.replace(/\s*·\s*$/, ''))}</div>` : ''}
       </div>
@@ -9718,6 +9812,10 @@ function appPollHTML(p, preset, bg) {
     while (list.length < Math.min(x.v, max) && others.length) list.push(others[next++ % others.length]);
     return list.map(u => avHTML(u, 'ap-av')).join('');
   };
+  if (preset === 'whatsapp') {
+    const max = Math.max(1, ...opts.map(x => x.v));
+    return `<div class="wa-poll"><div class="wap-q">${esc(q || '')}</div><div class="wap-sub">✔✔ Chọn một hoặc nhiều lựa chọn</div>${opts.map(x => `<div class="wap-opt${x.mine ? ' on' : ''}"><i>${x.mine ? '✓' : ''}</i><div><p><span>${esc(x.l)}</span><span class="wap-v">${voters(x, 3)}<em>${x.v}</em></span></p><u><s style="width:${x.v / max * 100}%"></s></u></div></div>`).join('')}<div class="wap-foot">Xem bình chọn</div></div>`;
+  }
   const light = themeFor(preset) === 'light';
   const style = light ? ` style="background:${bg};color:${contrast(bg)}"` : '';
   if (preset === 'messenger') {
@@ -9831,7 +9929,7 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
     } else if (it.t === 'poll') {
       if (it.u) lastMsgU = it.u;
       const pu = it.u || lastMsgU || users.find(x => x.side === 'left') || users[0];
-      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo' || preset === 'whatsapp') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
       html += itemStatusHTML(it, preset);
     }
     else if (it.t === 'mission') html += missionRender(preset, it.p, true);
@@ -12431,6 +12529,16 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
     }
   }, true);
 })();
+</script>
+<script>
+/* boxcard: khe hai bên bằng khe trên, bo góc đồng tâm */
+new MutationObserver(() => document.querySelectorAll('.bubble.boxcard').forEach(b => {
+  const m = b.querySelector(':scope > .card > :is(.map, .gifbox):first-child');
+  if (!m) return;
+  const cs = getComputedStyle(b), t = parseFloat(cs.paddingTop);
+  m.style.margin = `0 ${Math.min(0, t - parseFloat(cs.paddingRight))}px 0 ${Math.min(0, t - parseFloat(cs.paddingLeft))}px`;
+  m.style.borderRadius = Math.max(8, parseFloat(cs.borderTopLeftRadius) - t) + 'px';
+})).observe(document.body, {childList: true, subtree: true});
 </script>
 </body>
 </html>
