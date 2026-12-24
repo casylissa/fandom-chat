@@ -8,25 +8,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Roboto:wght@300..900&display=swap" rel="stylesheet">
-<!-- SRI: thêm integrity="sha512-..." sau khi tính hash (xem ghi chú cuối file) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <style>
-  /* ==========================================================================
-     MỤC LỤC CSS  (tìm theo nhãn [R-xx])
-     [R-01] Biến màu & nền tảng        [R-02] Bảng điều khiển / form / tab
-     [R-03] Xem trước, modal, toast    [R-04] Mobile < 900px
-     [R-05] Khung điện thoại 1080x1920 [R-06] Messenger   [R-07] Telegram
-     [R-08] Zalo   [R-09] Discord      [R-10] Light theme
-     [R-11] V2: Chat Story / Zalo / Telegram tinh chỉnh
-     [R-12] V3: HI3 / Genshin / Star Rail
-     [R-13] Ảnh/video theo giao diện   [R-14] Font riêng (asset/font/*)
-     [R-15] Telegram v4/v5             [R-16] Tiện ích mới (undo toast, a11y)
-     [R-17] Badge cạnh tên, bản dịch, trạng thái gửi (Giai đoạn 1)
-      [R-18] Quy hoạch UI mới + class tiện ích (cuối vùng CSS)
-     Ghi chú: các !important tập trung ở R-11 → R-15 (ghi đè preset). Khi sửa preset
-     hãy sửa trong đúng vùng của preset đó thay vì thêm rule ghi đè mới ở cuối.
-     ========================================================================== */
   :root {
     --bg-canvas: #0e0f15;
     --bg-panel: #15161e;
@@ -101,7 +85,7 @@
     flex-shrink: 0;
   }
 
-  /* [R-02] ================= BẢNG ĐIỀU KHIỂN TRÁI ================= */
+  /* ================= BẢNG ĐIỀU KHIỂN TRÁI ================= */
   .control-panel {
     width: 420px;
     min-width: 420px;
@@ -135,7 +119,6 @@
     gap: 11px;
     min-width: 0;
   }
-  /* đã xoá (không còn dùng): .brand-logo */
   .brand-info {
     display: flex;
     flex-direction: column;
@@ -206,7 +189,6 @@
   .btn.sm { padding: 6px 10px; min-height: 30px; font-size: 12px; border-radius: 9px; }
   .btn-purple { background: var(--accent); border-color: var(--accent); color: #15161e; font-weight: 700; }
   .btn-purple:hover { background: var(--accent-strong); border-color: var(--accent-strong); }
-  /* đã xoá (không còn dùng): .btn-blue */
   .btn-ghost { background: transparent; border-color: var(--border); color: var(--text-sub); }
   .btn-ghost:hover { background: var(--bg-hover); color: var(--text-main); border-color: var(--border-strong); }
   .btn-danger { background: #ef4444; border-color: #ef4444; color: #fff; }
@@ -307,7 +289,6 @@
   input[type=color]::-webkit-color-swatch { border: none; border-radius: 6px; }
   input[type=color]::-moz-color-swatch { border: none; border-radius: 6px; }
 
-  /* Công tắc bật/tắt */
   input[type=checkbox] {
     appearance: none;
     -webkit-appearance: none;
@@ -743,7 +724,7 @@
   }
   .img-thumb button:hover { background: #ef4444; }
 
-  /* [R-03] ================= KHÔNG GIAN XEM TRƯỚC ================= */
+  /* ================= KHÔNG GIAN XEM TRƯỚC ================= */
   .preview-workspace {
     flex: 1;
     display: flex;
@@ -900,7 +881,6 @@
     box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.08), 0 26px 50px -14px rgba(0, 0, 0, 0.7);
   }
 
-  /* ================= MODAL ================= */
   .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1007,7 +987,6 @@
   }
   .gp-row span { color: var(--text-sub); text-align: right; font-size: 12px; }
 
-  /* ================= TOAST ================= */
   .toast {
     position: fixed;
     top: 16px;
@@ -1028,7 +1007,7 @@
   }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* [R-04] ================= MOBILE (< 900px) ================= */
+  /* ================= MOBILE (< 900px) ================= */
   .mobile-nav { display: none; }
 
   @media (max-width: 899px) {
@@ -1118,7 +1097,7 @@
   }
 
   /* ==========================================================================
-     [R-05] MÀN HÌNH ĐIỆN THOẠI 1080x1920 — PHẲNG ĐỒNG NHẤT, KHÔNG THANH TRẠNG THÁI
+     MÀN HÌNH ĐIỆN THOẠI 1080x1920 — PHẲNG ĐỒNG NHẤT, KHÔNG THANH TRẠNG THÁI
      ========================================================================== */
   .phone-mockup {
     width: 1080px;
@@ -1306,7 +1285,6 @@
   .msg-group.left .bubble-wrapper { align-items: flex-start; }
   .msg-group.right .bubble-wrapper { align-items: flex-end; }
 
-  /* Bọc riêng bong bóng để badge cảm xúc bám sát vào đáy hướng về giữa khung chat */
   .bubble-box {
     position: relative;
     display: inline-flex;
@@ -1326,7 +1304,6 @@
     text-align: right;
   }
 
-  /* Nhãn chú thích trả lời phía trên reply-box */
   .reply-label {
     display: inline-flex;
     align-items: center;
@@ -1504,7 +1481,6 @@
   .msg-group.right .error-badge { left: -58px; }
   .msg-group.left .error-badge { right: -58px; }
 
-  /* Icon bên trong bubble tô đặc (solid fill) */
   .special-box { display: flex; align-items: center; gap: 22px; min-width: 380px; font-size: 38px; line-height: 1.3; }
   .special-icon {
     width: 54px;
@@ -1573,6 +1549,10 @@
   .cap { padding: 16px 30px; font-size: 38px; background: rgba(255, 255, 255, 0.14); max-width: 680px; }
   .card { min-width: 560px; max-width: 700px; border-radius: 36px; overflow: hidden; background: rgba(255, 255, 255, 0.12); font-size: 36px; line-height: 1.35; }
   .card .ct { padding: 22px 30px; }
+  .bubble.boxcard .card { background: transparent !important; border-radius: 0; min-width: 0; width: 560px; max-width: 100%; font-size: inherit; }
+  .bubble.boxcard .card .ct { padding: 0; }
+  .bubble.boxcard :is(.map, .gifbox) { border-radius: 24px; }
+  .bubble.boxcard :is(.map, .gifbox) + .ct { padding-top: 14px; }
   .sub { opacity: 0.7; font-size: 30px; }
   .map { height: 260px; background: #9fb59a repeating-linear-gradient(45deg,transparent 0 40px,rgba(0,0,0,.1) 40px 44px); position: relative; }
   .map-pin {
@@ -1600,7 +1580,7 @@
   .online { position: absolute; right: 2px; bottom: 2px; width: 28px; height: 28px; border-radius: 50%; background: #31d158; border: 5px solid #181825; }
 
   /* ==========================================================================
-     [R-06] 1. MESSENGER (iOS)
+     1. MESSENGER (iOS)
      ========================================================================== */
   .phone-mockup.preset-messenger { --ink: #050505; --react-bg: #ffffff; }
   .phone-mockup.preset-messenger:not(.light) { --ink: #f5f6f7; --react-bg: #3a3b3c; }
@@ -1673,7 +1653,7 @@
   .phone-mockup.preset-messenger:not(.light) .footer-input-wrapper { background: #333333; color: #a8abaf; }
 
   /* ==========================================================================
-     [R-07] 2. TELEGRAM (Android)
+     2. TELEGRAM (Android)
      ========================================================================== */
   .phone-mockup.preset-telegram { --ink: #000000; --react-bg: #ffffff; }
   .phone-mockup.preset-telegram:not(.light) { --ink: #ffffff; --react-bg: #202835; }
@@ -1810,7 +1790,7 @@
   }
 
   /* ==========================================================================
-     [R-08] 3. ZALO
+     3. ZALO
      ========================================================================== */
   .phone-mockup.preset-zalo { --ink: #081c36; --react-bg: #ffffff; }
   .phone-mockup.preset-zalo:not(.light) { --ink: #e8ebf0; --react-bg: #2c3340; }
@@ -1866,7 +1846,7 @@
   .phone-mockup.preset-zalo .online { display: none; }
   
   
-  .phone-mockup.preset-zalo .msg-row { align-items: flex-start; gap: 14px; }
+  .phone-mockup.preset-zalo .msg-row { align-items: flex-start; }
   .phone-mockup.preset-zalo .avatar-container {   visibility: hidden; }
   .phone-mockup.preset-zalo .msg-row.first .avatar-container,
   .phone-mockup.preset-zalo .msg-row.only .avatar-container { visibility: visible; }
@@ -1915,7 +1895,7 @@
   .phone-mockup.preset-zalo:not(.light) .footer-input-wrapper { color: #6e7787; }
 
   /* ==========================================================================
-     [R-09] 4. DISCORD (mobile)
+     4. DISCORD (mobile)
      ========================================================================== */
   .phone-mockup.preset-discord { color: #dbdee1; --ink: #f2f3f5; }
   .phone-mockup.preset-discord.light { color: #313338; --ink: #060607; }
@@ -2081,7 +2061,6 @@
     margin-top: 4px;
   }
   .phone-mockup.preset-discord.light .dc-embed { background: #f2f3f5; }
-  /* Discord poll: thẻ bo góc, thanh phiếu tô nền, nút Xóa phiếu bầu */
   .dc-poll { background: #2b2d31; border: 2px solid #3f4147; border-radius: 24px; padding: 30px 30px 28px; width: 100%; max-width: 860px; box-sizing: border-box; margin-top: 6px; }
   .phone-mockup.preset-discord.light .dc-poll { background: #ffffff; border-color: #e1e2e5; }
   .dc-poll-q { font-size: 44px; font-weight: 700; line-height: 1.25; color: var(--ink); word-break: break-word; }
@@ -2113,7 +2092,6 @@
     
     gap: 18px;
   }
-  /* đã xoá (không còn dùng): .dc-plus-btn */
   .phone-mockup.preset-discord .footer-input-wrapper {
     height: 88px;
     border-radius: 44px;
@@ -2171,7 +2149,7 @@
   .phone-mockup.preset-discord.light .dc-field .footer-input-wrapper { color: #5c5e66; }
 
   /* ==========================================================================
-     [R-10] Chủ đề Nền Sáng (Light)
+     Chủ đề Nền Sáng (Light)
      ========================================================================== */
   .phone-mockup.light { color: #111111; background: #ffffff; --ink: #111111; --react-bg: #f0f2f5; }
   .phone-mockup.light:is(.preset-default, .preset-fakechat) .sender-name, .phone-mockup.light.preset-messenger .sender-name { color: #65676b; }
@@ -2193,7 +2171,7 @@
   .phone-mockup.light .poll-header-info { border-bottom-color: rgba(0, 0, 0, 0.1); }
   .phone-mockup.light .poll-progress-bg { background: rgba(0, 0, 0, 0.09); }
   /* ==========================================================================
-     [R-11] V2: lưới preset 3 cột, preset CHAT STORY, chỉnh Zalo / Telegram sát app thật
+     lưới preset 3 cột, preset CHAT STORY, chỉnh Zalo / Telegram sát app thật
      ========================================================================== */
   .preset-grid { grid-template-columns: repeat(auto-fill, minmax(56px, 1fr)); gap: 8px 6px; }
   .preset-card { gap: 5px; font-size: 10.5px; }
@@ -2306,8 +2284,8 @@
   /* ---------- ZALO: sát ảnh chụp thật ---------- */
   .phone-mockup.preset-zalo .chat-header-title { font-size: 43px; font-weight: 600; }
   .phone-mockup.preset-zalo .chat-header-sub { font-size: 32px; opacity: 0.85; }
-  .phone-mockup.preset-zalo .chat-body { padding: 24px 22px 30px; gap: 32px; }
-  .phone-mockup.preset-zalo .msg-group { gap: 12px; max-width: 78%; }
+  .phone-mockup.preset-zalo .chat-body { padding: 24px 22px 30px; }
+  .phone-mockup.preset-zalo .msg-group { max-width: 78%; }
   .phone-mockup.preset-zalo .avatar-container { width: 80px; height: 80px; }
   .phone-mockup.preset-zalo .bubble { padding: 22px 30px 18px; border-radius: 34px !important; }
   .phone-mockup.preset-zalo.light .bubble:not(.media):not(.big) {
@@ -2315,13 +2293,64 @@
     border: 2px solid rgba(80, 150, 210, 0.3);
   }
   .phone-mockup.preset-zalo.light .msg-group.left .bubble:not(.media):not(.big) { border-color: #d3dae5; }
-  .phone-mockup.preset-zalo .zalo-time { font-size: 29px; opacity: 1; color: #8a94a6; margin-top: 10px; }
+  .phone-mockup.preset-zalo .zalo-time { opacity: 1; color: #8a94a6; margin-top: 10px; }
   .phone-mockup.preset-zalo:not(.light) .zalo-time { color: #8e98a8; }
   .phone-mockup.preset-zalo .system-date-notice {
     background: #a8aaae; color: #ffffff; font-size: 30px; padding: 8px 32px; margin: 8px 0;
   }
   .phone-mockup.preset-zalo:not(.light) .system-date-notice { background: rgba(255, 255, 255, 0.18); }
   .phone-mockup.preset-zalo .bubble.zcall { padding: 0 !important; overflow: hidden; }
+  .phone-mockup.preset-telegram .bubble.unsent :is(.tg-meta, .tg-sp) { font-style: normal; }
+  .phone-mockup.preset-x .msg-group.right .bubble:not(.big):not(.unsent) { color: #ffffff !important; }
+  .phone-mockup.preset-x .msg-group.right .bubble.media { --bfg: #ffffff !important; }
+  .zl-card { width: 762px; max-width: 100%; text-align: left; line-height: 1.3; overflow-wrap: anywhere; }
+  .zl-card .map { height: 424px; }
+  .zlc-tx { padding: 34px 30px 30px; font-size: 41px; }
+  .zlc-tx b { font-weight: 500; }
+  .zl-link { padding: 26px 30px; box-sizing: border-box; }
+  .zlc-url { font-size: 46px; color: #2f86f6; text-decoration: underline; }
+  .zlc-meta { margin-top: 30px; padding-top: 28px; border-top: 2px solid rgba(70, 140, 210, 0.28); font-size: 33px; }
+  .zlc-meta :is(b, span) { display: block; }
+  .zlc-meta b { margin-top: 10px; font-size: 41px; font-weight: 500; }
+  .zlc-meta .zlc-dom { font-size: 35px; color: #3a86c8; }
+  .phone-mockup.preset-zalo .msg-group:has(.zl-contact) { max-width: 92%; }
+  .phone-mockup.preset-zalo .bubble.zlcontact { background: transparent !important; border: none !important; box-shadow: none !important; overflow: visible; border-radius: 0 !important; }
+  .zl-contact { width: 776px; max-width: 100%; text-align: left; line-height: 1.3; }
+  .zlc-box { border-radius: 28px; overflow: hidden; border: 2px solid #d3dae5; }
+  .zlc-head { position: relative; overflow: hidden; height: 368px; box-sizing: border-box; display: flex; align-items: flex-start; gap: 22px; padding: 37px 42px; background: #2c66d4; color: #fff; }
+  .zlc-head::before, .zlc-head::after { content: ""; position: absolute; width: 250px; height: 390px; border-radius: 90px; background: rgba(255, 255, 255, 0.05); transform: rotate(-32deg); }
+  .zlc-head::before { left: 230px; top: -110px; }
+  .zlc-head::after { left: 450px; top: 60px; }
+  .zlc-av { flex: none; width: 97px; height: 97px; border-radius: 50%; border: 6px solid #fff; box-sizing: border-box; object-fit: cover; background: #6c7086; display: flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 700; position: relative; z-index: 1; }
+  .zlc-head > div:last-child { position: relative; z-index: 1; min-width: 0; }
+  .zlc-head :is(b, span) { display: block; }
+  .zlc-head b { font-size: 45px; font-weight: 600; line-height: 1.2; }
+  .zlc-head span { font-size: 36px; line-height: 1.3; }
+  .zlc-btns { display: flex; align-items: center; height: 138px; background: #fff; color: #111; font-size: 43px; font-weight: 500; }
+  .zlc-btns span { flex: 1; text-align: center; }
+  .zlc-btns span:last-child { color: #2563d8; }
+  .zlc-btns i { width: 2px; height: 71px; background: #e1e4ea; }
+  .zlc-copy { margin-top: 44px; height: 86px; border-radius: 30px; background: rgba(0, 0, 0, 0.18); color: #fff; font-size: 34px; display: flex; align-items: center; justify-content: center; }
+  .phone-mockup.preset-zalo:not(.light) .zlc-btns { background: #2c2c2c; color: #fff; }
+  .phone-mockup.preset-zalo:not(.light) .zlc-box { border-color: #3a3a3a; }
+  .phone-mockup.preset-zalo .bubble-box:has(.zlc-copy) .zl-heart { transform: translateY(-130px); }
+  .zl-gif .gifbox { width: 636px; max-width: 100%; height: 636px; }
+  .zlc-by { font-size: 35px; color: #2f86f6; }
+  .zl-pin { flex: none; display: flex; align-items: center; height: 158px; margin: 12px 12px 0; padding: 0 30px 0 38px; box-sizing: border-box; border-radius: 24px; border: 2px solid #d3dae5; background: #f7f7f8; color: #111; }
+  .zl-pin svg, .zl-pinned svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .zl-pin-ic { flex: none; width: 70px; height: 70px; color: #2f86f6; }
+  .zl-pin-tx { flex: 1; min-width: 0; margin-left: 30px; text-align: left; line-height: 1.4; }
+  .zl-pin-tx :is(b, span) { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .zl-pin-tx b { font-size: 41px; font-weight: 400; }
+  .zl-pin-tx span { font-size: 35px; color: #7b8089; }
+  .zl-pin > i { flex: none; width: 2px; height: 114px; margin: 0 36px; background: #d3dae5; }
+  .zl-pin-more { flex: none; width: 115px; height: 82px; box-sizing: border-box; border: 2px solid #2f86f6; border-radius: 41px; color: #2f86f6; display: flex; align-items: center; justify-content: center; }
+  .zl-pin-more svg { width: 58px; height: 58px; }
+  .zl-pinned { flex: none; align-self: center; display: flex; align-items: center; gap: 20px; max-width: 985px; height: 98px; margin-top: 24px; padding: 0 36px 0 42px; box-sizing: border-box; border-radius: 49px; background: #fbfcfd; color: #222; font-size: 34px; white-space: nowrap; }
+  .zl-pinned svg { flex: none; width: 46px; height: 46px; color: #f07a2b; }
+  .zl-pinned span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .zl-pinned em { flex: none; font-style: normal; color: #2f86f6; }
+  .phone-mockup.preset-zalo:not(.light) .zl-pin, .phone-mockup.preset-zalo:not(.light) .zl-pinned { background: #222; color: #fff; border-color: #3a3a3a; }
   .zl-call { min-width: 520px; }
   .zl-call-t { padding: 26px 34px 0; font-size: 41px; font-weight: 600; line-height: 1.3; }
   .zl-call-d { padding: 2px 34px 24px; display: flex; align-items: center; gap: 16px; font-size: 41px; line-height: 1.3; }
@@ -2402,7 +2431,7 @@
   }
 
   /* ==========================================================================
-     [R-12] V3: TELEGRAM bo góc chuẩn theo nhóm tin + HI3 / GENSHIN / STAR RAIL
+     TELEGRAM bo góc chuẩn theo nhóm tin + HI3 / GENSHIN / STAR RAIL
      ========================================================================== */
   /* Telegram: góc lớn 48px, phía người gửi nối với tin liền kề chỉ bo 8px, góc đuôi 6px */
   .phone-mockup.preset-telegram .msg-group.left .msg-row.only .bubble:not(.media):not(.big) { border-radius: 48px 48px 48px 0 !important; }
@@ -2416,40 +2445,17 @@
   .phone-mockup.preset-telegram .bubble.media { border-radius: 40px !important; }
 
   /* Khung chung cho 3 giao diện game */
-  /* --- chung cũ, nay tách riêng: hi3 --- */
-  .phone-mockup.preset-hi3 .chat-header { height: 170px; position: relative; }
+  .phone-mockup.preset-hi3 .chat-header { position: relative; }
   .phone-mockup.preset-hi3 .header-group-avatar { width: 96px; height: 96px; }
-  .phone-mockup.preset-hi3 .chat-body { padding: 32px 30px; gap: 22px; }
-  .phone-mockup.preset-hi3 .msg-group { gap: 5px; max-width: 78%; }
-  .phone-mockup.preset-hi3 .msg-row { gap: 14px; }
-  .phone-mockup.preset-hi3 .avatar-container { width: 80px; height: 80px; }
-  .phone-mockup.preset-hi3 .sender-name { font-size: 26px; font-weight: 600; margin-left: 14px; margin-bottom: 2px; }
-  .phone-mockup.preset-hi3 .bubble:not(.media):not(.big) { padding: 22px 34px; line-height: 1.36; }
-  .phone-mockup.preset-hi3 .reply-box { border-radius: 30px; padding: 19px 28px 27px; }
-  .phone-mockup.preset-hi3 .chat-footer { height: 150px; }
-  .phone-mockup.preset-hi3 .footer-input-wrapper { height: 88px; font-size: 38px; }
-  /* --- chung cũ, nay tách riêng: gi --- */
-  .phone-mockup.preset-gi .chat-header { height: 170px; position: relative; }
-  .phone-mockup.preset-gi .header-group-avatar { width: 96px; height: 96px; }
-  .phone-mockup.preset-gi .chat-body { padding: 32px 30px; gap: 22px; }
-  .phone-mockup.preset-gi .msg-group { gap: 5px; max-width: 78%; }
-  .phone-mockup.preset-gi .msg-row { gap: 14px; }
-  .phone-mockup.preset-gi .avatar-container { width: 80px; height: 80px; }
-  .phone-mockup.preset-gi .sender-name { font-size: 26px; font-weight: 600; margin-left: 14px; margin-bottom: 2px; }
-  .phone-mockup.preset-gi .bubble:not(.media):not(.big) { padding: 22px 34px; line-height: 1.36; }
+  .phone-mockup.preset-hi3 .sender-name { margin-left: 14px; margin-bottom: 2px; }
+  .phone-mockup.preset-hi3 .reply-box { padding: 19px 28px 27px; }
+  .phone-mockup.preset-gi .chat-header { position: relative; }
+  .phone-mockup.preset-gi .sender-name { margin-left: 14px; margin-bottom: 2px; }
   .phone-mockup.preset-gi .reply-box { border-radius: 30px; padding: 19px 28px 27px; }
-  .phone-mockup.preset-gi .chat-footer { height: 150px; }
-  .phone-mockup.preset-gi .footer-input-wrapper { height: 88px; font-size: 38px; }
-  /* --- chung cũ, nay tách riêng: hsr --- */
-  .phone-mockup.preset-hsr .chat-header { height: 170px; position: relative; }
+  .phone-mockup.preset-hsr .chat-header { position: relative; }
   .phone-mockup.preset-hsr .header-group-avatar { width: 96px; height: 96px; }
-  .phone-mockup.preset-hsr .chat-body { padding: 32px 30px; gap: 22px; }
-  .phone-mockup.preset-hsr .msg-group { gap: 5px; max-width: 78%; }
-  .phone-mockup.preset-hsr .msg-row { gap: 14px; }
-  .phone-mockup.preset-hsr .avatar-container { width: 80px; height: 80px; }
-  .phone-mockup.preset-hsr .sender-name { font-size: 26px; font-weight: 600; margin-left: 14px; margin-bottom: 2px; }
-  .phone-mockup.preset-hsr .bubble:not(.media):not(.big) { padding: 22px 34px; line-height: 1.36; }
-  .phone-mockup.preset-hsr .reply-box { border-radius: 30px; padding: 19px 28px 27px; }
+  .phone-mockup.preset-hsr .sender-name { margin-left: 14px; margin-bottom: 2px; }
+  .phone-mockup.preset-hsr .reply-box { padding: 19px 28px 27px; }
   .phone-mockup.preset-hsr .chat-footer { height: 150px; }
   .phone-mockup.preset-hsr .footer-input-wrapper { height: 88px; font-size: 38px; }
 
@@ -2468,14 +2474,12 @@
   }
   
   .phone-mockup.preset-hi3 .msg-row { gap: 22px;  }
-  .phone-mockup.preset-hi3 .avatar-container { width: 116px; height: 116px; }
   .phone-mockup.preset-hi3 .avatar { box-sizing: border-box; border: 5px solid #e8eaf0; box-shadow: 0 0 0 5px #7b8699, 0 0 0 8px rgba(255, 255, 255, 0.22); }
   .phone-mockup.preset-hi3 .sender-name { font-size: 34px; font-weight: 800; letter-spacing: 0.14em; color: #2ec4ff; margin: 0 8px 6px; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.35); }
   .phone-mockup.preset-hi3 .msg-group.right .sender-name { text-align: right; margin: 0 8px 6px 0; }
   .phone-mockup.preset-hi3 .bubble:not(.media):not(.big) {
-    position: relative; background: #ffffff !important; color: var(--hi3-tx, #111418) !important;
+    position: relative; background: #ffffff !important; 
     border: none; border-radius: 48px !important; padding: 20px 40px; font-weight: 700; line-height: 1.3;
-    box-shadow: 0 4px 1px rgba(0, 30, 70, 0.18);
   }
   .phone-mockup.preset-hi3 .msg-group.left .msg-row.first .bubble:not(.media):not(.big)::before,
   .phone-mockup.preset-hi3 .msg-group.left .msg-row.only .bubble:not(.media):not(.big)::before { content: ""; position: absolute; left: -25px; top: 26px; width: 10px; height: 0; border-top: 22px solid #ffffff; border-left: 26px solid transparent; }
@@ -2511,14 +2515,13 @@
   .phone-mockup.preset-gi .header-info { background: none; border: none; height: auto; min-width: 0; flex-direction: row; align-items: center; gap: 22px; padding: 0; }
   .phone-mockup.preset-gi .header-group-avatar { width: 92px; height: 92px; }
   .phone-mockup.preset-gi .chat-header-title { font-size: 40px; font-weight: 700; color: #ece5d8; max-width: 560px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .phone-mockup.preset-gi .chat-body { padding: 36px 34px; gap: 34px; background-image: radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 100%; background-position: 0 0; background-repeat: no-repeat; }
-  .phone-mockup.preset-gi .msg-group { max-width: 94%; gap: 34px; }
-  /* đã xoá (không còn dùng): .gi-pn */
-  .phone-mockup.preset-gi .msg-row { align-items: flex-start; gap: 24px; }
+  .phone-mockup.preset-gi .chat-body { padding: 36px 34px; background-image: radial-gradient(ellipse at 50% 0%, rgba(130, 150, 200, 0.16), transparent 65%); background-size: 100% 100%; background-position: 0 0; background-repeat: no-repeat; }
+  .phone-mockup.preset-gi .msg-group { max-width: 94%; }
+  .phone-mockup.preset-gi .msg-row { align-items: flex-start; }
   .phone-mockup.preset-gi .avatar-container { width: 120px; height: 120px; visibility: visible !important; }
-    .phone-mockup.preset-gi .sender-name { font-size: 28px; font-weight: 600; color: #ece5d8; margin: 0 6px 8px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
+    .phone-mockup.preset-gi .sender-name { font-weight: 600; color: #ece5d8; margin: 0 6px 8px; text-shadow: 0 2px 4px rgba(0, 0, 0, 0.45); }
   .phone-mockup.preset-gi .msg-group.right .sender-name { margin: 0 6px 8px 0; text-align: right; }
-  .phone-mockup.preset-gi .bubble:not(.media):not(.big) { border-radius: 38px !important; padding: 16px 38px; font-weight: 700; line-height: 1.3; }
+  .phone-mockup.preset-gi .bubble:not(.media):not(.big) { border-radius: 38px !important; font-weight: 700; line-height: 1.3; }
   /* Bong bóng cream (bên phải): góc trên phía avatar vuông + đuôi nhọn hất ra ngoài, mép dưới đuôi cong lõm */
   .phone-mockup.preset-gi .msg-group.right .bubble:not(.media):not(.big) { border-radius: 38px !important; color: #3b362f !important; }
   .phone-mockup.preset-gi .bubble.gi-shaped { background: transparent !important; border-radius: 0 !important; }
@@ -2532,8 +2535,7 @@
     background: rgba(62, 69, 89, 0.75); border: 2px solid rgba(236, 229, 216, 0.25); color: #ece5d8; font-size: 26px; padding: 8px 30px;
   }
   .phone-mockup.preset-gi .chat-footer { height: 170px; padding: 0 30px; gap: 22px; border-top: 2px solid rgba(236, 229, 216, 0.14); }
-  .phone-mockup.preset-gi .footer-input-wrapper { height: 78px; border-radius: 48px; background: rgba(255, 255, 255, 0.05); border: 3px solid rgba(236, 229, 216, 0.35); color: rgba(236, 229, 216, 0.55); font-size: 38px; padding: 0 36px; }
-  .phone-mockup.preset-gi .footer-input-wrapper .dr { color: #ece5d8; }
+  .phone-mockup.preset-gi .footer-input-wrapper { height: 78px; border-radius: 48px; border: 3px solid rgba(236, 229, 216, 0.35); font-size: 38px; padding: 0 36px; }
   .gi-circle { width: 66px; height: 66px; border-radius: 50%; background: #ebe6da; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
   .gi-send { height: 84px; padding: 0 38px 0 13px; min-width: 285px; box-sizing: border-box; border-radius: 42px; background: #ebe6da; color: #3e4259; display: flex; align-items: center; gap: 24px; font-size: 42px; font-weight: 800; flex-shrink: 0; }
   .gi-send-ring { width: 54px; height: 54px; flex: none; }
@@ -2585,7 +2587,7 @@
   .hsr-mission .hm-bar { height: 8px; margin-top: 5px; background: var(--hm, #b78bef); }
   .hsr-mission .hm-badge { position: absolute; left: 31px; top: -8px; width: 106px; height: 160px; z-index: 2; filter: drop-shadow(0 2px 3px rgba(60, 20, 120, 0.25)); }
 
-  /* [R-13] ================= ẢNH / VIDEO: frame & bo góc theo từng giao diện ================= */
+  /* ================= ẢNH / VIDEO: frame & bo góc theo từng giao diện ================= */
   .imgs { display: grid; gap: 4px; width: auto; max-width: 640px; }
   .imgs img { display: block; width: 100%; height: 100%; max-width: 640px; max-height: 720px; object-fit: cover; }
   .imgs.n2, .imgs.n3, .imgs.n4 { width: 640px; grid-template-columns: 1fr 1fr; }
@@ -2663,9 +2665,9 @@
   .dc-file-t span { color: #949ba4; font-size: 30px; }
   .dc-file-dl { width: 52px; height: 52px; fill: none; stroke: #b5bac1; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
-  /* [R-14] ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
+  /* ================= FONT RIÊNG CHO TỪNG GIAO DIỆN (đường dẫn tương đối: asset/...) ================= */
 
-  /* [R-15] ===== TELEGRAM v4: theo ảnh mẫu (Android) ===== */
+  /* ===== TELEGRAM v4: theo ảnh mẫu (Android) ===== */
   .phone-mockup.preset-telegram .tg-hd { justify-content: space-between; }
   .phone-mockup.preset-telegram .tg-pill { flex: 0 1 auto; padding: 0 44px 0 8px; margin: 0 auto; max-width: 640px; }
   .phone-mockup.preset-telegram .tg-pill-title { font-size: 44px; font-weight: 700; }
@@ -2725,13 +2727,11 @@
     display: inline-flex; align-items: center; gap: 6px; font-size: 30px; line-height: 1; white-space: nowrap;
   }
 
-  /* biến màu cho file + poll */
   .phone-mockup.preset-telegram .msg-group.left .bubble { --tgz: rgba(51, 144, 236, 0.09); --tgc: #3390ec; --tgn: #000000; --tgs: #8696a0; --pa: #3390ec; --pt: rgba(51, 144, 236, 0.15); }
   .phone-mockup.preset-telegram .msg-group.right .bubble { --tgz: rgba(78, 168, 70, 0.14); --tgc: #68b963; --tgn: #3f9a3d; --tgs: #72ab6c; --pa: #4fae4e; --pt: rgba(79, 174, 78, 0.18); }
   .phone-mockup.preset-telegram:not(.light) .msg-group.left .bubble { --tgz: rgba(106, 179, 243, 0.12); --tgc: #3b82c4; --tgn: #ffffff; --tgs: #8fa1b3; --pa: #6ab3f3; --pt: rgba(255, 255, 255, 0.14); }
   .phone-mockup.preset-telegram:not(.light) .msg-group.right .bubble { --tgz: rgba(142, 195, 247, 0.14); --tgc: #4a94d6; --tgn: #ffffff; --tgs: #7da8d3; --pa: #8ec3f7; --pt: rgba(255, 255, 255, 0.16); }
 
-  /* file */
   .phone-mockup.preset-telegram .bubble.tgfile { padding: 0 !important; overflow: hidden; min-width: 760px; }
   .tg-file { display: flex; align-items: stretch; position: relative; color: var(--tgn); }
   .tg-file-ic { flex: none; width: 250px; min-height: 168px; background: var(--tgz); display: flex; align-items: center; justify-content: center; }
@@ -2749,7 +2749,6 @@
   .phone-mockup.preset-telegram .bubble.tgfile .tg-inside-name { padding: 18px 30px 0; margin: 0; }
   .phone-mockup.preset-telegram .bubble.tgfile .tg-reply { margin: 16px 28px 0; }
 
-  /* poll */
   .phone-mockup.preset-telegram .bubble.tgpoll { width: 900px; max-width: 100%; box-sizing: border-box; padding: 28px 32px 24px; }
   .tgp-desc { font-size: 45px; line-height: 1.25; margin-bottom: 20px; }
   .tgp-q { font-size: 45px; font-weight: 700; line-height: 1.25; }
@@ -2826,7 +2825,7 @@
   .phone-mockup.preset-zalo.light .zlp-opt { background: rgba(0,0,0,.05); }
   .phone-mockup.preset-zalo.light .zlp-opt.on { background: rgba(0,104,255,.14); border-color: #0068ff; }
   .phone-mockup.preset-zalo.light .zlp-btn { background: rgba(0,0,0,.08); }
-  /* [R-16] ================= TIỆN ÍCH MỚI: toast hoàn tác, a11y, mobile ================= */
+  /* ================= TIỆN ÍCH MỚI: toast hoàn tác, a11y, mobile ================= */
   .toast.has-action { pointer-events: auto; display: flex; align-items: center; gap: 12px; }
   .toast .toast-undo {
     background: var(--accent, #5865f2); color: #fff; border: 0; border-radius: 99px;
@@ -2843,7 +2842,7 @@
     .control-panel select { font-size: 16px; }
   }
 
-  /* [R-17] ================= Giai đoạn 1: badge cạnh tên, bản dịch, trạng thái gửi ================= */
+  /* ================= Giai đoạn 1: badge cạnh tên, bản dịch, trạng thái gửi ================= */
   .tr-box { display: block; margin-top: 14px; padding-top: 12px; border-top: 2px solid rgba(127,127,127,.35); font-size: .86em; line-height: 1.3; opacity: .92; }
   .tr-lb { display: block; font-size: .7em; font-weight: 600; opacity: .6; margin-bottom: 4px; letter-spacing: .02em; }
   .stat-fail span { color: #ff3b30; }
@@ -2856,7 +2855,7 @@
   .phone-mockup.preset-zalo .stat-fail span { color: #fff; }
   /* Zalo: mọi thông báo hệ thống / viên trạng thái đều nền đen có độ mờ */
   .phone-mockup.preset-zalo.light :is(.system-date-notice, .stat, .zalo-pill) { background: rgba(0, 0, 0, 0.21); color: #fff; }
-  .phone-mockup.preset-zalo .msg-group .stat { margin-top: 11px; font-size: 30px; padding: 10px 20px; }
+  .phone-mockup.preset-zalo .msg-group .stat { padding: 10px 20px; }
   .phone-mockup.preset-telegram .msg-group .stat.stat-fail { margin-top: 8px; }
   /* Zalo: số đo lấy từ ảnh chụp app thật */
   .phone-mockup.preset-zalo.light .chat-header { background: linear-gradient(90deg, #447af5, #54b9f2) !important; }
@@ -2905,7 +2904,7 @@
   .dc-tag.dc-app svg { width: 24px; height: 24px; fill: none; stroke: #fff; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
   .tg-tag { display: inline-block; margin-left: 14px; padding: 2px 14px; border-radius: 999px; background: rgba(127,127,127,.18); font-size: 24px; font-weight: 500; color: var(--tgs, #8696a0); vertical-align: 2px; }
 
-/* ===== [R-18] Quy hoạch UI: menu, popover, accordion, tiêu đề mục ===== */
+/* ===== Quy hoạch UI: menu, popover, accordion, tiêu đề mục ===== */
 .grow{flex:1}.col8{display:flex;flex-direction:column;gap:8px}.ml-auto{margin-left:auto}.muted{color:var(--text-muted)}
 .panel-head .head-actions{flex-direction:column;align-items:stretch}
 .head-row{display:flex;align-items:center;gap:8px}
@@ -2927,7 +2926,7 @@
 
 
   /* ==========================================================================
-     [R-20] iMessage · WhatsApp · Instagram · LINE · KakaoTalk
+     iMessage · WhatsApp · Instagram · LINE · KakaoTalk
      ========================================================================== */
   .cf-circle { width: 84px; height: 84px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; flex: none; }
   .cf-circle.cf-sm { width: 64px; height: 64px; }
@@ -2945,7 +2944,6 @@
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row { margin: -6px 4px 0; }
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row img, .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .seen-row div { width: 40px; height: 40px; }
 
-  /* ---- iMessage ---- */
   .phone-mockup.preset-imessage { --ink: #000000; --react-bg: #ffffff; }
   .phone-mockup.preset-imessage:not(.light) { --ink: #ffffff; --react-bg: #2c2c2e; }
   .phone-mockup.preset-imessage .chat-header { height: 236px; padding: 0 30px; justify-content: center; position: relative; border-bottom: 1px solid rgba(0, 0, 0, 0.14); }
@@ -2970,14 +2968,12 @@
   .phone-mockup.preset-imessage:not(.light) .footer-input-wrapper { border-color: #3a3a3c; color: #98989d; }
   .phone-mockup.preset-imessage .footer-input-wrapper .cf-circle { background: inherit; }
 
-  /* ---- WhatsApp ---- */
   .phone-mockup.preset-whatsapp { --ink: #111b21; --react-bg: #ffffff; }
   .phone-mockup.preset-whatsapp:not(.light) { --ink: #e9edef; --react-bg: #202c33; }
   .phone-mockup.preset-whatsapp .chat-header { height: 172px; padding: 0 30px 0 18px; border-bottom: none; }
   .phone-mockup.preset-whatsapp .header-left { gap: 16px; }
-  .phone-mockup.preset-whatsapp .header-group-avatar { width: 92px; height: 92px; }
-  .phone-mockup.preset-whatsapp .chat-header-title { font-size: 40px; font-weight: 500; }
-  .phone-mockup.preset-whatsapp .chat-header-sub { font-size: 27px; font-weight: 400; opacity: 0.8; margin-top: 0; }
+  .phone-mockup.preset-whatsapp .chat-header-title { font-weight: 500; }
+  .phone-mockup.preset-whatsapp .chat-header-sub { font-weight: 400; opacity: 0.8; margin-top: 0; }
   .phone-mockup.preset-whatsapp .header-actions { gap: 44px; }
   .phone-mockup.preset-whatsapp .online { display: none; }
   .phone-mockup.preset-whatsapp .sender-name { color: #06cf9c; }
@@ -2996,7 +2992,6 @@
   .phone-mockup.preset-whatsapp:not(.light) .footer-input-wrapper { background: #202c33; color: #8696a0; }
   .phone-mockup.preset-whatsapp .wa-btn { width: 92px; height: 92px; background: #00a884; }
 
-  /* ---- Instagram ---- */
   .phone-mockup.preset-instagram { --ink: #262626; --react-bg: #ffffff; }
   .phone-mockup.preset-instagram:not(.light) { --ink: #f5f5f5; --react-bg: #262626; }
   .phone-mockup.preset-instagram .chat-header { height: 172px; padding: 0 34px 0 20px; border-bottom: 1px solid rgba(0, 0, 0, 0.1); }
@@ -3021,7 +3016,6 @@
   .phone-mockup.preset-instagram.style-grouped .msg-group.left .msg-row.last .bubble, .phone-mockup.preset-instagram.style-grouped .msg-group.left .msg-row.only .bubble { border-bottom-left-radius: 14px; }
   .phone-mockup.preset-instagram.style-grouped .msg-group.right .msg-row.last .bubble, .phone-mockup.preset-instagram.style-grouped .msg-group.right .msg-row.only .bubble { border-bottom-right-radius: 14px; }
 
-  /* ---- LINE ---- */
   .phone-mockup.preset-line { --ink: #111111; --react-bg: #ffffff; }
   .phone-mockup.preset-line:not(.light) { --ink: #ffffff; --react-bg: #2c2d31; }
   .phone-mockup.preset-line .chat-header { height: 164px; padding: 0 32px 0 20px;  }
@@ -3045,7 +3039,6 @@
   .phone-mockup.preset-line .footer-input-wrapper { height: 88px; border-radius: 44px; padding: 0 24px 0 32px; font-size: 38px; background: #f0f1f3; color: #8b9097; }
   .phone-mockup.preset-line:not(.light) .footer-input-wrapper { background: #2c2d31; color: #8b9097; }
 
-  /* ---- KakaoTalk ---- */
   .phone-mockup.preset-kakao { --ink: #1c1c1c; --react-bg: #ffffff; }
   .phone-mockup.preset-kakao:not(.light) { --ink: #f1f1f1; --react-bg: #3a3b3f; }
   .phone-mockup.preset-kakao .chat-header { height: 164px; padding: 0 32px 0 20px; border-bottom: none; }
@@ -3074,7 +3067,6 @@
 
   .phone-mockup.preset-line:not(.light) .system-date-notice, .phone-mockup.preset-kakao:not(.light) .system-date-notice { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
 
-  /* ---- X (Twitter) ---- */
   .phone-mockup.preset-x { --ink: #0f1419; --react-bg: #ffffff; }
   .phone-mockup.preset-x:not(.light) { --ink: #e7e9ea; --react-bg: #202327; }
   .phone-mockup.preset-x .chat-header { height: 172px; padding: 0 34px 0 20px; border-bottom: 1px solid #eff3f4; }
@@ -3094,9 +3086,8 @@
   .phone-mockup.preset-x:not(.light) .chat-footer { border-top-color: #2f3336; }
   .phone-mockup.preset-x .footer-input-wrapper { height: 84px; border-radius: 42px; padding: 0 30px; font-size: 36px; background: #eff3f4; color: #536471; }
   .phone-mockup.preset-x:not(.light) .footer-input-wrapper { background: #202327; color: #71767b; }
-  /* đã xoá (không còn dùng): .x-gif */
 
-  /* [R-22] ===== X (Twitter) v2: theo ảnh mẫu — bubble bo đều 4 góc, glass (liquid glass) header/footer, font Chirp ===== */
+  /* ===== X (Twitter) v2: theo ảnh mẫu — bubble bo đều 4 góc, glass (liquid glass) header/footer, font Chirp ===== */
   .phone-mockup.preset-x { --x-glass: rgba(24, 24, 26, 0.62); --x-ring: rgba(255, 255, 255, 0.20); --x-hi: rgba(255, 255, 255, 0.14); --x-glass-sh: 0 8px 26px rgba(0, 0, 0, 0.5); --x-sub: #7b7f84; --x-line: #2a2c2f; }
   .phone-mockup.preset-x.light { --x-glass: rgba(255, 255, 255, 0.72); --x-ring: rgba(15, 20, 25, 0.07); --x-hi: rgba(255, 255, 255, 0.95); --x-glass-sh: 0 6px 20px rgba(15, 20, 25, 0.13); --x-sub: #6b7075; --x-line: #e6e8ea; }
   .phone-mockup.preset-x .x-glass {
@@ -3137,7 +3128,7 @@
   .phone-mockup.preset-x.style-grouped .msg-group.right .msg-row.last .bubble { border-bottom-right-radius: 56px; }
   .phone-mockup.preset-x.style-grouped .msg-group .msg-row.only .bubble { border-radius: 56px; }
   .phone-mockup.preset-x .system-date-notice { font-size: 33px; margin: 18px 0 6px; padding: 0; color: var(--x-sub); }
-    /* ===== [R-21] Bước 1: đuôi bong bóng, avatar ở tin đầu nhóm, giờ theo từng app ===== */
+    /* ===== Bước 1: đuôi bong bóng, avatar ở tin đầu nhóm, giờ theo từng app ===== */
   .ap-tail { position: absolute; pointer-events: none; z-index: 0; }
   
   .msg-group.right .ap-tail-b {  transform: scaleX(-1); }
@@ -3162,12 +3153,11 @@
   .wa-meta { position: absolute; right: 22px; bottom: 16px; display: inline-flex; align-items: center; gap: 6px; font-size: 25px; line-height: 1; white-space: nowrap; color: inherit; opacity: 0.6; }
   .wa-sp svg, .wa-meta svg { width: 34px; height: 34px; }
 
-  /* [R-23] ===== Bubble theo ảnh mẫu: iMessage (glass iOS 26) · WhatsApp · LINE · Kakao ===== */
+  /* ===== Bubble theo ảnh mẫu: iMessage (glass iOS 26) · WhatsApp · LINE · Kakao ===== */
   .ap-tail-b { width: 40px; height: 48px; bottom: 0; }
   .msg-group.left .ap-tail-b { left: -14px; }
   .msg-group.right .ap-tail-b { right: -14px; }
 
-  /* iMessage */
   .phone-mockup.preset-imessage { --im-glass: rgba(255, 255, 255, 0.72); --im-ring: rgba(0, 0, 0, 0.06); --im-hi: rgba(255, 255, 255, 0.95); --im-sh: 0 6px 20px rgba(0, 0, 0, 0.12); }
   .phone-mockup.preset-imessage:not(.light) { --im-glass: rgba(52, 52, 56, 0.55); --im-ring: rgba(255, 255, 255, 0.16); --im-hi: rgba(255, 255, 255, 0.16); --im-sh: 0 8px 26px rgba(0, 0, 0, 0.5); }
   .phone-mockup.preset-imessage .im-glass {
@@ -3196,17 +3186,11 @@
   .phone-mockup.preset-imessage.style-grouped .msg-group .msg-row .bubble { border-radius: 50px; }
   .phone-mockup.preset-imessage .system-date-notice { font-size: 28px; font-weight: 500; margin: 14px 0 6px; }
 
-  /* WhatsApp */
-  .phone-mockup.preset-whatsapp.style-grouped .msg-group .msg-row .bubble { border-radius: 24px; }
 
-  /* LINE */
   .phone-mockup.preset-line .chat-header { border-bottom: none; }
-  .phone-mockup.preset-line.style-grouped .msg-group .msg-row .bubble { border-radius: 46px; }
   .phone-mockup.preset-line .bubble { padding: 22px 38px; }
   .phone-mockup.preset-line .system-date-notice { border-radius: 30px; }
 
-  /* Kakao */
-  .phone-mockup.preset-kakao.style-grouped .msg-group .msg-row .bubble { border-radius: 44px; }
   .phone-mockup.preset-kakao .bubble { padding: 22px 38px; }
   .phone-mockup.preset-kakao .sender-name { font-weight: 400; font-size: 27px; margin-left: 8px; margin-bottom: 8px; }
   .phone-mockup.preset-kakao .side-tm { display: flex; flex-direction: column; align-items: inherit; }
@@ -3214,7 +3198,7 @@
   .phone-mockup.preset-kakao .system-date-notice { border-radius: 30px; }
 
 
-  /* [R-24] Bubble dùng cùng một hệ số bề ngang cho mọi bên: tối đa 80% màn hình (864px/1080px), không tính avatar */
+  /* Bubble dùng cùng một hệ số bề ngang cho mọi bên: tối đa 80% màn hình (864px/1080px), không tính avatar */
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) { --bubble-max: 80%; }
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.left,
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.right { max-width: 100%; }
@@ -3224,7 +3208,7 @@
   /* Tin thu hồi của 6 app beta: mờ hơn; chữ đen/trắng tự theo màu bong bóng (inline) */
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble.unsent .unsent-tx { opacity: 0.4; }
 
-  /* [R-25] ===== Trình chỉnh trực quan gọn hơn, nút không rớt dòng mồ côi, hộp thoại emoji ===== */
+  /* ===== Trình chỉnh trực quan gọn hơn, nút không rớt dòng mồ côi, hộp thoại emoji ===== */
   .emo-modal { max-width: 440px; height: min(620px, 86vh); display: flex; flex-direction: column; }
   .emo-search { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
   .emo-search > .ico { width: 18px; height: 18px; flex: none; color: var(--text-muted); }
@@ -3267,12 +3251,10 @@
   .emo-ac { position: absolute; top: 2px; right: 2px; display: flex; gap: 2px; }
   .emo-ac button { width: 24px; height: 24px; border: 0; border-radius: 6px; background: rgba(0,0,0,.6); color: #fff; font-size: 13px; line-height: 1; cursor: pointer; }
   .emo-empty { padding: 22px 8px; text-align: center; font-size: 13px; color: var(--text-muted); }
-  /* emoji riêng hiển thị trong khung chat */
   .cemo { height: 1.28em; width: auto; vertical-align: -0.28em; margin: 0 0.04em; object-fit: contain; }
   .big .cemo { height: 1.15em; vertical-align: -0.2em; }
   .reacts .cemo { height: 1.15em; vertical-align: -0.2em; margin: 0; }
   .dc-react-chip .cemo { height: 1.2em; }
-  /* sticker */
   .stk-img { display: block; width: 340px; height: 340px; object-fit: contain; }
   .stk { display: block; width: auto; height: auto; border: none; border-radius: 0; padding: 0; font-size: 200px; line-height: 1.1; text-align: left; }
   .phone-mockup.preset-discord .dc-text.big .cemo { height: 96px; }
@@ -3285,7 +3267,7 @@
   .emo-lib .img-thumb img { object-fit: contain; padding: 6px; background: var(--bg-hover); }
   .emo-libbtns { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
 
-  /* [R-26] Joylada: chữ đậm nhẹ hơn; HI3: @mention xanh đồng tông với giao diện */
+  /* Joylada: chữ đậm nhẹ hơn; HI3: @mention xanh đồng tông với giao diện */
   .phone-mockup.preset-default .bubble:not(.media):not(.big):not(.unsent) { font-weight: 600; }
   .phone-mockup.preset-default .bubble b, .phone-mockup.preset-default .bubble .mn { font-weight: 800; }
   .phone-mockup.preset-hi3 .bubble .mn { color: #2ec4ff !important; font-weight: 800; }
@@ -3358,7 +3340,7 @@
   .tour-bi + .tour-bi { margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border); }
   .tour-lg { display: inline-block; font-size: 10px; font-weight: 800; letter-spacing: .05em; line-height: 1; padding: 3px 6px; margin-right: 7px; border-radius: 5px; background: var(--accent-soft); color: var(--accent-strong); vertical-align: 1px; }
 
-  /* [R-19] ===== Nút đổi ngôn ngữ: 1 nút bấm, hiện ngôn ngữ sẽ chuyển sang (đang VI -> ghi EN) ===== */
+  /* ===== Nút đổi ngôn ngữ: 1 nút bấm, hiện ngôn ngữ sẽ chuyển sang (đang VI -> ghi EN) ===== */
   .lang-tg {
     flex: none;
     display: inline-flex;
@@ -3455,9 +3437,8 @@
   .dc-pe-ic i:nth-child(3) { width: 29px; }
   .phone-mockup.preset-discord.light .dc-pe-ic i { background: #4e5058; }
 
-  /* [R-27] ===== Tinh chỉnh hình dáng bubble theo ảnh mẫu (đo trên ảnh thật) =====
+  /* ===== Tinh chỉnh hình dáng bubble theo ảnh mẫu (đo trên ảnh thật) =====
      iMessage: góc lớn ~56px, đuôi cong rộng hơn · WhatsApp: góc nhỏ hơn (~20px) · Kakao/LINE: góc vừa, đuôi nhọn nhô lên khỏi mép trên */
-  .phone-mockup.preset-whatsapp.style-grouped .msg-group .msg-row .bubble { border-radius: 20px; }
   .phone-mockup.preset-whatsapp .bubble.has-tail-tl { border-top-left-radius: 0 !important; }
   .phone-mockup.preset-whatsapp .bubble.has-tail-tr { border-top-right-radius: 0 !important; }
   .phone-mockup.preset-whatsapp .ap-tail-t { width: 26px; height: 30px; }
@@ -3466,7 +3447,7 @@
 
   .phone-mockup.preset-kakao.style-grouped .msg-group .msg-row .bubble { border-radius: 40px; }
   .phone-mockup.preset-line.style-grouped .msg-group .msg-row .bubble { border-radius: 42px; }
-  /* [R-28] Đuôi KakaoTalk/LINE: Bézier bậc 2 trace từ ảnh mẫu, gồm cả góc bong bóng. Bên phải chỉ lật gương. */
+  /* Đuôi KakaoTalk/LINE: Bézier bậc 2 trace từ ảnh mẫu, gồm cả góc bong bóng. Bên phải chỉ lật gương. */
   .ap-tail-k { top: 0; width: 50px; height: 55px; }
   .msg-group.left .ap-tail-k { left: -11px; }
   .msg-group.right .ap-tail-k { right: -11px; transform: scaleX(-1); }
@@ -3478,28 +3459,25 @@
   .phone-mockup .bubble.has-tail-ll { border-top-left-radius: 51px !important; }
   .phone-mockup .bubble.has-tail-lr { border-top-right-radius: 51px !important; }
 
-  /* [R-29] Telegram: bong bóng phải lùi vào, đuôi không sát viền */
+  /* Telegram: bong bóng phải lùi vào, đuôi không sát viền */
   .phone-mockup.preset-telegram .msg-group.right { margin-right: 16px; }
-  /* [R-29] HI3 theo ảnh mẫu */
+  /* HI3 theo ảnh mẫu */
   .phone-mockup.preset-hi3 .avatar-container { width: 128px; height: 128px; margin: 0 22px 22px 0; }
   .phone-mockup.preset-hi3 .msg-group.right .avatar-container { margin: 0 0 22px 22px; }
   .phone-mockup.preset-hi3 .bubble:not(.media):not(.big) { box-shadow: none; color: var(--hi3-tx, #333438) !important; }
   .phone-mockup.preset-hi3 .msg-group.left .sender-name { margin-left: 0; }
   .phone-mockup.preset-hi3 .hi3-fw { margin-left: 18px; font-size: 26px; font-weight: 500; letter-spacing: 0; color: #cfe3f6; }
   .hi3-badge { display: inline-block; margin-left: 16px; padding: 2px 14px; border-radius: 6px; background: #7b4dff; color: #fff; font-size: 0.92em; vertical-align: baseline; text-shadow: none; }
-  /* [R-29] Genshin theo ảnh mẫu */
+  /* Genshin theo ảnh mẫu */
   .phone-mockup.preset-gi .msg-group, .phone-mockup.preset-gi .chat-body { gap: 52px; }
-  .phone-mockup.preset-gi .bubble:not(.media):not(.big) { padding: 18px 34px; }
   .phone-mockup.preset-gi .footer-input-wrapper { background: #ffffff; border-color: #ffffff; color: #9a9a9a; }
   .phone-mockup.preset-gi .footer-input-wrapper .dr { color: #3b4255; }
   .phone-mockup.preset-gi .footer-input-wrapper .gi-circle { background: transparent; filter: grayscale(1); opacity: 0.45; }
   .gi-pbadge { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; margin: 0 16px 0 6px; transform: rotate(45deg); background: #2f7fd0; border: 3px solid #fff; vertical-align: 2px; }
   .gi-pbadge i { transform: rotate(-45deg); font-style: normal; font-size: 21px; line-height: 1; color: #fff; }
-  /* [R-30] Genshin: tin liên tiếp cùng người nằm sát nhau, chỉ tin đầu có avatar + tên */
-  .phone-mockup.preset-gi .msg-group { gap: 10px; }
   .phone-mockup.preset-gi .msg-group .msg-row:not(.first) .sender-name { display: none; }
   .phone-mockup.preset-gi .msg-group .msg-row:not(.first) .avatar-container { visibility: hidden !important; height: 0; }
-  /* [R-30] Genshin: tin liên tiếp nằm sát, chỉ tin đầu có avatar + tên (đo theo ảnh mẫu) */
+  /* Genshin: tin liên tiếp nằm sát, chỉ tin đầu có avatar + tên (đo theo ảnh mẫu) */
   .phone-mockup.preset-gi .chat-body { gap: 40px; }
   .phone-mockup.preset-gi .msg-group { gap: 10px; }
   .phone-mockup.preset-gi .msg-row { gap: 36px; }
@@ -3531,17 +3509,16 @@
   .msg-group.right .wa-fwd { right: calc(100% + 28px); } .msg-group.left .wa-fwd { left: calc(100% + 28px); }
   .wa-fwd svg { width: 62px; height: 62px; fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
   .phone-mockup.preset-whatsapp.light .system-date-notice { font-size: 36px; padding: 16px 28px; border-radius: 22px; }
-  .phone-mockup.preset-whatsapp .system-date-notice.wa-enc { max-width: 860px; font-size: 39px; line-height: 1.25; text-align: center; font-weight: 400; }
-  .phone-mockup.preset-whatsapp.light .system-date-notice.wa-enc { background: #fdf0d5; }
-  .wa-enc svg { width: 34px; height: 34px; fill: currentColor; margin-right: 12px; vertical-align: -3px; }
   .phone-mockup.preset-whatsapp.light .chat-footer .wa-btn { background: #52a56a; }
   .phone-mockup.preset-whatsapp .bubble.media .card { background: transparent !important; }
   .phone-mockup.preset-whatsapp .bubble.media .card:has(.cav) { padding: 14px; min-width: 780px; }
   .phone-mockup.preset-whatsapp .bubble.media .card .cav { width: 126px; height: 126px; }
   .phone-mockup.preset-whatsapp .bubble.media .card .cav + div b { font-size: 50px; font-weight: 400; color: #3f805b; }
   .wa-link svg { width: 44px; height: 44px; vertical-align: -8px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
-  .phone-mockup.preset-whatsapp .msg-group.right .reacts { left: auto; right: 14px; bottom: -52px; }
-  .phone-mockup.preset-whatsapp .msg-row .bubble-box:has(.reacts) { margin-bottom: 48px; }
+  .phone-mockup.preset-whatsapp .msg-row .bubble-box .reacts { height: 82px; min-width: 82px; padding: 0 16px; bottom: -68px; border: none; border-radius: 999px; font-size: 46px; box-shadow: 0 0 0 1px rgba(0,0,0,.05), 0 3px 10px rgba(0,0,0,.14); }
+  .phone-mockup.preset-whatsapp .msg-group.right .reacts { left: auto; right: 2px; }
+  .phone-mockup.preset-whatsapp .bubble-wrapper.hasr { margin-bottom: 0; }
+  .phone-mockup.preset-whatsapp .msg-row .bubble-box:has(.reacts) { margin-bottom: 80px; }
   .phone-mockup.preset-whatsapp .bubble :is(.wa-sp, .wa-meta) { font-size: 34px; }
 </style>
 </head>
@@ -3549,7 +3526,6 @@
 
 <div class="toast" id="toast"></div>
 
-<!-- TOUR HƯỚNG DẪN -->
 <div class="tour-root" id="tourRoot" hidden role="dialog" aria-modal="true" aria-label="Tour hướng dẫn">
   <div class="tour-block"></div>
   <div class="tour-spot" id="tourSpot"></div>
@@ -3567,7 +3543,6 @@
 </div>
 
 
-<!-- BẢNG ĐIỀU KHIỂN BÊN TRÁI -->
 <div class="control-panel">
   <div class="panel-head">
     <div class="head-top">
@@ -3612,7 +3587,6 @@
     </div>
   </div>
 
-  <!-- 3 TAB ĐIỀU HƯỚNG -->
   <div class="tabs-nav" role="tablist">
     <button type="button" class="tab-btn active" data-tab="script" onclick="switchTab('script')">
       <svg class="ico" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><polyline points="14 3 14 8 19 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="13" y2="17"/></svg>
@@ -3629,7 +3603,6 @@
   </div>
 
   <div class="panel-body">
-    <!-- TAB 1: KỊCH BẢN -->
     <div class="tab-pane active" id="pane-script">
 
       <div class="f">
@@ -3665,10 +3638,9 @@
 .vr select{width:auto;min-width:96px;flex:0 0 auto}
 .vr input[type=text]{flex:1;min-width:140px}
 .vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
-/* đã xoá (không còn dùng): .vch */.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
+.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
 .vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
 .vr.sel{flex-direction:column;align-items:stretch}
-/* đã xoá (không còn dùng): .vsel */
 .vr.sel small{color:var(--text-muted)}
 .vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
@@ -3715,13 +3687,12 @@
 .vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:15px!important;min-height:42px;padding-right:30px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
 .vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
 .vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}/* đã xoá (không còn dùng): .vst */.vfs.vact{margin-top:6px;align-items:center}/* đã xoá (không còn dùng): .vchip */.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
+.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}.vfs.vact{margin-top:6px;align-items:center}.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
 .vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
 .vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
 </style>
 <div id="visBar"><button type="button" id="vbV" class="on" onclick="visMode(1)">Trực quan</button><button type="button" id="vbS" onclick="visMode(0)">Script</button></div>
 <div id="visEd" class="on"></div>
-<!-- Hộp thoại emoji / sticker -->
 <div class="modal-backdrop" id="emoModal">
   <div class="guide-modal emo-modal" role="dialog" aria-modal="true" aria-label="Emoji và sticker">
     <div class="gm-head"><h3 id="emoTitle">Chọn cảm xúc</h3><button type="button" class="gm-close emo-x" aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
@@ -6293,7 +6264,6 @@
       </div>
     </div>
 
-    <!-- TAB 2: NHÂN VẬT -->
     <div class="tab-pane" id="pane-chars">
       <div class="sec-title">Nhân vật</div>
       <div class="card-box">
@@ -6330,7 +6300,6 @@
       </div>
     </div>
 
-    <!-- TAB 3: KHO ẢNH -->
     <div class="tab-pane" id="pane-images">
       <div class="sec-title">Kho ảnh <span class="tab-count" id="imgCount">0</span></div>
       <div class="card-box">
@@ -6362,7 +6331,6 @@
       </div>
     </div>
 
-    <!-- TAB 4: GIAO DIỆN -->
     <div class="tab-pane" id="pane-theme">
       <details class="acc" open>
         <summary>Mẫu giao diện</summary>
@@ -6637,7 +6605,6 @@
   </div>
 </div>
 
-<!-- VÙNG XEM TRƯỚC BÊN PHẢI -->
 <div class="preview-workspace">
   <div class="preview-toolbar">
     <div class="zoom-controls">
@@ -6694,7 +6661,6 @@
   </div>
 </div>
 
-<!-- ĐIỀU HƯỚNG MOBILE -->
 <nav class="mobile-nav">
   <button type="button" class="mnav-btn active" id="mnav-edit" onclick="setMobileView('edit')">
     <svg class="ico" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
@@ -6706,7 +6672,6 @@
   </button>
 </nav>
 
-<!-- MODAL XÁC NHẬN TÙY CHỈNH -->
 <div class="modal-backdrop" id="confirmModal" onclick="if(event.target===this)closeConfirm()">
   <div class="confirm-modal" role="dialog" aria-modal="true">
     <h3 id="confirmTitle">Xác nhận</h3>
@@ -6718,7 +6683,6 @@
   </div>
 </div>
 
-<!-- MODAL CHỌN NHÓM NHÂN VẬT KHI NẠP BỘ -->
 <div class="modal-backdrop" id="groupPickModal" onclick="if(event.target===this)closeGroupPick()">
   <div class="confirm-modal" role="dialog" aria-modal="true" style="max-width:440px;width:100%">
     <h3 id="gpTitle">Chọn nhóm nhân vật</h3>
@@ -6732,7 +6696,6 @@
   </div>
 </div>
 
-<!-- MODAL CẮT ẢNH AVATAR -->
 <div class="modal-backdrop" id="cropModal" onclick="if(event.target===this)cropCancel()">
   <div class="confirm-modal" role="dialog" aria-modal="true" style="max-width:380px;width:100%">
     <h3>Cắt ảnh avatar</h3>
@@ -6752,7 +6715,6 @@
   </div>
 </div>
 
-<!-- MODAL THƯ VIỆN ẢNH NHÂN VẬT (đọc asset/<game>/index.json như bộ nạp) -->
 <div class="modal-backdrop" id="charLibModal" onclick="if(event.target===this)closeCharLib()">
   <div class="guide-modal cl-modal" role="dialog" aria-modal="true">
     <div class="gm-head">
@@ -6767,7 +6729,6 @@
   </div>
 </div>
 
-<!-- MODAL HƯỚNG DẪN CÚ PHÁP -->
 <div class="modal-backdrop" id="guideModal" onclick="if(event.target===this)closeGuide()">
   <div class="guide-modal" role="dialog" aria-modal="true">
     <div class="gm-head">
@@ -6894,7 +6855,6 @@
 </div>
 
 <script>
-/* MỤC LỤC: trạng thái & tự lưu · preset giao diện · điều hướng/menu/modal · lưu & xuất project · nhân vật & kho ảnh · parser & render 1080x1920 · xuất PNG/ZIP · FEATURES (bật/tắt ô theo preset) · khởi tạo */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAVED = /*S*/null/*E*/;
@@ -7088,7 +7048,7 @@ async function clearDraftStorage() {
   } catch (e) {}
 }
 
-/* ================= HỆ THỐNG 5 PRESET GIAO DIỆN CHUẨN SÁT THỰC TẾ ================= */
+/* ================= HỆ THỐNG PRESET GIAO DIỆN ================= */
 /* Tự nạp font trong asset/font/: chỉ cần đúng tên, đuôi woff2/woff/ttf/otf đều được.
    Trình duyệt thử lần lượt từng url, tệp nào không có thì bỏ qua. Thêm font mới: thêm 1 dòng vào LOCAL_FONTS. */
 const LOCAL_FONTS = {
@@ -8677,9 +8637,33 @@ function replyMediaLabel(r) {
   return t[0] === '\u0001' ? t.slice(1).split('\u0002')[0] : '';
 }
 
+/* [pin: Tên người gửi | nội dung] hoặc [pin: nội dung] */
+function zaloPinParts(pin) {
+  const p = pin.split('|');
+  return p.length > 1 ? [p[0].trim(), p.slice(1).join('|').trim()] : ['', pin.trim()];
+}
+function zaloPinHTML(pin) {
+  const [who, text] = zaloPinParts(pin);
+  return `<div class="zl-pin"><svg class="zl-pin-ic" viewBox="0 0 24 24"><path d="M12 3c-5 0-9 3.600-9 8.200 0 2.400 1.100 4.500 2.900 6L5 21l4.300-2c.9.2 1.800.4 2.700.4 5 0 9-3.600 9-8.200S17 3 12 3zM8 9.500h8M8 13.500h5"/></svg><div class="zl-pin-tx"><b>${esc(text)}</b><span>${who ? 'Tin nhắn của ' + esc(who) : 'Tin nhắn đã ghim'}</span></div><i></i><div class="zl-pin-more"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></div>`;
+}
+function zaloPinNote(pin) {
+  return `<div class="zl-pinned"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-3 1-3.500 3.500-.5 4.500-9-9 4.500-.5L13 6zM9.500 14.500L3 21"/></svg><span>Bạn đã ghim tin nhắn <b>${esc(zaloPinParts(pin)[1])}</b></span><em>Xem</em></div>`;
+}
+
+function zaloCardHTML(k, a, P) {
+  if (k === 'gif') return {cls: 'media', html: `<div class="zl-gif"><div class="gifbox">GIF</div></div><div class="cap">${a ? fmt(a) + '<br>' : ''}<span class="zlc-by">Gửi bằng @GIF</span></div>`};
+  const wrap = (h, x = '') => ({cls: 'zcall zlcard' + x, html: h});
+  if (k === 'location') return wrap(`<div class="zl-card"><div class="map">${svgSolid('location', '#d14a32', 'map-pin', 100)}</div><div class="zlc-tx"><b>${esc(a)}</b></div></div>`);
+  if (k === 'contact') {
+    const u = users.find(x => x.name === P[0] && x.avatar);
+    return wrap(`<div class="zl-contact"><div class="zlc-box"><div class="zlc-head">${u ? `<img class="zlc-av" src="${esc(u.avatar)}" ${crs(u.avatar)}>` : `<div class="zlc-av">${esc((P[0] || '?')[0])}</div>`}<div><b>${esc(P[0])}</b><span>${esc(P[1] || '')}</span></div></div><div class="zlc-btns"><span>Gọi điện</span><i></i><span>Nhắn tin</span></div></div><div class="zlc-copy">Sao chép số điện thoại</div></div>`, ' zlcontact');
+  }
+  return wrap(`<div class="zl-card zl-link"><div class="zlc-url">${esc(P[0])}</div><div class="zlc-meta"><span class="zlc-dom">🔗 ${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</span><b>${esc(P[1] || '')}</b>${P[2] ? `<span>${esc(P[2])}</span>` : ''}</div></div>`);
+}
+
 function bubbleHTML(c, side) {
   const m = c.match(/^\[(\w+)(?::\s*(.*))?\]$/), k = m && m[1].toLowerCase(), a = (m && m[2] || '').trim(), P = a.split('|').map(x => x.trim());
-  const card = h => ({cls: 'media', html: `<div class="card">${h}</div>`});
+  const card = h => ({cls: /^(whatsapp|discord|zalo)$/.test(currentPreset) ? 'media' : 'boxcard', html: `<div class="card">${h}</div>`});
 
   if (k === 'image') {
     const _dm = a.match(/^data:[^,]*,/i), _ci = a.indexOf(';', _dm ? _dm[0].length : 0), im = _ci < 0 ? a : a.slice(0, _ci), cap = _ci < 0 ? '' : a.slice(_ci + 1), s = im.split('|').map(x => imgSrc(x.trim())).filter(Boolean).slice(0, 4);
@@ -8694,6 +8678,7 @@ function bubbleHTML(c, side) {
   }
   if (currentPreset === 'whatsapp' && k === 'location') return card(`<div class="wa-map"><svg viewBox="0 0 370 200"><rect width="370" height="200" fill="#f2f0f3"/><path d="M0 0H190L140 70 100 200H0Z" fill="#a5d8ea"/><path d="M110 130L370 40M150 0L210 200M230 0l40 200M300 0l20 200M120 175L370 130M190 20l180 80" stroke="#c9ced8" stroke-width="4" fill="none"/><path d="M185 48c-11 0-18 8-18 18 0 13 18 32 18 32s18-19 18-32c0-10-7-18-18-18z" fill="#ea4f55"/><circle cx="185" cy="66" r="6" fill="#8f1f26"/></svg>${a ? `<b>${esc(a)}</b>` : ''}</div>`);
   if (currentPreset === 'whatsapp' && k === 'link') return card(`<div class="wa-link"><b>${esc(P[1] || P[0])}</b><span><svg viewBox="0 0 24 24"><path d="M10 8H7a4 4 0 0 0 0 8h3M14 8h3a4 4 0 0 1 0 8h-3M8 12h8"/></svg> ${esc(String(P[0] || '').replace(/^https?:\/\//, '').split('/')[0])}</span></div><div class="wa-url">${esc(P[0])}</div>`);
+  if (currentPreset === 'zalo' && /^(gif|location|contact|link)$/.test(k || '')) return zaloCardHTML(k, a, P);
   if (k === 'mission') return {cls: 'media mission', html: missionRender(_missionPreset, P, false)};
   if (k === 'sticker') {
     const st = stkByName(a), src = st ? st.src : (/^(https?:|data:)/i.test(a) ? a : '');
@@ -8709,15 +8694,15 @@ function bubbleHTML(c, side) {
     const title = miss ? (vid ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ') : (vid ? 'Cuộc gọi video' : 'Cuộc gọi thoại');
     return {cls: 'media', html: `<div class="dc-file-in dc-call${miss ? ' miss' : ''}">${svgSolid(vid ? 'video' : 'phone', 'currentColor', 'special-icon', 60)}<div class="dc-file-t"><b>${title}</b>${!miss && a ? `<span>${esc(a)}</span>` : ''}</div></div>`};
   }
-  if (k === 'missed') return card(`<div class="ct" style="display:flex;gap:22px;align-items:center;color:#ff7b7b">${svgSolid(a === 'video' ? 'video' : 'phone', 'currentColor', 'special-icon', 54)}<b>${a === 'video' ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ'}</b></div>`);
+  if (k === 'missed' && currentPreset !== 'zalo') return {cls: currentPreset === 'telegram' ? 'tgcard' : '', html: `<div class="special-box"><span style="display:flex;color:#ff7b7b">${svgSolid(a === 'video' ? 'video' : 'phone', 'currentColor', 'special-icon', 54)}</span><div><b style="color:#ff7b7b">${a === 'video' ? 'Cuộc gọi video nhỡ' : 'Cuộc gọi nhỡ'}</b><br><span style="opacity:.8;font-size:32px">Nhấn để gọi lại</span></div></div>`};
   if (k === 'typing') return {html: '<div class="dots"><i></i><i></i><i></i></div>'};
   if (k === 'unsent') return {cls: 'unsent', html: `<span class="unsent-tx">${currentPreset === 'zalo' ? 'Tin nhắn đã được thu hồi' : 'Tin nhắn đã bị thu hồi'}</span>`};
-  if ((k === 'call' || k === 'videocall') && currentPreset === 'zalo') {
+  if ((k === 'call' || k === 'videocall' || k === 'missed') && currentPreset === 'zalo') {
     const dm = a.match(/^(\d+)\s*:\s*(\d+)$/);
     const dur = dm ? `${+dm[1]} phút ${+dm[2]} giây` : a;
     const title = (k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video') + (side === 'left' ? ' đến' : ' đi');
-    const miss = /^nhỡ$/i.test(String(a || '').trim());
-    return {cls: 'zcall', html: `<div class="zl-call"><div class="zl-call-t${miss ? ' miss' : ''}">${miss ? 'Bạn bị nhỡ' : title}</div><div class="zl-call-d">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 40)}<span>${miss ? (k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video') : esc(dur)}</span></div><div class="zl-call-btn">GỌI LẠI</div></div>`};
+    const miss = k === 'missed' || /^nhỡ$/i.test(String(a || '').trim()), vid = k === 'videocall' || a === 'video';
+    return {cls: 'zcall', html: `<div class="zl-call"><div class="zl-call-t${miss ? ' miss' : ''}">${miss ? 'Bạn bị nhỡ' : title}</div><div class="zl-call-d">${svgSolid(vid ? 'video' : 'phone', 'currentColor', 'special-icon', 40)}<span>${miss ? (vid ? 'Cuộc gọi video' : 'Cuộc gọi thoại') : esc(dur)}</span></div><div class="zl-call-btn">GỌI LẠI</div></div>`};
   }
   if ((k === 'call' || k === 'videocall') && currentPreset === 'telegram') return {cls: 'tgcard', html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
   if (k === 'call' || k === 'videocall') return {html: `<div class="special-box">${svgSolid(k === 'call' ? 'phone' : 'video', 'currentColor', 'special-icon', 54)}<div><b>${k === 'call' ? 'Cuộc gọi thoại' : 'Cuộc gọi video'}</b><br><span style="opacity:.8;font-size:32px">${esc(a)}</span></div></div>`};
@@ -9561,7 +9546,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         ${hasTgTail ? tgBottomTailSVG(side, u.color) : ''}
         ${tailKind ? appTailSVG(tailKind, side, u.color) : ''}
         <div class="bubble ${b.cls || ''}${tailCls}" style="${st}${preset === 'hi3' ? (((HI3_STYLE[u.name] || {}).text) || (u.color && !/^#f{3}(f{3})?$/i.test(u.color) ? u.color : '')).replace(/^(?=#)/, ';--hi3-tx:') : ''}">${insideHeaderHTML}${inlineReplyHTML}${b.html}${trx && !isMediaOrBig ? trHTML(trx) : ''}${inlineStamp}</div>
-        ${preset === 'zalo' && /media|zlfile/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
+        ${preset === 'zalo' && /media|zlfile|zlcard/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
         ${reacts.length ? `<div class="reacts"${preset === 'gi' && side === 'right' ? ` style="--react-bg:${u.color}"` : ''}>${reacts.map(rxHTML).join(' ')}</div>` : ''}
         ${preset === 'whatsapp' && /^\[(location|contact|link)\b/i.test(c) ? '<span class="wa-fwd"><svg viewBox="0 0 24 24"><path d="M4 18v-3a5 5 0 0 1 5-5h3M9 5l5 5-5 5M14 5l5 5-5 5"/></svg></span>' : ''}
         ${dfTm ? `<div class="df-tm">${ed ? 'đã sửa' + (tm ? '<br>' : '') : ''}${esc(tm)}</div>` : ''}
@@ -9654,7 +9639,6 @@ const MISSION_PRESETS = {
       return wrap ? `<div class="hsr-mission-wrap">${card}</div>` : card;
     }
   }
-  /* sau này: gi: { label: 'Genshin', color: '#...', render(P, col, wrap) { ... } } */
 };
 function missionRender(preset, P, wrap) {
   const st = MISSION_PRESETS[preset];
@@ -9859,7 +9843,6 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
       html += preset === 'gi'
         ? (/\d{1,2}:\d{2}|^(Hôm nay|Hôm qua)/i.test(it.x) ? `<div class="gi-time">-${esc(it.x)}-</div>` : `<div class="gi-sys">${esc(it.x)}</div>`)
         : (preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x)) ? `<div class="system-date-notice dc-new">${esc(it.x.toUpperCase())}</div>`
-        : (preset === 'whatsapp' && it.x.startsWith('🔒')) ? `<div class="system-date-notice wa-enc"><svg viewBox="0 0 24 24"><path d="M6 10V7a6 6 0 0 1 12 0v3h1v11H5V10zm3 0h6V7a3 3 0 0 0-6 0z"/></svg>${esc(it.x.replace('🔒', '').trim())}</div>`
         : `<div class="system-date-notice">${preset === 'hi3' ? colorTags(esc(it.x)) : esc(it.x)}</div>`;
     }
   }
@@ -10019,7 +10002,6 @@ function buildFooterHTML(preset, bg, fg, ic, draftText, isLight, selOpts) {
 }
 
 
-/* Icon riêng cho preset X (nét dày, giống app thật) */
 const XI = (() => {
   const L = (c, sz, w, body) => `<svg viewBox="0 0 24 24" style="width:${sz}px;height:${sz}px;fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round">${body}</svg>`;
   const F = (c, sz, body) => `<svg viewBox="0 0 24 24" style="width:${sz}px;height:${sz}px;fill:${c};stroke:none">${body}</svg>`;
@@ -10037,7 +10019,6 @@ const XI = (() => {
 })();
 
 
-/* Icon riêng cho preset iMessage (iOS 26) */
 const IMI = (() => {
   const L = (c, sz, w, body) => `<svg viewBox="0 0 24 24" style="width:${sz}px;height:${sz}px;fill:none;stroke:${c};stroke-width:${w};stroke-linecap:round;stroke-linejoin:round">${body}</svg>`;
   return {
@@ -10454,8 +10435,8 @@ function renderChat() {
       <div class="phone-scaler">
         <div class="phone-mockup ${themeMode} preset-${preset} style-${styleMode} ff-${fontResolved} ${innerOnlyCls} ${(['default', 'fakechat', 'hi3'].includes(preset) && $('showTimes') && !$('showTimes').checked) ? 'hide-tm' : ''}" id="phone${i}" style="--fs:${v('fontSize') || 42}px;--hl:${ic};--cbg:${cbg};font-family:${fam};${(preset === 'telegram' || preset === 'hi3') ? tgBg : ''}">
           ${headerBlock}
-          ${pin ? (preset === 'telegram' ? (() => { const pp = pin.split('|'); const pt = pp.length > 1 ? pp[0].trim() : ''; const px = (pp.length > 1 ? pp.slice(1).join('|') : pin).trim(); return `<div class="tg-pin"><i></i><div class="tg-pin-tx">${pt ? `<b>${esc(pt)}</b>` : ''}<span>${esc(px)}</span></div></div>`; })() : `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>`) : ''}
-          <div class="chat-body" style="${(preset === 'telegram' || preset === 'hi3') ? '' : bodyBg}">${buildScreen(part, pollBg, ic, styleMode, preset, clock)}</div>
+          ${pin ? (preset === 'zalo' ? zaloPinHTML(pin) : preset === 'telegram' ? (() => { const pp = pin.split('|'); const pt = pp.length > 1 ? pp[0].trim() : ''; const px = (pp.length > 1 ? pp.slice(1).join('|') : pin).trim(); return `<div class="tg-pin"><i></i><div class="tg-pin-tx">${pt ? `<b>${esc(pt)}</b>` : ''}<span>${esc(px)}</span></div></div>`; })() : `<div class="pinbar" style="background:${bg};color:${fg}">${svgSolid('pin', headerIconColor, '', 38)}<span>${esc(pin)}</span></div>`) : ''}
+          <div class="chat-body" style="${(preset === 'telegram' || preset === 'hi3') ? '' : bodyBg}">${buildScreen(part, pollBg, ic, styleMode, preset, clock)}${pin && preset === 'zalo' ? zaloPinNote(pin) : ''}</div>
           ${buildFooterHTML(preset, bg, fg, ic, v('draftText'), isLight, selOpts).replace('class="chat-footer hsr-sel"', 'class="chat-footer hsr-sel" style="' + bodyBg + '"')}
         </div>
       </div>`;
@@ -10664,9 +10645,6 @@ document.addEventListener('click', e => {
   window.addEventListener('resize', applyResponsiveScale);
 })();
 </script>
-<!-- Ghi chú SRI: tạo hash bằng
-       curl -s https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js | openssl dgst -sha512 -binary | openssl base64 -A
-     rồi thêm integrity="sha512-<hash>" vào đúng thẻ <script> ở đầu file (đã có crossorigin="anonymous"). -->
 
 <script>
 /* ===== TOUR HƯỚNG DẪN: tự bật lần đầu, nút la bàn ở header để xem lại, Bỏ qua / Esc để thoát =====
@@ -10953,7 +10931,6 @@ document.addEventListener('click', e => {
     'Đồ vật': 'Objects',
     'Ký hiệu': 'Symbols',
     'Cờ': 'Flags',
-    /* Header / xuất */
     'Màu thẻ nhiệm vụ': 'Quest card color',
     'Chọn màu': 'Pick a color',
     'Màu cũ (bấm để lấy lại)': 'Previous color (tap to restore)',
@@ -10982,9 +10959,7 @@ document.addEventListener('click', e => {
     'Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)': 'Export the selected screens (same ZIP / range options as Export all above)',
     'Tuỳ chọn xuất': 'Export options', 'Chế độ xuất': 'Export mode', 'Từng ảnh': 'Separate images',
     'Màn cần xuất': 'Screens to export', 'Để trống = tất cả · vd 2-4, 6': 'Blank = all · e.g. 2-4, 6',
-    /* Tab */
     'Kịch bản': 'Script', 'Nhân vật & ảnh': 'Characters & images', 'Giao diện': 'Appearance',
-    /* Tab Kịch bản */
     'Trạng thái ▾': 'Status ▾', 'Đặt trạng thái cho tin ở dòng đang chọn': 'Set a status for the message on the selected line',
     'Bỏ trạng thái': 'Clear status', '[Thông báo]': '[Notice]', 'Trực quan': 'Visual',
     'Nhập kịch bản hội thoại tại đây...': 'Type your conversation script here...',
@@ -11003,7 +10978,6 @@ document.addEventListener('click', e => {
     'Cố định 1 phút': 'Fixed 1 min', 'Cố định 2 phút': 'Fixed 2 min', 'Cố định 5 phút': 'Fixed 5 min',
     'Tin có': 'Messages with',
     'cũng đặt lại mốc giờ.': 'also resets the clock.',
-    /* Tab Nhân vật & ảnh */
     'Nhân vật': 'Characters', 'Bộ nhân vật mẫu': 'Sample character sets',
     'Đổi luôn sang giao diện tương ứng': 'Also switch to the matching theme',
     "Đặt con trỏ vào tin trả lời rồi bấm số của tin gốc để gắn": "Put the cursor on your reply, then tap the original message’s number to add",
@@ -11032,7 +11006,6 @@ document.addEventListener('click', e => {
     'Server Tag (tối đa 4 ký tự), APP hoặc BOT': 'Server Tag (up to 4 characters), APP or BOT',
     'Member tag (vd: Admin)': 'Member tag (e.g. Admin)', '+ Thêm thoại': '+ Add line', 'Nền ava': 'Avatar bg', 'Thêm thoại': 'Add line', 'Màu nền phía sau avatar (dùng cho ảnh nền trong suốt)': 'Color behind the avatar (for transparent images)', 'Màu nền avatar': 'Avatar background color',
     'Lên': 'Move up', 'Xuống': 'Move down', 'Nhân bản': 'Duplicate', 'Xoá': 'Delete',
-    /* Tab Giao diện */
     'Mẫu giao diện': 'Theme presets',
     'Màu & nền': 'Colors & background', 'Chủ đề': 'Mode', 'Nền tối': 'Dark', 'Nền sáng': 'Light',
     'Nền header / poll': 'Header / poll background', 'Màu icon / poll': 'Icon / poll color', 'Nền chat': 'Chat background',
@@ -11055,12 +11028,10 @@ document.addEventListener('click', e => {
     'Chấm xanh đang online': 'Green online dot', 'Chữ đang soạn trong ô nhập': 'Draft text in the input box',
     'Để trống hiện Aa': 'Leave blank to show Aa', 'Hiển thị': 'Display', 'Chỉ khung chat bên trong': 'Inner chat frame only',
     'Hiện avatar & tên bên phải': 'Show avatar & name on the right', 'Ẩn tên người gửi (chat 1-1)': 'Hide sender names (1-on-1 chat)',
-    /* Thanh xem trước */
     'Thu phóng': 'Zoom', 'Thu phóng xem trước': 'Preview zoom', 'Chọn giao diện': 'Choose a theme',
     'Ẩn header và thanh nhập liệu khi xem & xuất ảnh': 'Hide the header and input bar in the preview and exported images',
     'Chỉ khung chat': 'Chat frame only', 'Soạn thảo': 'Edit', 'Xem trước (': 'Preview (',
     'Sao chép ảnh vào clipboard': 'Copy the image to the clipboard', 'Sao chép': 'Copy',
-    /* Hộp thoại */
     'Xác nhận': 'Confirm', 'Bạn có chắc chắn muốn thực hiện thao tác này?': 'Are you sure you want to do this?',
     'Hủy': 'Cancel', 'Đồng ý': 'OK', 'Đóng': 'Close', 'Nạp': 'Load', 'Đặt lại': 'Reset',
     'Đặt lại về mặc định?': 'Reset to default?',
@@ -11069,7 +11040,6 @@ document.addEventListener('click', e => {
     'Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu (giữ nguyên giao diện đang chọn).': 'The current characters and script will be replaced with the sample (the selected theme is kept).',
     'Nạp chat mẫu tiếng Anh?': 'Load the English sample chat?', 'Nạp chat mẫu tiếng Việt?': 'Load the Vietnamese sample chat?',
     'Toàn bộ tin nhắn trong màn hình này sẽ bị xoá.': 'All messages in this screen will be deleted.',
-    /* Toast */
     'Đã chèn cú pháp vào kịch bản': 'Syntax inserted into the script', 'Đã hoàn tác': 'Undone', 'Đã làm lại': 'Redone',
     'Đã đặt lại về mặc định': 'Reset to default', 'Đã lưu file project HTML': 'Project HTML file saved',
     'Đã khôi phục nhân vật': 'Character restored', 'File JSON không hợp lệ': 'Invalid JSON file',
@@ -11081,7 +11051,6 @@ document.addEventListener('click', e => {
     'Đặt con trỏ vào dòng dạng [Tên]: nội dung rồi bấm số': 'Put the cursor on a line like [Name]: text, then click the number',
     'Khung chat: tiếng Anh (EN)': 'Chat frame: English (EN)', 'Khung chat: tiếng Việt (VI)': 'Chat frame: Vietnamese (VI)',
     'Đã nạp chat mẫu tiếng Anh': 'English sample chat loaded', 'Đã nạp chat mẫu tiếng Việt': 'Vietnamese sample chat loaded',
-    /* Trình soạn trực quan */
     'Tin nhắn': 'Message', 'Nội dung tin nhắn': 'Message text', 'Tên ảnh | ảnh 2 ; chú thích': 'Image name | image 2 ; caption',
     'Tên ảnh bìa': 'Cover image name', 'Thời lượng': 'Duration', 'Tin thoại': 'Voice message', 'Gọi thoại': 'Voice call',
     'Gọi video': 'Video call', 'Cuộc gọi nhỡ': 'Missed call', 'call hoặc video': 'call or video', 'Tên file': 'File name',
@@ -11103,7 +11072,6 @@ document.addEventListener('click', e => {
     'Xoá màn hình này': 'Delete this screen', 'Tách sang màn mới từ tin này': 'Start a new screen from this message', '✂ Tách màn': '✂ Split screen', 'Tự tách đến khi vừa': 'Auto-split until it fits', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
     '⚠ Bị che hoàn toàn — không hiện trên màn hình': '⚠ Completely hidden — not visible on the screen',
     '⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình': '⚠ Not fully shown — cut off / overflowing the screen',
-    /* Bảng cú pháp */
     'Hướng dẫn cú pháp (Bấm vào thẻ để chèn)': 'Syntax guide (click a tag to insert it)', 'Cơ bản': 'Basics',
     '[Tên]: nội dung': '[Name]: text', 'Tin nhắn thường (tên trùng nhân vật)': 'Regular message (name matches a character)',
     '[Hôm nay 09:00]': '[Today 09:00]', 'Dòng riêng: thông báo giữa màn hình': 'Standalone line: a notice in the middle of the screen',
@@ -11128,7 +11096,6 @@ document.addEventListener('click', e => {
     'Trạng thái hoạt động riêng cho màn hình đó (ghi đè ô ở tab Giao diện)': 'Activity status for that screen only (overrides the setting in the Appearance tab)',
     '[divider: Tin nhắn mới]': '[divider: New messages]', 'Vạch ngăn': 'Divider', '[pin: nội dung]': '[pin: text]',
     'Ghim dưới header': 'Pinned under the header', '[poll: Câu hỏi | Tổng | Mục - Vote]': '[poll: Question | Total | Option - Votes]',
-    /* Hệ thống tin nhắn dùng lại ở phần "Màn hình" */
     'Chọn nhóm nhân vật': 'Choose character groups', 'Nạp tất cả': 'Load all',
     'Nhân vật trong chat mẫu': 'Characters in the sample chat', 'Gợi ý': 'Suggested',
     'Nạp thêm từ bộ đã nạp': 'Add more from the loaded set',
@@ -11144,7 +11111,6 @@ document.addEventListener('click', e => {
     'Nhân vật này chưa có ảnh trong index.json': 'This character has no image in index.json'
   };
 
-  /* Nhãn <optgroup> */
   const OG = { 'Tin nhắn': 'Messages', 'Không có người gửi': 'No sender', 'Khác': 'Other' };
 
   /* ---------- 2. Khớp theo mẫu (toàn chuỗi) ---------- */
@@ -11714,17 +11680,12 @@ document.addEventListener('click', e => {
 })();
 </script>
 <style>
-  /* ===== PC: xem trước zigzag 3 màn/hàng, cuộn dọc, kéo bằng chuột ===== */
+  /* ===== PC: xem trước 3 màn/hàng, cuộn dọc, kéo bằng chuột ===== */
   @media (min-width: 900px) {
-    .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 0; padding: 16px; cursor: grab; }
+    .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 24px 0; padding: 16px; cursor: grab; }
     .preview-container .phone-ins { align-self: center; justify-self: center; }
-    .preview-container .phone-ins.turn { height: 64px; justify-self: stretch; position: relative; }
-    /* nét chéo chữ Z: từ dưới màn cuối hàng trên về đầu hàng dưới */
-    .preview-container .phone-ins.turn::before { content: ""; position: absolute; left: 12%; right: 12%; top: 6px; bottom: 6px; background: var(--border-strong);
-      clip-path: polygon(100% 0, 100% 2px, 0 100%, 0 calc(100% - 2px)); }
-    .preview-container .phone-ins.turn button { position: relative; }
     /* nút + nằm giữa phần khung máy, không tính thanh tiêu đề phía trên */
-    .preview-container .phone-ins:not(.turn) { margin-top: 40px; }
+    .preview-container .phone-ins { margin-top: 40px; }
     .preview-container.panning, .preview-container.panning * { cursor: grabbing !important; user-select: none !important; }
     .zoom-val { cursor: pointer; }
   }
@@ -11743,18 +11704,16 @@ document.addEventListener('click', e => {
     const ws = wraps(), ins = [...area.querySelectorAll(':scope > .phone-ins')];
     if (!pc()) {
       area.style.gridTemplateColumns = area.style.paddingBottom = '';
-      [...ws, ...ins].forEach(e => { e.style.gridRow = e.style.gridColumn = ''; e.classList.remove('turn'); });
+      [...ws, ...ins].forEach(e => { e.style.gridRow = e.style.gridColumn = ''; });
       return;
     }
     const cols = Math.max(1, Math.min(PER, ws.length));
-    area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ');
+    area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ') + (ws.length > PER ? ' ' + INS + 'px' : '');
     const col = i => { const k = i % PER; return k * 2 + 1; };
-    ws.forEach((w, i) => { w.style.gridRow = Math.floor(i / PER) * 2 + 1; w.style.gridColumn = col(i); });
+    ws.forEach((w, i) => { w.style.gridRow = Math.floor(i / PER) + 1; w.style.gridColumn = col(i); });
     ins.forEach((d, i) => {
-      const turn = i % PER === PER - 1, r = Math.floor(i / PER) * 2 + 1;
-      d.classList.toggle('turn', turn);
-      d.style.gridRow = turn ? r + 1 : r;
-      d.style.gridColumn = turn ? '1 / -1' : (col(i) + col(i + 1)) / 2;
+      d.style.gridRow = Math.floor(i / PER) + 1;
+      d.style.gridColumn = (i % PER) * 2 + 2;
     });
     /* chừa chỗ cuối để hàng cuối cũng snap được lên đầu */
     const h = ws.length > PER ? ws[ws.length - 1].offsetHeight : 0;
@@ -11765,7 +11724,7 @@ document.addEventListener('click', e => {
     if (!pc() || !auto || !area.clientWidth || !area.clientHeight) return;
     const head = area.querySelector('.phone-card-head');
     const extra = (head ? head.offsetHeight : 28) + 12;
-    const byW = (area.clientWidth - PAD * 2 - INS * (PER - 1) - 4) / PER / 1080;
+    const byW = (area.clientWidth - PAD * 2 - INS * PER - 4) / PER / 1080;
     const byH = (area.clientHeight - PAD * 2 - extra - 2) / 1920;
     desktopScale = Math.max(0.12, Math.min(0.6, Math.floor(Math.min(byW, byH) * 1000) / 1000));
     const pct = Math.round(desktopScale * 100);
@@ -11793,7 +11752,6 @@ document.addEventListener('click', e => {
     area.scrollTo({top: tops[i], behavior: 'smooth'});
   }
 
-  /* Hand tool */
   let drag = null, moved = false;
   area.addEventListener('pointerdown', e => {
     moved = false;
