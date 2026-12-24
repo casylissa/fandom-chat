@@ -1553,6 +1553,10 @@
   .bubble.boxcard .card .ct { padding: 0; }
   .bubble.boxcard :is(.map, .gifbox) { border-radius: 24px; }
   .bubble.boxcard :is(.map, .gifbox) + .ct { padding-top: 14px; }
+  .phone-mockup .msg-row.msg-row.msg-row .bubble.boxcard:has(.card > :is(.map, .gifbox):first-child) { padding: 18px !important; }
+  .phone-mockup .msg-row.msg-row.msg-row .bubble.boxcard:has(.card > :is(.map, .gifbox):first-child) :is(.map, .gifbox) { margin: 0; border-radius: 28px; }
+  .phone-mockup .msg-row.msg-row.msg-row .bubble.boxcard:has(.card > :is(.map, .gifbox):first-child) .card .ct { padding: 14px 18px 4px; }
+  .phone-mockup.preset-gi.preset-gi .msg-row.msg-row.msg-row.msg-row .bubble.bubble.boxcard:has(.card > :is(.map, .gifbox):first-child) { padding: 18px !important; }
   .sub { opacity: 0.7; font-size: 30px; }
   .map { height: 260px; background: #9fb59a repeating-linear-gradient(45deg,transparent 0 40px,rgba(0,0,0,.1) 40px 44px); position: relative; }
   .map-pin {
@@ -2487,7 +2491,7 @@
   .phone-mockup.preset-hi3 .reply-box { padding: 19px 28px 27px; }
   .phone-mockup.preset-gi .chat-header { position: relative; }
   .phone-mockup.preset-gi .sender-name { margin-left: 14px; margin-bottom: 2px; }
-  .phone-mockup.preset-gi .reply-box { border-radius: 30px; padding: 19px 28px 27px; }
+  .phone-mockup.preset-gi .reply-box { border-radius: 44px !important; padding: 19px 32px 27px; }
   .phone-mockup.preset-hsr .chat-header { position: relative; }
   .phone-mockup.preset-hsr .header-group-avatar { width: 96px; height: 96px; }
   .phone-mockup.preset-hsr .sender-name { margin-left: 14px; margin-bottom: 2px; }
@@ -2561,6 +2565,7 @@
   /* Bong bóng cream (bên phải): góc trên phía avatar vuông + đuôi nhọn hất ra ngoài, mép dưới đuôi cong lõm */
   .phone-mockup.preset-gi .msg-group.right .bubble:not(.media):not(.big) { border-radius: 38px !important; color: #3b362f !important; }
   .phone-mockup.preset-gi .bubble.gi-shaped { background: transparent !important; border-radius: 0 !important; }
+  .phone-mockup.preset-gi .bubble.media.gi-shaped { background: transparent !important; border-radius: 0 !important; overflow: visible !important; }
   .gi-shape { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
   .gi-txt { position: relative; z-index: 1; }
   .phone-mockup.preset-gi .avatar { box-sizing: border-box; border: 3px solid rgba(255, 255, 255, 0.14); }
@@ -2665,6 +2670,7 @@
   .phone-mockup.preset-gi .bubble.media { background: var(--bc) !important; padding: 12px !important; border-radius: 40px !important; }
   .phone-mockup.preset-gi .bubble.media .imgs, .phone-mockup.preset-gi .bubble.media .vid { border-radius: 28px; overflow: hidden; }
   .phone-mockup.preset-gi .bubble.media .cap { background: transparent; padding: 14px 20px 6px; font-weight: 700; }
+  .phone-mockup.preset-gi .bubble.media.gi-shaped { background: transparent !important; border-radius: 0 !important; }
   /* Star Rail: khung trắng/xám lệch bóng giống bong bóng, góc nhọn phía avatar */
   .phone-mockup.preset-hsr .bubble.media { background: var(--bc) !important; padding: 12px !important; }
   .phone-mockup.preset-hsr .msg-group.left .bubble.media { border-radius: 0 34px 34px 34px !important; box-shadow: -2px 3px 0 #9ea0a1; }
@@ -9278,7 +9284,7 @@ function placeFailIcons() {
 function giFitShapes() {
   if (!giRO && window.ResizeObserver) giRO = new ResizeObserver(es => es.forEach(e => giFitOne(e.target, e.target.classList.contains('bubble') ? 'bubble' : 'tab')));
   document.querySelectorAll('.phone-mockup.preset-gi').forEach(ph => {
-    ph.querySelectorAll('.msg-group .bubble:not(.media):not(.big):not(.zcall)').forEach(b => {
+    ph.querySelectorAll('.msg-group .bubble:not(.media):not(.big):not(.zcall), .msg-group .bubble.media:not(.mission)').forEach(b => {
       if (!b.dataset.giBg) b.dataset.giBg = getComputedStyle(b).backgroundColor;
       if (!b.querySelector(':scope > .gi-txt')) {
         const t = document.createElement('span'); t.className = 'gi-txt';
@@ -12529,16 +12535,6 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
     }
   }, true);
 })();
-</script>
-<script>
-/* boxcard: khe hai bên bằng khe trên, bo góc đồng tâm */
-new MutationObserver(() => document.querySelectorAll('.bubble.boxcard').forEach(b => {
-  const m = b.querySelector(':scope > .card > :is(.map, .gifbox):first-child');
-  if (!m) return;
-  const cs = getComputedStyle(b), t = parseFloat(cs.paddingTop);
-  m.style.margin = `0 ${Math.min(0, t - parseFloat(cs.paddingRight))}px 0 ${Math.min(0, t - parseFloat(cs.paddingLeft))}px`;
-  m.style.borderRadius = Math.max(8, parseFloat(cs.borderTopLeftRadius) - t) + 'px';
-})).observe(document.body, {childList: true, subtree: true});
 </script>
 </body>
 </html>
