@@ -2686,6 +2686,7 @@
   .phone-mockup.preset-hsr .msg-group.right .bubble.media { border-radius: 34px 0 34px 34px !important; box-shadow: 2px 3px 0 #9ea0a1; }
   .phone-mockup.preset-hsr .bubble.media .imgs, .phone-mockup.preset-hsr .bubble.media .vid { border-radius: 4px 24px 24px 24px; overflow: hidden; }
   .phone-mockup.preset-hsr .msg-group.right .bubble.media :is(.imgs, .vid) { border-radius: 24px 4px 24px 24px; }
+  .phone-mockup.preset-hsr .bubble.media.stkmsg { padding: 30px 40px !important; }
   .phone-mockup.preset-hsr .bubble.media .cap { background: transparent; padding: 14px 20px 6px; font-weight: 600; }
 /* HSR: ô trả lời trước đây dùng màu mặc định (chữ trắng trên nền trắng mờ) nên khó đọc trên nền sáng */
 .phone-mockup.preset-hsr .reply-label { color: #6f7681; font-weight: 600; font-size: 28px; }
@@ -12220,8 +12221,8 @@ document.addEventListener('click', e => {
 
   function fit() {
     if (!pc() || !auto || !area.clientWidth || !area.clientHeight) return;
-    const head = area.querySelector('.phone-card-head');
-    const extra = (head ? head.offsetHeight : 28) + 12;
+    const heads = [...area.querySelectorAll('.phone-card-head')];
+    const extra = (heads.length ? Math.max(...heads.map(h => h.offsetHeight)) : 28) + 12;
     const byW = (area.clientWidth - PAD * 2 - INS * PER - 4) / PER / 1080;
     const byH = (area.clientHeight - PAD * 2 - extra - 2) / 1920;
     desktopScale = Math.max(0.12, Math.min(0.6, Math.floor(Math.min(byW, byH) * 1000) / 1000));
@@ -12861,7 +12862,9 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
 </script>
 <style>
 /* ===== Chỉnh sửa giao diện bổ sung ===== */
-.phone-card-head{gap:8px 16px;flex-wrap:wrap}
+.phone-card-head{gap:8px 16px;flex-wrap:wrap;width:0;min-width:100%}
+.phone-card-head .card-acts{margin-left:auto}
+@media(min-width:900px){.preview-container .phone-wrapper{align-self:end}}
 .phone-card-head .screen-label{white-space:nowrap}
 /* chừa sẵn chỗ thanh cuộn */
 .panel-body,.gm-body,.emo-body,.emo-pend,.cl-body,.cp-box,.tour-card,.preview-container,textarea{scrollbar-gutter:stable}
@@ -13067,7 +13070,7 @@ body.ez #ezUI{display:flex}body.ez #tourRoot{display:none!important}#confirmModa
 #ezUI button.ezb,.ezback{font:600 13px Inter,sans-serif;color:var(--text-main);background:var(--bg-input);border:1px solid var(--border-strong);border-radius:var(--radius-sm);padding:8px 12px;cursor:pointer}
 #ezUI button.ezb.main{background:var(--accent);border-color:var(--accent);color:var(--bg-canvas)}
 #ezMain{flex:1;overflow:auto;padding:16px}
-#ezMain #previewArea{display:grid!important;grid-template-columns:repeat(var(--cols),max-content)!important;justify-content:center;align-items:start;gap:16px;width:100%;height:auto;max-height:none;overflow:visible;padding:0!important}
+#ezMain #previewArea{display:flex!important;flex-direction:row!important;flex-wrap:wrap;justify-content:center;align-items:flex-end!important;gap:16px;width:100%;height:auto;max-height:none;overflow:visible;padding:0!important}
 #ezMain .phone-wrapper{grid-area:auto!important;position:static!important;margin:0!important;transform:none!important}
 #ezMain .phone-ins{display:none!important}
 #ezMain [data-n]{cursor:pointer}#ezMain [data-n]:hover,#ezMain [data-n].ezsel{outline:5px solid var(--accent);outline-offset:4px}
@@ -13101,7 +13104,7 @@ body.ez #ezUI{display:flex}body.ez #tourRoot{display:none!important}#confirmModa
 #ezPlus{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;transition:border-color .18s,color .18s,background .18s}
 #ezPlus:hover{border-color:var(--accent);color:var(--accent-strong);background:var(--accent-soft)}
 #ezPlus svg{width:28px;height:28px}
-#ezMain #ezPlus{width:64px;height:64px;min-height:0;border-radius:50%;align-self:center;justify-self:center}
+#ezMain #ezPlus{flex:none;width:64px;height:64px;min-height:0;border-radius:50%;align-self:center}
 @media(max-width:760px){#ezBar{flex-wrap:nowrap;justify-content:space-between;gap:4px;padding-left:8px;padding-right:8px}.ezgap{display:none}.ezleft{margin-right:0}#ezUI #ezBar button.ezb{justify-content:center;width:42px;height:42px;min-width:0;flex:0 1 42px;padding:0;border-radius:12px}#ezUI #ezBar button.ezb span{display:none}}
 #ezQ{--s:40px;width:max-content;max-width:calc(100vw - 12px);position:fixed;z-index:155;display:flex;align-items:center;gap:2px;padding:5px;background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:17px;box-shadow:0 12px 32px #0009;transition:opacity .25s;user-select:none}
 #ezQ[hidden],#ezType[hidden],#ezIn[hidden],#ezMenu[hidden]{display:none}
@@ -13186,6 +13189,16 @@ body.ez #ezUI{display:flex}body.ez #tourRoot{display:none!important}#confirmModa
 }
 #ezUI #ezBar button.ezauto[aria-pressed="true"]{color:var(--accent-strong);background:var(--accent-soft);border-color:var(--accent)}
 @media(max-width:339px){#ezUI #ezBar button.ezb{height:42px;padding:0 2px;justify-content:center}#ezUI #ezBar button.ezb span{display:none}}
+/* thanh công cụ (từ 761px): luôn 1 hàng; thiếu chỗ thì ẩn chữ dần theo độ ưu tiên */
+@media(min-width:761px){
+#ezUI #ezBar{flex-wrap:nowrap;justify-content:flex-start;gap:4px;overflow:hidden}
+#ezUI #ezBar>*{flex:none;white-space:nowrap}
+#ezUI #ezBar .ezleft{margin-right:0}
+#ezUI #ezBar button.ezb.ezmin{justify-content:center;width:38px;height:36px;padding:0}
+#ezUI #ezBar button.ezmin span{display:none}
+[data-k=reload]{order:1}[data-k=theme]{order:2}[data-k=types]{order:3}[data-k=multi]{order:4}#ezBar .ezgap{order:5}[data-k=undo]{order:6}[data-k=redo]{order:7}
+[data-k=pro]{order:8;margin-left:auto}[data-k=guide]{order:9}[data-k=lang]{order:10}[data-k=auto]{order:11}[data-k=export]{order:12}
+}
 @keyframes ezSlide{from{opacity:0;transform:translateY(-14px)}}
 @media(prefers-reduced-motion:reduce){#ezUI #ezBar.open button.ezx{animation:none}}
 </style>
@@ -13809,7 +13822,7 @@ function addMsg(kind,tok,pos){
   shut();sync();full=false;refresh();
   setTimeout(()=>(main.querySelector('.ezsel')?.scrollIntoView({block:'center'}),place()),250);
 }
-function addScreen(){close();ta.value=ta.value.replace(/\s*$/,'')+'\n===\n[time: '+(window.uiDef?uiDef('Hôm nay 09:00'):'Hôm nay 09:00')+']';line=null;pop.hidden=true;changed();setTimeout(()=>main.scrollTo({top:main.scrollHeight,behavior:'smooth'}),250);}
+function addScreen(){close();ta.value=ta.value.replace(/\s*$/,'')+'\n===\n['+(window.uiDef?uiDef('Hôm nay 09:00'):'Hôm nay 09:00')+']';line=null;pop.hidden=true;changed();setTimeout(()=>main.scrollTo({top:main.scrollHeight,behavior:'smooth'}),250);}
 function openThemes(){
   if(!themes.hidden)return shut();
   types.hidden=pop.hidden=true;head(themes,'Chọn kiểu giao diện');
@@ -13833,7 +13846,7 @@ btn('Nạp mẫu',askSample,bar,'ghost ezleft','reload');
 tBtn=btn('Giao diện',openThemes,bar,'','palette');kBtn=btn('Kiểu tin',openTypes,bar,'','chat');
 P.check2='M4 4h16v16H4zM8 12l3 3 5-6';btn('Chọn nhiều',()=>setPicking(!picking),bar,'ghost','check2');
 mk('i',{className:'ezgap'},bar);
-btn('Hoàn tác',()=>{close();histUndo();keep();},bar,'ghost','undo');Object.assign(P,{redo:'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3'});btn('Làm lại',()=>{close();histRedo();keep();},bar,'ghost','redo');P.pro='M3 4h18v16H3zM3 9h18M10 9v11M13 13h5M13 16h3';const proB=btn('Chuyên nghiệp',askPro,bar,'ghost iconly','pro');proB.setAttribute('aria-label','Chuyên nghiệp');
+btn('Hoàn tác',()=>{close();histUndo();keep();},bar,'ghost','undo');Object.assign(P,{redo:'M15 14l5-5-5-5M20 9H10a6 6 0 0 0 0 12h3'});btn('Làm lại',()=>{close();histRedo();keep();},bar,'ghost','redo');P.pro='M3 4h18v16H3zM3 9h18M10 9v11M13 13h5M13 16h3';const proB=btn('Chuyên nghiệp',askPro,bar,'ghost','pro');proB.setAttribute('aria-label','Chuyên nghiệp');
 const lg=btn('EN',()=>toggleChatLang(),bar,'ghost no-i18n','globe');
 const lgText=()=>{const en=window.uiLang&&uiLang()==='en';const bk=document.querySelector('.ezback');document.querySelectorAll('.ezback').forEach(b=>{b.title=en?'Basic':'Cơ bản';b.setAttribute('aria-label',b.title);});lg.querySelector('span').textContent=en?'VI':'EN';lg.title=en?'Tiếng Việt':'English';};
 document.addEventListener('cms-lang',lgText);lgText();btn('Xuất ảnh',()=>exportAll(),bar,'main','download');
@@ -13842,9 +13855,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.cont
 const plus=mk('button',{type:'button',id:'ezPlus',innerHTML:ic('plus'),title:'Thêm màn',ariaLabel:'Thêm màn',onclick:addScreen});
 function fit(){
   if(!document.body.classList.contains('ez'))return;
-  /* một cỡ máy cố định: hẹp lại thì chỉ bớt cột, hẹp hơn 1 máy mới thu nhỏ → không bao giờ phình ra khi kéo hẹp */
-  const W=main.clientWidth-32,w=Math.floor(Math.min(380,W)),cols=Math.max(1,Math.min(3,Math.floor((W+16)/(w+16)))),s=w/1080;
-  area.style.setProperty('--cols',Math.min(cols,area.querySelectorAll('.phone-wrapper').length+1));area.style.setProperty('--w',w+'px');
+  /* 1–5 màn một hàng: mỗi máy rộng 300–380px; hẹp hơn 1 máy thì thu nhỏ */
+  const full=main.clientWidth-32,W=full>=396?full-80:full /* chừa chỗ cho nút + */,fitN=Math.max(1,Math.min(5,Math.floor((W+16)/316)));
+  const w=Math.floor(Math.min(380,(W-16*(fitN-1))/fitN)),s=w/1080;
+  area.style.setProperty('--w',w+'px');
   area.querySelectorAll('.phone-scaler').forEach(e=>{e.style.width=w+'px';e.style.height=Math.round(1920*s)+'px';});
   area.querySelectorAll('.phone-mockup').forEach(e=>e.style.transform=`scale(${s})`);
   if(area.lastElementChild!==plus)area.appendChild(plus);
@@ -13863,7 +13877,7 @@ function sample(){
 }
 /* mẫu chưa sửa thì đổi theo ngôn ngữ, bài đã sửa thì giữ nguyên */
 function ezText(){
-  const v=load();let gen=null;try{gen=localStorage.getItem('fcs_ez_gen');}catch(e){}
+  const v=load()?.replace(/^\[time:\s*([^\]]*)\]\s*$/gim,'[$1]')??null;let gen=null;try{gen=localStorage.getItem('fcs_ez_gen');}catch(e){}
   if(v!==null&&v!==gen&&!stock(v))return v;
   const next=sample();try{localStorage.setItem('fcs_ez_gen',next);localStorage.setItem('fcs_ez_script',next);}catch(e){}
   return next;
@@ -14049,6 +14063,22 @@ const openMore=on=>{
 };
 more.onclick=()=>openMore(!bar.classList.contains('open'));
 ui.addEventListener('click',e=>{if(!e.target.closest('.ezmore,.ezauto'))openMore(false);});
+/* gắn khoá cho từng nút rồi tự ẩn chữ vừa đủ để thanh công cụ nằm trên 1 hàng */
+const byName=re=>[...bar.querySelectorAll('button')].find(b=>re.test(b.title));
+const keys={reload:bar.querySelector('.ezleft'),theme:tBtn,types:kBtn,multi:byName(/^(Chọn nhiều|Select)/),undo:byName(/^(Hoàn tác|Undo)$/),redo:byName(/^(Làm lại|Redo)$/),pro:proB,guide:tB,lang:lg,auto:autoB,export:bar.querySelector('.main')};
+for(const k in keys)if(keys[k])keys[k].dataset.k=k;
+function fitBar(){
+  const all=Object.values(keys).filter(Boolean);all.forEach(b=>b.classList.remove('ezmin'));
+  if(!bar.clientWidth||matchMedia('(max-width:760px)').matches)return;
+  ['undo','redo'].forEach(k=>keys[k]?.classList.add('ezmin'));
+  for(const k of ['guide','reload','pro','lang','multi','auto','types','theme','export']){
+    if(bar.scrollWidth<=bar.clientWidth)break;
+    keys[k]?.classList.add('ezmin');
+  }
+}
+new ResizeObserver(fitBar).observe(bar);
+new MutationObserver(fitBar).observe(bar,{subtree:true,childList:true,characterData:true});
+document.fonts?.ready.then(fitBar);
 const askBasic=()=>ask('Chuyển sang giao diện Cơ bản?','Bạn có thể quay lại Chuyên nghiệp bất cứ lúc nào.','Chuyển',()=>setMode(true));
 const backBtn=(host,cls)=>mk('button',{type:'button',className:'ezback no-i18n '+cls,onclick:askBasic,innerHTML:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H11l-5 4v-4H4zM8 10.5h8"/></svg>'},host);
 const tb=document.getElementById('tourBtn');
