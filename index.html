@@ -1768,8 +1768,8 @@
   .phone-mockup.preset-telegram:not(.light) .bubble.tgq { --q: #8ec3f7; }
   .tg-q { display: flex; flex-direction: column; margin-top: 10px; padding: 14px 22px; border-radius: 14px; border-left: 7px solid var(--q); background: color-mix(in srgb, var(--q) 10%, transparent); }
   .tg-q > b { color: var(--q); }
-  .tg-who { display: flex; gap: 24px; align-items: center; }
-  .tg-who i { width: 112px; height: 112px; flex: none; border-radius: 50%; background: linear-gradient(#e28a66, #c0604d); color: #fff; font-style: normal; font-size: 46px; display: flex; align-items: center; justify-content: center; }
+  .tg-who { display: flex; align-items: center; }
+  .tg-who i { flex: none; border-radius: 50%; background: linear-gradient(#e28a66, #c0604d); color: #fff; font-style: normal; font-size: 46px; display: flex; align-items: center; justify-content: center; }
   .tg-who div { display: flex; flex-direction: column; }
   .tg-who b { color: var(--q); }
   .bubble.tgq:has(.tg-who) { width: 742px; padding: 32px 30px 18px !important; }
@@ -2566,7 +2566,7 @@
   /* Bong bóng cream (bên phải): góc trên phía avatar vuông + đuôi nhọn hất ra ngoài, mép dưới đuôi cong lõm */
   .phone-mockup.preset-gi .msg-group.right .bubble:not(.media):not(.big) { border-radius: 38px !important; color: #3b362f !important; }
   .phone-mockup.preset-gi .bubble.gi-shaped { background: transparent !important; border-radius: 0 !important; }
-  .phone-mockup.preset-gi .bubble.media.gi-shaped { background: transparent !important; border-radius: 0 !important; overflow: visible !important; }
+  .phone-mockup.preset-gi .bubble.media.gi-shaped { overflow: visible !important; }
   .gi-shape { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; z-index: 0; }
   .gi-txt { position: relative; z-index: 1; }
   .phone-mockup.preset-gi .avatar { box-sizing: border-box; border: 3px solid rgba(255, 255, 255, 0.14); }
@@ -3615,6 +3615,138 @@
   .wap-opt u { display: block; height: 24px; border-radius: 12px; background: rgba(11,20,26,.09); overflow: hidden; }
   .wap-opt s { display: block; height: 100%; background: #52a56a; }
   .wap-foot { border-top: 2px solid rgba(11,20,26,.1); margin: 40px -36px 0; padding: 44px; text-align: center; font-size: 46px; color: #3f805b; }
+#visBar{display:flex;gap:6px;margin-bottom:8px}
+#visBar button{flex:1;min-height:38px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
+#visBar button.on{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
+#visEd{display:none;max-height:60vh;overflow:auto;padding:0 2px 4px}
+#visEd.on{display:block}
+.vr{flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;margin-bottom:6px}
+.vr select{width:auto;min-width:96px;flex:0 0 auto}
+.vr input[type=text]{flex:1;min-width:140px}
+.vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
+.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
+.vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
+.vr.sel{flex-direction:column;align-items:stretch}
+.vr.sel small{color:var(--text-muted)}
+.vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
+.vscr:hover{border-color:var(--border-strong)}
+.vscr-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg-surface);border-radius:var(--radius-lg);font-size:12.5px;font-weight:700;color:var(--text-main)}
+.vr.w-na{border-style:dashed!important;border-left-color:var(--border-strong)!important}
+.vr.w-na>:not(.vh):not(.vna){opacity:.5}
+.vna,.vna-bd{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11.5px;font-weight:500}.vna{margin:0 0 6px}
+.vna-bd{padding:2px 8px;border:1px solid var(--border);border-radius:99px}
+.vscr-h small{font-size:11.5px;font-weight:500;color:var(--text-muted)}.vscr-sp{flex:1}
+.vscr-h::after{content:"";flex:none;width:16px;height:16px;margin:0 2px;background:var(--text-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(180deg);transition:transform .15s}
+.vscr.col>.vscr-h::after{transform:none}
+.vscr:not(.col)>.vscr-h{border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0}.vscr.vscr-stuck>.vscr-h{border-radius:0;background:transparent;box-shadow:inset 0 18px 0 0 var(--bg-panel),0 -18px 0 1px var(--bg-panel)}.vscr.vscr-stuck>.vscr-h::before{content:"";position:absolute;inset:0 -1px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg-surface);z-index:-1}
+.vscr-x{flex:none;width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
+.vscr-x:hover{background:var(--bg-hover);color:var(--red)}.vscr-x svg{width:15px;height:15px}
+.vscr-bd{font-size:11px;font-weight:700;color:var(--red);background:rgba(248,113,113,.14);border-radius:999px;padding:2px 8px}
+.vscr-b{padding:0 10px 2px}.vscr.col .vscr-b{display:none}
+#scriptBox{display:flex;flex-direction:column}
+.sbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
+.sbar-t{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text-main);cursor:pointer}
+.sb-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text-sub);cursor:pointer}
+.sb-ic:hover{background:var(--bg-hover);color:var(--text-main);border-color:var(--border-strong)}
+.sb-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
+#scriptBox.sc-col #scToggle svg{transform:rotate(-90deg)}
+#scriptBox.sc-col>:not(.sbar){display:none}
+.sgrip{height:16px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none}
+.sgrip i{width:38px;height:4px;border-radius:2px;background:var(--border-strong);transition:background .15s}
+.sgrip:hover i{background:var(--accent)}
+.vr.w-hid{outline:2px solid var(--red)}.vr.w-cut{outline:2px solid var(--amber)}
+.vwn{font-size:12px;font-weight:700;margin-bottom:6px;color:#fca5a5}.vr.w-cut .vwn{color:var(--amber)}
+.chk-badge{margin-left:8px;color:#f87171;font-weight:700}.chk-badge[hidden]{display:none}
+.vsug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 10px;border:1px dashed var(--amber);border-radius:10px;background:rgba(245,165,36,.09);color:var(--text-main);font-size:12.5px;line-height:1.4}
+.vsug span{flex:1 1 180px;min-width:0}.vsug.vsug-hl{animation:vflash 1.5s ease-out}
+.vsug button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--amber);border-radius:8px;background:transparent;color:var(--amber);font-weight:700;cursor:pointer}
+.vtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.vauto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;line-height:1.4}.vauto[hidden]{display:none}.vauto span{flex:1 1 200px;min-width:0}.vauto button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer}.vauto button svg{width:16px;height:16px}.vauto .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}
+.vtools button{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
+.vtools button:hover{border-color:var(--accent);color:var(--accent-strong)}.vtools button svg{width:16px;height:16px}
+.vsug .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}.vsug button svg{width:16px;height:16px}.vsug button:hover{background:rgba(245,165,36,.16)}
+.chk-split{margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:99px;background:transparent;color:var(--amber);font-size:11.5px;font-weight:700;cursor:pointer}.chk-split[hidden]{display:none}.chk-split:hover{background:rgba(245,165,36,.16)}
+.vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
+@media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
+.vr{display:block!important;padding:10px!important}
+.vr.vs{border-left:4px solid var(--accent)}.vr.vn{border-left:4px solid var(--amber);background:rgba(245,165,36,.06)}
+.vh{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin-bottom:6px}
+.vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:15px!important;min-height:42px;padding-right:30px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
+.vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
+.vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}.vfs.vact{margin-top:6px;align-items:center}.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
+.vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
+.vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
+  /* ===== PC: xem trước 3 màn/hàng, cuộn dọc, kéo bằng chuột ===== */
+  @media (min-width: 900px) {
+    .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 24px 0; padding: 16px; cursor: grab; }
+    .preview-container .phone-ins { align-self: center; justify-self: center; }
+    /* nút + nằm giữa phần khung máy, không tính thanh tiêu đề phía trên */
+    .preview-container .phone-ins { margin-top: 40px; }
+    .preview-container.panning, .preview-container.panning * { cursor: grabbing !important; user-select: none !important; }
+    .zoom-val { cursor: pointer; }
+  }
+#rawModal .guide-modal{max-width:720px}
+#rawModal .rw-body{display:flex;flex-direction:column;gap:8px}
+#rawModal .rw-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--text-sub)}
+#rawModal .rw-acts{display:flex;gap:6px;flex:none}
+#rawIn,#rawOut{width:100%;min-height:130px;resize:vertical;box-sizing:border-box;background:var(--bg-input);color:var(--text-main);border:1px solid var(--border-strong);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
+#rawOut{min-height:150px;color:var(--text-sub)}
+#rawModal .rw-opts{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-sub)}
+#rawModal .rw-opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
+#rawModal .rw-modes{display:flex;flex-wrap:wrap;gap:6px 14px}
+#rawModal .rw-stat{font-weight:500;color:var(--text-muted);text-align:right}
+#rawModal .rw-warn{display:block;margin-top:2px;color:var(--amber,#f59e0b)}
+#rawModal .rw-cheat summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-sub)}
+#rawModal .rw-cheat ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--text-sub)}
+#rawModal .rw-cheat code,#rawModal .hint code{background:var(--bg-input);border-radius:5px;padding:1px 5px;font-size:12px;color:var(--accent-strong)}
+#rawModal .rw-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+#rawApply:disabled{opacity:.4;cursor:default}
+#visBar #rawBtnV,#visBar #copyBtnV{flex:none;width:46px;padding:0;display:grid;place-items:center}
+#rawBtnV svg,#copyBtnV svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){#rawModal{align-items:flex-end;padding:0}#rawModal .guide-modal{max-width:100%;max-height:90vh;border-bottom-left-radius:0;border-bottom-right-radius:0}}
+/* ===== BẢNG CHỌN MÀU ===== */
+input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
+@media (max-width: 899px) {
+  input[type=color] { min-width: 44px; min-height: 38px; }
+  #missionPick { width: 44px !important; height: 38px !important; }
+  #chatBgColor { height: 44px !important; }
+}
+.cp-back { position: fixed; inset: 0; z-index: 100000; }
+.cp-box { position: fixed; width: 320px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgba(0,0,0,.55); outline: none; }
+.cp-box > * { flex-shrink: 0; }
+.cp-box button { font: inherit; color: inherit; cursor: pointer; }
+.cp-head, .cp-foot, .cp-hexrow { display: flex; align-items: center; gap: 8px; }
+.cp-title { flex: 1; font-size: 14px; font-weight: 600; }
+.cp-cmp { display: flex; border-radius: 9px; overflow: hidden; border: 1px solid var(--border-strong); }
+.cp-cmp button, .cp-cmp span { width: 40px; height: 30px; border: 0; padding: 0; background: var(--c); }
+.cp-none { --c: repeating-conic-gradient(#8b8f9e 0 25%, #fff 0 50%) 0 0 / 10px 10px; }
+.cp-sample { align-self: flex-end; max-width: 80%; padding: 8px 14px; border-radius: 18px; font-size: 14px; }
+.cp-lab { font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; }
+.cp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
+.cp-sw { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1px solid rgba(128,128,128,.55); background: var(--c); }
+.cp-sw.on { box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 4px var(--accent); }
+.cp-sv { position: relative; height: 140px; border-radius: 10px; touch-action: none; cursor: crosshair; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(var(--h) 100% 50%); }
+.cp-hue { position: relative; height: 22px; margin: 2px 0; border-radius: 11px; touch-action: none; cursor: pointer; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
+.cp-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; box-sizing: border-box; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
+.cp-hue .cp-dot { top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
+.cp-hex { flex: 1; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 10px; font-family: ui-monospace, monospace; text-transform: uppercase; background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border); border-radius: 9px; }
+.cp-hex.bad { border-color: #f87171; }
+.cp-btn { height: 40px; padding: 0 14px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border-strong); }
+.cp-foot .cp-btn { flex: 1; }
+.cp-foot .cp-ok { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
+.cp-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 899px) {
+  .cp-back { background: rgba(0,0,0,.35); }
+  .cp-box { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 88vh; max-height: 88dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
+  .cp-foot { position: sticky; bottom: calc(-14px - env(safe-area-inset-bottom)); margin: 0 -14px calc(-14px - env(safe-area-inset-bottom)); padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--bg-panel); }
+  .cp-hex { font-size: 16px; }
+  .cp-box { gap: 10px; }
+  .cp-grid { grid-template-columns: repeat(7, minmax(0, 40px)); justify-content: space-between; gap: 6px; }
+  .cp-sv { height: 118px; }
+  .cp-sample { padding: 5px 12px; }
+}
 </style>
 </head>
 <body>
@@ -3625,7 +3757,7 @@
   <div class="tour-block"></div>
   <div class="tour-spot" id="tourSpot"></div>
   <div class="tour-card" id="tourCard">
-    <button type="button" class="tour-x" onclick="endTour()" aria-label="Bỏ qua tour" title="Bỏ qua (Esc)">×</button>
+    <button type="button" class="tour-x" onclick="endTour()" aria-label="Bỏ qua tour" title="Bỏ qua (Esc)"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     <h4 id="tourTitle"></h4>
     <p id="tourText"></p>
     <div class="tour-foot">
@@ -3659,11 +3791,11 @@
     </div>
     <div class="head-actions">
       <div class="head-row">
-<button type="button" class="lang-tg no-i18n" id="langBtn" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện">EN</button>
+<button type="button" class="lang-tg no-i18n" id="langBtn" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện" data-lang="vi"><span>VI</span><span>EN</span></button>
       <button type="button" class="btn btn-ghost" id="saveBtn" onclick="exportProjectHTML()" title="Lưu project (Ctrl+S)" aria-label="Lưu project"><svg class="ico" viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg><span>Lưu</span></button>
       <button type="button" id="btnAll" data-export-all class="grow btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem" aria-label="Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem">
         <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        <span>Xuất tất cả</span>
+        <span>Xuất</span>
       </button>
         <div class="menu-wrap">
           <button type="button" class="btn btn-ghost" onclick="toggleMenu('exportPop',event)" title="Tuỳ chọn xuất" aria-label="Tuỳ chọn xuất" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
@@ -3723,74 +3855,7 @@
         </div>
       </div>
 
-      <style>
-#visBar{display:flex;gap:6px;margin-bottom:8px}
-#visBar button{flex:1;min-height:38px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
-#visBar button.on{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
-#visEd{display:none;max-height:60vh;overflow:auto;padding:0 2px 4px}
-#visEd.on{display:block}
-.vr{flex-wrap:wrap;gap:6px;align-items:center;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;margin-bottom:6px}
-.vr select{width:auto;min-width:96px;flex:0 0 auto}
-.vr input[type=text]{flex:1;min-width:140px}
-.vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
-.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
-.vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
-.vr.sel{flex-direction:column;align-items:stretch}
-.vr.sel small{color:var(--text-muted)}
-.vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
-.vscr:hover{border-color:var(--border-strong)}
-.vscr-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg-surface);border-radius:var(--radius-lg);font-size:12.5px;font-weight:700;color:var(--text-main)}
-.vr.w-na{border-style:dashed!important;border-left-color:var(--border-strong)!important}
-.vr.w-na>:not(.vh):not(.vna){opacity:.5}
-.vna,.vna-bd{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11.5px;font-weight:500}.vna{margin:0 0 6px}
-.vna-bd{padding:2px 8px;border:1px solid var(--border);border-radius:99px}
-.vscr-h small{font-size:11.5px;font-weight:500;color:var(--text-muted)}.vscr-sp{flex:1}
-.vscr-h::after{content:"";flex:none;width:16px;height:16px;margin:0 2px;background:var(--text-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(180deg);transition:transform .15s}
-.vscr.col>.vscr-h::after{transform:none}
-.vscr:not(.col)>.vscr-h{border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0}.vscr.vscr-stuck>.vscr-h{border-radius:0;background:transparent;box-shadow:inset 0 18px 0 0 var(--bg-panel),0 -18px 0 1px var(--bg-panel)}.vscr.vscr-stuck>.vscr-h::before{content:"";position:absolute;inset:0 -1px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg-surface);z-index:-1}
-.vscr-x{flex:none;width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
-.vscr-x:hover{background:var(--bg-hover);color:var(--red)}.vscr-x svg{width:15px;height:15px}
-.vscr-bd{font-size:11px;font-weight:700;color:var(--red);background:rgba(248,113,113,.14);border-radius:999px;padding:2px 8px}
-.vscr-b{padding:0 10px 2px}.vscr.col .vscr-b{display:none}
-#scriptBox{display:flex;flex-direction:column}
-.sbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
-.sbar-t{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text-main);cursor:pointer}
-.sb-ic{flex:none;width:30px;height:30px;display:grid;place-items:center;padding:0;border:1px solid var(--border);border-radius:9px;background:transparent;color:var(--text-sub);cursor:pointer}
-.sb-ic:hover{background:var(--bg-hover);color:var(--text-main);border-color:var(--border-strong)}
-.sb-ic svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s}
-#scriptBox.sc-col #scToggle svg{transform:rotate(-90deg)}
-#scriptBox.sc-col>:not(.sbar){display:none}
-.sgrip{height:16px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none}
-.sgrip i{width:38px;height:4px;border-radius:2px;background:var(--border-strong);transition:background .15s}
-.sgrip:hover i{background:var(--accent)}
-.vr.w-hid{outline:2px solid var(--red)}.vr.w-cut{outline:2px solid var(--amber)}
-.vwn{font-size:12px;font-weight:700;margin-bottom:6px;color:#fca5a5}.vr.w-cut .vwn{color:var(--amber)}
-.chk-badge{margin-left:8px;color:#f87171;font-weight:700}.chk-badge[hidden]{display:none}
-.vsug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 10px;border:1px dashed var(--amber);border-radius:10px;background:rgba(245,165,36,.09);color:var(--text-main);font-size:12.5px;line-height:1.4}
-.vsug span{flex:1 1 180px;min-width:0}.vsug.vsug-hl{animation:vflash 1.5s ease-out}
-.vsug button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--amber);border-radius:8px;background:transparent;color:var(--amber);font-weight:700;cursor:pointer}
-.vtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-.vauto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;line-height:1.4}.vauto[hidden]{display:none}.vauto span{flex:1 1 200px;min-width:0}.vauto button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer}.vauto button svg{width:16px;height:16px}.vauto .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}
-.vtools button{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
-.vtools button:hover{border-color:var(--accent);color:var(--accent-strong)}.vtools button svg{width:16px;height:16px}
-.vsug .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}.vsug button svg{width:16px;height:16px}.vsug button:hover{background:rgba(245,165,36,.16)}
-.chk-split{margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:99px;background:transparent;color:var(--amber);font-size:11.5px;font-weight:700;cursor:pointer}.chk-split[hidden]{display:none}.chk-split:hover{background:rgba(245,165,36,.16)}
-.vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
-@media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
-</style>
-<style>
-.vr{display:block!important;padding:10px!important}
-.vr.vs{border-left:4px solid var(--accent)}.vr.vn{border-left:4px solid var(--amber);background:rgba(245,165,36,.06)}
-.vh{display:flex;flex-wrap:nowrap;gap:6px;align-items:center;margin-bottom:6px}
-.vh .vtype{flex:1 1 0;min-width:0;font-weight:700}.vh .vwho{flex:0 0 auto;width:24%;min-width:0}.vh .vtype{font-size:15px!important;min-height:42px;padding-right:30px!important}.vctl{display:flex;gap:3px;flex:none}.vctl .vb{min-width:30px!important;min-height:30px!important;width:30px;height:30px;padding:0;font-size:14px}.vfs .vi{min-width:40px!important;width:40px;padding:0;flex:none}
-.vpick{flex:1 0 100%;display:flex;gap:4px;flex-wrap:wrap;padding:6px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-panel)}
-.vrp{display:flex;align-items:center;gap:6px;margin-top:6px;padding:6px 8px;border-left:3px solid var(--accent);background:var(--accent-soft);border-radius:6px;color:var(--text-sub)}.vrp span{flex:1;min-width:0;display:flex;gap:6px;align-items:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.vpl{display:flex;flex-direction:column;gap:4px;margin-top:6px}.vpl button{text-align:left;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-.vfs{display:flex;flex-wrap:wrap;gap:6px}.vfs .vf{flex:1 1 140px}.vfs .vsn{flex:1 1 160px}.vfs.vact{margin-top:6px;align-items:center}.vfs.vact select{padding-right:30px!important;min-height:40px}.vfs.vact .vwho{flex:0 1 auto;width:auto;min-width:96px;max-width:42%}.vfs .vf{min-width:0}
-.vidx{flex:none;font-weight:800;font-size:12px;color:var(--accent-strong);min-width:26px;text-align:center;font-family:ui-monospace,Menlo,Consolas,monospace}
-.vrp.bad{border-left-color:var(--red);background:rgba(248,113,113,.12);color:#fca5a5}.vpl{max-height:260px;overflow:auto}.vcr{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}.vcr select{flex:0 0 auto}.vcr input[type=text]{flex:1 1 150px}
-</style>
-<div id="visBar"><button type="button" id="vbV" class="on" onclick="visMode(1)">Trực quan</button><button type="button" id="vbS" onclick="visMode(0)">Script</button></div>
+      <div id="visBar"><button type="button" id="vbV" class="on" onclick="visMode(1)">Trực quan</button><button type="button" id="vbS" onclick="visMode(0)">Script</button></div>
 <div id="visEd" class="on"></div>
 <div class="modal-backdrop" id="emoModal">
   <div class="guide-modal emo-modal" role="dialog" aria-modal="true" aria-label="Emoji và sticker">
@@ -3998,14 +4063,14 @@
           if(sg.dataset.k!==key){sg.dataset.k=key;sg.innerHTML=`<span>💡 Từ tin #${p.n} trở xuống không đủ chỗ trong màn hình ${si+1} (${p.bad} tin bị che/cắt). Gợi ý: tách sang màn mới từ tin này.</span><button type="button" onclick="vis.splitN(${p.n})">${IC.split} Tách từ tin #${p.n}</button><button type="button" class="vsug-auto" onclick="vis.autoSplit(${si})">Tự tách đến khi vừa</button>`;}}
         else if(sg)sg.remove();}
       const nh=r?r.hidden.length:0,nc=r?r.cut.length+r.wide.length:0;
-      if(bd){if(nh||nc){bd.hidden=false;bd.textContent='⚠ '+[nh?nh+' bị che':'',nc?nc+' bị cắt':''].filter(Boolean).join(' · ');bd.title=window.chkTitle?chkTitle(r):'';}else{bd.hidden=true;bd.textContent='';}}
+      if(bd){if(nh||nc){bd.hidden=false;bd.classList.add('warn-ic');bd.textContent=[nh?nh+' bị che':'',nc?nc+' bị cắt':''].filter(Boolean).join(' · ');bd.title=window.chkTitle?chkTitle(r):'';}else{bd.hidden=true;bd.textContent='';}}
       sec.querySelectorAll('.vr[data-n]').forEach(row=>{
         const n=+row.dataset.n;let k='';
         if(r){if(r.hidden.some(x=>x.n===n))k='hid';else if(r.cut.some(x=>x.n===n)||r.wide.some(x=>x.n===n))k='cut';}
         row.classList.toggle('w-hid',k==='hid');row.classList.toggle('w-cut',k==='cut');
         let wn=row.querySelector(':scope > .vwn');
         if(k){if(!wn){wn=document.createElement('div');wn.className='vwn';row.insertBefore(wn,row.children[1]||null);}
-          wn.textContent=k==='hid'?'⚠ Bị che hoàn toàn — không hiện trên màn hình':'⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình';}
+          wn.classList.add('warn-ic');wn.textContent=k==='hid'?'Bị che hoàn toàn — không hiện trên màn hình':'Hiện không đầy đủ — bị cắt / tràn khỏi màn hình';}
         else if(wn)wn.remove();
       });
     });
@@ -6279,6 +6344,9 @@
       sw.parentNode.insertBefore(box,sw);
       if(pb0)box.appendChild(pb0);
       box.appendChild(sw);
+      const rh=box.querySelector('.script-wrap').parentNode.id==='scriptBox'&&box.nextElementSibling;
+      if(rh&&rh.classList.contains('hint'))box.appendChild(rh);
+      box.querySelector('.sbar').addEventListener('click',e=>{if(!e.target.closest('button'))toggleScript();});
       const g=document.createElement('div');g.className='sgrip';g.title='Kéo để đổi chiều cao (bấm đúp để đặt lại)';g.innerHTML='<i></i>';
       g.addEventListener('pointerdown',e=>{
         e.preventDefault();const y0=e.clientY,h0=sw.offsetHeight;g.setPointerCapture(e.pointerId);
@@ -6289,7 +6357,7 @@
       g.addEventListener('dblclick',()=>{sw.style.height='';});
       box.appendChild(g);
     }
-    visMode(1);const o=window.syncPresetUI;if(o)window.syncPresetUI=function(){const r=o.apply(this,arguments);if($('visEd').classList.contains('on'))build();return r;};});
+    visMode(1);});
 })();
 </script>
 <div class="script-wrap"><div class="line-nums" id="lineNums" aria-hidden="true"></div><textarea id="scriptInput" wrap="off" spellcheck="false" oninput="renderChatDeb()" onscroll="$('lineNums').scrollTop=this.scrollTop" placeholder="Nhập kịch bản hội thoại tại đây...">[Hôm nay 09:00]
@@ -6356,7 +6424,7 @@
 [Nam]: [unsent]
 [Tôi]: Chốt lịch rồi nhé mọi người! [failed]
 [Linh]: [typing]</textarea></div>
-      <div class="hint">Đặt con trỏ vào tin trả lời rồi bấm số của tin gốc để gắn <code>[reply: số]</code>. Số đỏ = reply sai. <code>Ctrl+V</code> để dán ảnh.</div>
+      
 
       <div class="card-box">
         <label class="chk"><input type="checkbox" id="autoTime" onchange="renderChat()" checked> Tự động gán giờ cho tin nhắn</label>
@@ -6375,7 +6443,7 @@
             </select>
           </div>
         </div>
-        <div class="hint"><code>[time: 09:41]</code> hoặc <code>[Hôm nay 09:00]</code> đặt lại mốc giờ cho các tin sau.</div>
+        
       </div>
     </div>
 
@@ -6386,7 +6454,7 @@
         <div class="grid2" style="grid-template-columns:repeat(3,1fr)">
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hi3')">HI3</button>
           <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('gi')">Genshin</button>
-          <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">Star Rail</button>
+          <button type="button" class="btn btn-ghost" onclick="requestLoadGroup('hsr')">HSR</button>
         </div>
         <label class="chk"><input type="checkbox" id="groupSwitchPreset" checked> Đổi luôn sang giao diện tương ứng</label>
         <div class="hint">Nạp nhân vật và kịch bản mẫu. Chỉ nên chọn vài nhóm; cần thêm thì tìm ở ô tìm kiếm.</div>
@@ -6433,7 +6501,7 @@
           <button type="button" class="btn" onclick="fcsEmo.open('mng-emoji')"><span>Quản lý</span></button>
         </div>
         <div class="img-lib emo-lib" id="emoLibList"></div>
-        <div class="hint">Gõ <code>:ten:</code> để chèn, <code>[react: :ten:]</code> để thả cảm xúc.</div>
+        
       </div>
       <div class="sec-title" style="margin-top:18px">Sticker <span class="tab-count" id="stkCount">0</span></div>
       <div class="card-box">
@@ -6442,7 +6510,7 @@
           <button type="button" class="btn" onclick="fcsEmo.open('mng-sticker')"><span>Quản lý</span></button>
         </div>
         <div class="img-lib emo-lib" id="stkLibList"></div>
-        <div class="hint">Dùng <code>[sticker: Ten]</code>. GIF chỉ lấy khung đầu.</div>
+        <div class="hint">GIF chỉ lấy khung đầu.</div>
       </div>
     </div>
 
@@ -6680,7 +6748,7 @@
           </div>
           <span style="display:flex;flex-direction:column;justify-content:center;height:40px;white-space:nowrap;font-size:11.5px;line-height:1.25;color:var(--text-muted)"><span>phút trước</span><span>người online</span></span>
         </div>
-        <div class="hint">Đổi riêng từng màn: thêm dòng <code>[status: offline 4m]</code>.</div>
+        
 
         <label class="chk"><input type="checkbox" id="showGroupAvatar" onchange="syncUI();renderChat()" checked> Hiện avatar nhóm ở header</label>
         <div class="f" id="avatarFields">
@@ -6755,10 +6823,10 @@
 
   <div class="preview-container" id="previewArea"></div>
   <div class="preview-foot">
-    <button type="button" class="lang-tg no-i18n" id="langBtnFoot" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện">EN</button>
+    <button type="button" class="lang-tg no-i18n" id="langBtnFoot" onclick="toggleChatLang()" title="Đổi ngôn ngữ giao diện" aria-label="Đổi ngôn ngữ giao diện" data-lang="vi"><span>VI</span><span>EN</span></button>
     <button type="button" id="btnAllFoot" data-export-all class="btn btn-purple" onclick="exportAll()" title="Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)">
       <svg class="ico" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-      <span>Xuất tất cả</span>
+      <span>Xuất</span>
     </button>
     <div class="menu-wrap">
       <button type="button" class="btn btn-ghost" onclick="toggleMenu('exportPopFoot',event)" title="Tuỳ chọn xuất" aria-label="Tuỳ chọn xuất" aria-haspopup="true"><svg class="ico" viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/></svg></button>
@@ -7521,6 +7589,7 @@ function setMobileView(view) {
 }
 
 function setZoom(scale) {
+  window.previewGrid?.manual();
   desktopScale = scale;
   const pct = Math.round(scale * 100);
   if ($('zoomRange')) $('zoomRange').value = pct;
@@ -7529,6 +7598,7 @@ function setZoom(scale) {
 }
 
 function applyResponsiveScale() {
+  window.previewGrid?.fit();
   const isMobile = window.innerWidth < 900;
   const scale = isMobile ? Math.min(0.45, (window.innerWidth - 32) / 1080) : desktopScale;
   const w = Math.round(1080 * scale);
@@ -7540,6 +7610,7 @@ function applyResponsiveScale() {
   document.querySelectorAll('.phone-mockup').forEach(el => {
     el.style.transform = `scale(${scale})`;
   });
+  window.previewGrid?.place();
 }
 
 function syncInnerOnly(checked, skipRender) {
@@ -7731,6 +7802,7 @@ function toDataURL(file, max) {
 }
 
 function insertAtCursor(t) {
+  if (window.uiI18n) t = window.uiI18n.snippet(t);
   switchTab('script');
   const ta = $('scriptInput');
   if (!ta) return;
@@ -7876,7 +7948,7 @@ function renderUsersList() {
           <svg class="ico" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>
         </button>
         <button type="button" class="mini" title="Nhân bản" onclick="dupUser(${i})" aria-label="Nhân bản">
-          <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <svg class="ico" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>
         </button>
         ${users.length > 1 ? `<button type="button" class="mini del" title="Xoá" onclick="removeUser(${i})" aria-label="Xoá">
           <svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
@@ -9234,7 +9306,7 @@ function updateExportLabel() {
   const idx = parseScreenRange(el.value, n);
   el.setAttribute('aria-invalid', idx === null || (el.value.trim() && !idx.length) ? 'true' : 'false');
   if ($('exportRangeFoot')) $('exportRangeFoot').setAttribute('aria-invalid', el.getAttribute('aria-invalid'));
-  const label = !el.value.trim() ? 'Xuất tất cả' : (idx && idx.length ? `Xuất ${idx.length} màn (${idx.map(k => k + 1).join(',')})` : 'Xuất tất cả');
+  const label = el.value.trim() && idx && idx.length ? `Xuất ${idx.length} màn` : 'Xuất';
   btns.forEach(b => { if (b.dataset.busy) return; const sp = b.querySelector('span'); if (sp) sp.textContent = label; });
 }
 
@@ -10612,7 +10684,7 @@ function paintCheck() {
     const nh = r ? r.hidden.length : 0, nc = r ? r.cut.length + r.wide.length : 0;
     if (!nh && !nc) { bd.hidden = true; bd.textContent = ''; bd.title = ''; return; }
     bd.hidden = false;
-    bd.textContent = '⚠ ' + [nh ? nh + ' bị che' : '', nc ? nc + ' bị cắt' : ''].filter(Boolean).join(' · ');
+    bd.classList.add('warn-ic'); bd.textContent = [nh ? nh + ' bị che' : '', nc ? nc + ' bị cắt' : ''].filter(Boolean).join(' · ');
     bd.title = chkTitle(r);
   });
   const pvs = typeof window.visPivots === 'function' ? window.visPivots() : [];
@@ -11013,13 +11085,13 @@ document.addEventListener('click', e => {
   const S = (...parts) => parts.map(p => '<span class="tour-bi">' + p + '</span>').join('');
   const STEPS = [
     { bi: true, live: true, sel: '#langBtn', view: 'edit',
-      vi: ['Đổi ngôn ngữ', 'Nút <b>EN</b> / <b>VI</b> đổi ngôn ngữ <b>toàn bộ giao diện</b> và khung chat.'],
-      en: ['Change language', 'Press the <b>EN</b> / <b>VI</b> button at the top of the editor to switch the <b>whole interface</b> and the chat frame. It shows the language you will switch to. Try it now.'] },
+      vi: ['Đổi ngôn ngữ', 'Gạt công tắc <b>VI</b> / <b>EN</b> để đổi ngôn ngữ <b>toàn bộ giao diện</b> và khung chat. Thử ngay đi.'],
+      en: ['Change language', 'Flip the <b>VI</b> / <b>EN</b> switch to change the <b>whole interface</b> and the chat frame. Try it now.'] },
     { vi: ['Chào mừng đến Fandom Chat Studio', 'Tạo ảnh chat giả từ kịch bản. Bấm <b>Bỏ qua</b> (Esc) để thoát, mở lại bằng nút la bàn.'],
       en: ['Welcome to Fandom Chat Studio', 'Create fake chat screenshots from a script. This tour covers the <b>less obvious</b> features (splitting/joining screens, hidden-message warnings, replies, exporting…). You can <b>Skip</b> at any time (or press Esc) and replay it with the compass button.'] },
-    { sel: '#rawBtn', tab: 'script', view: 'edit', mode: 'script',
+    { sel: '#rawBtnV', tab: 'script', view: 'edit', mode: 'script',
       vi: ['Dán script thô', S(
-        'Bấm nút <b>dán</b> (cạnh <b>?</b>), dán chat thô để chuyển thành script: <code>Linh: ahhkdj</code> → <code>[Linh]: ahhkdj</code>.',
+        'Bấm nút <b>dán</b> (cạnh tab <b>Script</b>), dán chat thô để chuyển thành script: <code>Linh: ahhkdj</code> → <code>[Linh]: ahhkdj</code>.',
         'Nhận cả file, cuộc gọi, ảnh, voice… <code>---</code> sang màn mới. Xem trước rồi bấm <b>Chuyển &amp; áp dụng</b>.')],
       en: ['Paste raw script', S(
         'Tap <b>paste</b> (next to <b>?</b>) and paste raw chat to turn it into a script: <code>Linh: ahhkdj</code> → <code>[Linh]: ahhkdj</code>.',
@@ -11057,8 +11129,8 @@ document.addEventListener('click', e => {
         '<b>Split</b> a screen from this message; on a screen’s first message it becomes <b>join previous</b>.',
         '<b>Split overflowing screens</b> only splits full ones. <b>Re-split all</b> starts over.')] },
     { sel: '#previewArea .phone-wrapper .screen-label', view: 'preview',
-      vi: ['Cảnh báo tin bị che / bị cắt', '<b>⚠</b> báo tin không hiện đủ; bấm <b>✂ Tách màn</b>. Viền <b>đỏ</b> = bị che, <b>vàng</b> = bị cắt.'],
-      en: ['Hidden / cut-off warnings', '<b>⚠</b> flags messages that don’t fit; tap <b>✂ Split</b>. <b>Red</b> border = hidden, <b>yellow</b> = cut off.'] },
+      vi: ['Cảnh báo tin bị che / bị cắt', '<i class="warn-ic"></i> báo tin không hiện đủ; bấm <b>✂ Tách màn</b>. Viền <b>đỏ</b> = bị che, <b>vàng</b> = bị cắt.'],
+      en: ['Hidden / cut-off warnings', '<i class="warn-ic"></i> flags messages that don’t fit; tap <b>✂ Split</b>. <b>Red</b> border = hidden, <b>yellow</b> = cut off.'] },
     { sel: '.tab-btn[data-tab="chars"]', tab: 'chars', view: 'edit',
       vi: ['2. Nhân vật &amp; kho ảnh', S(
         'Đặt tên, <b>màu bong bóng</b>, avatar, bên trái/phải, tag. Nhập/xuất bằng JSON.',
@@ -11070,10 +11142,10 @@ document.addEventListener('click', e => {
         'Tap a library image to insert it, or <b>Ctrl+V</b> into the script.')] },
     { sel: '#pane-chars .card-box', tab: 'chars', view: 'edit',
       vi: ['Nạp bộ nhân vật game', S(
-        'Nút <b>HI3 / Genshin / Star Rail</b> nạp nhân vật và kịch bản mẫu. Chỉ nên chọn vài nhóm.',
+        'Nút <b>HI3 / Genshin / HSR</b> nạp nhân vật và kịch bản mẫu. Chỉ nên chọn vài nhóm.',
         'Cần thêm nhân vật thì gõ vào <b>ô tìm kiếm</b>.')],
       en: ['Load a game character set', S(
-        '<b>HI3 / Genshin / Star Rail</b> load characters and a sample script. Pick only a few groups.',
+        '<b>HI3 / Genshin / HSR</b> load characters and a sample script. Pick only a few groups.',
         'Use the <b>search box</b> to add more characters.')] },
     { sel: '#presetGrid', tab: 'theme', view: 'edit',
       vi: ['3. Giao diện', S(
@@ -11304,7 +11376,7 @@ document.addEventListener('click', e => {
     'Hoàn tác (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Hoàn tác': 'Undo',
     'Làm lại (Ctrl+Shift+Z / Ctrl+Y)': 'Redo (Ctrl+Shift+Z / Ctrl+Y)', 'Làm lại': 'Redo',
     'Đặt lại mặc định': 'Reset to default', 'Lưu': 'Save', 'Lưu project (Ctrl+S)': 'Save project (Ctrl+S)', 'Lưu project': 'Save project',
-    'Xuất tất cả': 'Export all',
+    'Xuất tất cả': 'Export all', 'Xuất': 'Export', 'GIF chỉ lấy khung đầu.': 'GIFs use the first frame only.',
     'Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem': 'Export the selected screens · Ctrl+Enter: export the screen in view',
     'Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)': 'Export the selected screens (same ZIP / range options as Export all above)',
     'Tuỳ chọn xuất': 'Export options', 'Chế độ xuất': 'Export mode', 'Từng ảnh': 'Separate images',
@@ -11341,7 +11413,7 @@ document.addEventListener('click', e => {
     "để chèn,": "to insert,",
     "để thả cảm xúc.": "to react.",
     "Dùng": "Use",
-    ". GIF chỉ lấy khung đầu.": ". GIFs use the first frame only.",
+    ".  GIF chỉ lấy khung đầu.": ". GIFs use the first frame only.",
     "Mỗi mẫu tự áp màu và font; vẫn chỉnh được bên dưới.": "Each preset sets colors and font; adjust them below.",
     "Đổi riêng từng màn: thêm dòng": "Per screen: add the line",
     'Ngắt cụm tin nhắn': 'Break the message group',
@@ -11419,9 +11491,9 @@ document.addEventListener('click', e => {
     'Hoặc tự nhập nội dung được trích dẫn…': 'Or type the quoted text yourself…', 'Tự suy ra tên': 'Detect the name automatically',
     'Đã xem: tên, tên hoặc số (trống = 1 người)': 'Seen: names, names or a number (blank = 1 person)',
     'Trả lời': 'Reply', 'Cảm xúc': 'Reaction', 'Đã sửa': 'Edited',
-    'Xoá màn hình này': 'Delete this screen', 'Tách sang màn mới từ tin này': 'Start a new screen from this message', '✂ Tách màn': '✂ Split screen', 'Tự tách đến khi vừa': 'Auto-split until it fits', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
-    '⚠ Bị che hoàn toàn — không hiện trên màn hình': '⚠ Completely hidden — not visible on the screen',
-    '⚠ Hiện không đầy đủ — bị cắt / tràn khỏi màn hình': '⚠ Not fully shown — cut off / overflowing the screen',
+    'Xoá màn hình này': 'Delete this screen', 'Bỏ hết các dòng === rồi chia lại để mỗi màn chứa nhiều tin nhất có thể': 'Remove every === line, then re-split to fit as many messages as possible on each screen', 'Để sau': 'Later', 'Chia lại toàn bộ': 'Re-split all', 'Tự chia các màn tràn': 'Auto-split overflowing screens', 'Ngắt cụm tin': 'Break message group', 'Thẻ nhiệm vụ': 'Mission card', 'Khai phá': 'Trailblaze', 'Tiếp diễn': 'Continuance', 'Phụ': 'Side', 'Đồng hành': 'Companion', 'Chọn cảm xúc': 'Pick a reaction', '＋ Tải lên': '＋ Upload', 'Màu chữ': 'Text color', 'Màu tên': 'Name color', 'Emoji tuỳ chỉnh': 'Custom emoji', '+ Tải emoji lên': '+ Upload emoji', 'Quản lý': 'Manage', '+ Tải sticker lên': '+ Upload sticker', '[sticker: Tên]': '[sticker: Name]', 'Khai phá (vàng)': 'Trailblaze (gold)', 'Khai phá tiếp diễn (cam)': 'Trailblaze Continuance (orange)', 'Nhiệm vụ phụ (xanh)': 'Side mission (blue)', 'Đồng hành (tím)': 'Companion (purple)', 'Tự tách những màn đang không đủ chỗ cho tới khi vừa': 'Split screens that do not fit until they do', 'Bỏ hết các dòng === rồi chia lại để mỗi màn chứa nhiều tin nhất có thể=Remove every ==': ' line, then re-split to fit as many messages as possible on each screen', 'Loại nhiệm vụ': 'Mission type', 'Gắn vào màn trước': 'Merge into previous screen', 'Emoji và sticker': 'Emoji and stickers', 'Tìm: cười, tim, lửa…': 'Search: smile, heart, fire…', 'Chọn màu (hoặc gõ mã hex trong mã lệnh)': 'Pick a color (or type a hex code in the script)', 'Bôi đen đoạn chữ rồi bấm; không bôi đen thì chèn thẻ tại con trỏ': 'Select text then click; with no selection the tag is inserted at the cursor', 'Đổi màu tên ở tin tại con trỏ': 'Change the name color of the message at the cursor', 'Bấm để tự vừa 3 màn': 'Click to fit 3 screens', 'Không hiện ở giao diện này': 'Not shown in this theme', 'Tách sang màn mới từ tin này': 'Start a new screen from this message', '✂ Tách màn': '✂ Split screen', 'Tự tách đến khi vừa': 'Auto-split until it fits', 'Thêm dòng mới': 'Add line', 'Thêm màn': 'Add screen', 'Thêm màn hình': 'Add screen',
+    'Bị che hoàn toàn — không hiện trên màn hình': 'Completely hidden — not visible on the screen',
+    'Hiện không đầy đủ — bị cắt / tràn khỏi màn hình': 'Not fully shown — cut off / overflowing the screen',
     'Hướng dẫn cú pháp (Bấm vào thẻ để chèn)': 'Syntax guide (click a tag to insert it)', 'Cơ bản': 'Basics',
     '[Tên]: nội dung': '[Name]: text', 'Tin nhắn thường (tên trùng nhân vật)': 'Regular message (name matches a character)',
     '[Hôm nay 09:00]': '[Today 09:00]', 'Dòng riêng: thông báo giữa màn hình': 'Standalone line: a notice in the middle of the screen',
@@ -11471,7 +11543,7 @@ document.addEventListener('click', e => {
     [/^Màn hình (\d+)$/, 'Screen $1'],
     [/^(\d+) tin$/, '$1 msgs'],
     [/^Xoá màn hình (\d+)$/, 'Delete screen $1'],
-    [/^Đã thêm màn hình (\d+)$/, 'Screen $1 added'],
+    [/^Đã thêm màn hình (\d+)$/, 'Screen $1 added'], [/^(?:💡 )?Màn ([\d, ]+) còn trống hơn một nửa\. Bạn có muốn app tự chia lại các màn\?$/, '💡 Screen $1 is more than half empty. Re-split the screens automatically?'], [/^(?:💡 )?Màn ([\d, ]+) có trên 3 tin không hiện được\. Bạn có muốn app tự chia lại các màn\?$/, '💡 Screen $1 has more than 3 messages that do not show. Re-split the screens automatically?'], [/^(?:💡 )?Từ tin #(\d+) trở xuống không đủ chỗ trong màn hình (\d+) \((\d+) tin bị che\/cắt\)\. Gợi ý: tách sang màn mới từ tin này\.$/, '💡 From message #$1 down there is no room on screen $2 ($3 hidden/cut). Tip: start a new screen here.'], [/^(\d+) bị ẩn$/, '$1 hidden'], [/^(\d+) mục không hiện ở giao diện này$/, '$1 item(s) not shown in this theme'], [/^Thêm màn hình sau màn (\d+)$/, 'Add a screen after screen $1'],
     [/^Đã tách sang màn hình (\d+)$/, 'Split into screen $1'],
     [/^Đã tách thêm (\d+) màn hình$/, 'Added $1 more screens'],
     [/^Tách từ tin #(\d+)$/, 'Split from #$1'],
@@ -11495,6 +11567,7 @@ document.addEventListener('click', e => {
     [/^Bộ có (\d+) nhân vật\. Chỉ nên nạp vài nhóm cho nhẹ, cần thêm thì tìm ở ô tìm kiếm sau\. Danh sách nhân vật và kịch bản hiện tại sẽ được thay bằng bản mẫu của game này\.$/, 'This set has $1 characters. Load only a few groups to keep things light; you can search for more afterwards. The current characters and script will be replaced with this game’s sample.'],
     [/^Nạp tất cả \((\d+)\)$/, 'Load all ($1)'],
     [/^Nạp \((\d+)\)$/, 'Load ($1)'],
+    [/^Xuất (\d+) màn$/, 'Export $1 screens'],
     [/^(\d+) · (\d+) trong chat mẫu$/, '$1 · $2 in the sample chat'],
     [/^Chọn index\.json của (.+) để tìm thêm nhân vật$/, 'Select the index.json of $1 to find more characters'],
     [/^…còn (\d+) kết quả nữa, gõ rõ hơn để lọc\.$/, '…$1 more results, type more to narrow down.'],
@@ -11513,8 +11586,8 @@ document.addEventListener('click', e => {
     [/^Tin #(\d+) không hợp lệ \(phải là tin có người gửi, nằm phía trên\)$/, 'Message #$1 is invalid (it must be a message with a sender, located above)'],
     [/^Tin #(\d+) · bấm để reply tin này từ dòng đang chọn$/, 'Message #$1 · click to reply to it from the selected line'],
     [/^Tin #(\d+) \(không reply được: đang nhập \/ thu hồi \/ bình chọn\)$/, 'Message #$1 (can’t be replied to: typing / unsent / poll)'],
-    [/^⚠ (\d+) bị che(?: · (\d+) bị cắt)?$/, (m, a, b) => '⚠ ' + a + ' hidden' + (b ? ' · ' + b + ' cut off' : '')],
-    [/^⚠ (\d+) bị cắt$/, '⚠ $1 cut off'],
+    [/^(\d+) bị che(?: · (\d+) bị cắt)?$/, (m, a, b) => a + ' hidden' + (b ? ' · ' + b + ' cut off' : '')],
+    [/^(\d+) bị cắt$/, '$1 cut off'],
     [/^Xoá màn hình (\d+)$/, 'Delete screen $1']
   ];
 
@@ -11670,17 +11743,6 @@ document.addEventListener('click', e => {
   };
   const uiDef = s => (curLang() === 'en' && has(DEF, s)) ? DEF[s] : s;
 
-  /* Bọc hàm chèn để snippet đúng ngôn ngữ (hàm khai báo toàn cục nên gán lại được) */
-  function wrapInsert() {
-    if (typeof window.insertAtCursor === 'function' && !window.insertAtCursor.__i18n) {
-      const orig = window.insertAtCursor;
-      const w = function (t) { return orig.call(this, snippet(t)); };
-      w.__i18n = true;
-      window.insertAtCursor = w;
-    }
-  }
-  wrapInsert();
-
   window.uiI18n = { tr, apply, ensure, lang: curLang, snippet, get applied() { return applied; } };
   window.uiTr = t => { const x = tr(t); return x == null ? t : x; };
   window.uiLang = curLang;
@@ -11753,8 +11815,9 @@ document.addEventListener('click', e => {
   function syncLangUI() {
     const cur = lang();
     document.querySelectorAll('.lang-tg').forEach(lb => {
-      const next = cur === 'vi' ? 'en' : 'vi';
-      lb.textContent = next.toUpperCase();          /* đang VI thì ghi EN, đang EN thì ghi VI */
+      lb.dataset.lang = cur;
+      lb.setAttribute('role', 'switch');
+      lb.setAttribute('aria-checked', String(cur === 'en'));
       const t = cur === 'vi' ? 'Đổi sang tiếng Anh (EN)' : 'Switch to Vietnamese (VI)';
       lb.title = t; lb.setAttribute('aria-label', t);
     });
@@ -11781,7 +11844,7 @@ document.addEventListener('click', e => {
   window.toggleChatLang = function () { window.setChatLang(lang() === 'en' ? 'vi' : 'en'); };
 
   /* Đổi ngôn ngữ TOÀN CỤC: giao diện + chữ cố định trong khung chat + (nếu chưa bị sửa) script mẫu.
-     - Chat mẫu chung và các bộ HI3 / Genshin / Star Rail còn nguyên bản gốc → tự nạp script đúng ngôn ngữ.
+     - Chat mẫu chung và các bộ HI3 / Genshin / HSR còn nguyên bản gốc → tự nạp script đúng ngôn ngữ.
      - Script bạn đã sửa / tự viết thì giữ nguyên, kèm nút "Nạp chat mẫu" trong thông báo nếu muốn thay. */
   window.setChatLang = function (l) {
     l = l === 'en' ? 'en' : 'vi';
@@ -11802,26 +11865,32 @@ document.addEventListener('click', e => {
   function rebuildVisual() {
     if (el('visEd') && el('visEd').classList.contains('on') && typeof visMode === 'function') visMode(1);
   }
-  /* true nếu đã tự nạp lại script theo ngôn ngữ mới */
+  /* bản mẫu hiện sẵn lúc mở file lần đầu (khác vài câu so với DEFAULT_SCRIPT) */
+  const BOOT_SAMPLE = "[Hôm nay 09:00]\n\n[pin: Họp nhóm 14:00 · phòng 3B]\n[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️\n[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận** trước 12h\n[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]\n[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]\n\n===\n\n[09:30]\n\n[Tôi]: 😂😂\n[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết\n[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]\n\n===\n\n[11:20]\n\n[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]\n[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n===\n\n[12:10]\n\n[Tôi]: [audio: 00:45]\n[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]\n[Linh]: [sticker: 🦊]\n\n===\n\n[13:05]\n\n[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]\n[Linh]: [contact: Chị Mai | 0912 345 678]\n[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]\n\n===\n\n[15:40]\n\n[Linh]: [gif: Cảm ơn nhé!]\n[Nam]: [missed: call]\n[Nam]: [videocall: 12:45]\n\n===\n\n[17:00]\n\n[status: offline 4m]\n[divider: Tin nhắn mới]\n[Linh]: Cuối tuần này mình đi đâu nhỉ?\n[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]\n\n===\n\n[17:20]\n\n[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]\n[Nam]: [unsent]\n[Tôi]: Chốt lịch rồi nhé mọi người! [failed]\n[Linh]: [typing]";
+  /* Script mẫu còn nguyên (bỏ qua khác biệt dòng trống / khoảng trắng) thì đổi sang ngôn ngữ mới; đã sửa thì giữ. */
+  const canon = x => nrm(x).split('\n').map(l => l.trim()).filter(Boolean).join('\n');
   function autoReload(prev, next) {
-    const ta = el('scriptInput');
+    const ta = el('scriptInput'), title = el('chatTitle');
     if (!ta) return false;
-    const cur = nrm(ta.value);
-    /* 1) Chat mẫu chung: script + nhân vật + tên nhóm vẫn là bản mẫu của ngôn ngữ cũ */
-    const names = (typeof users !== 'undefined' ? users : []).map(u => u.name);
-    if (cur === nrm(prev === 'en' ? SAMPLE_EN : DEFAULT_SCRIPT) && sameList(names, SAMPLE_USERS[prev])) {
-      loadSample(true);
+    const cur = canon(ta.value), en = next === 'en';
+    const setTitle = (vi, eng) => { if (title && (nrm(title.value) === nrm(vi) || nrm(title.value) === nrm(eng))) title.value = en ? (eng || vi) : vi; };
+    if (cur === canon(prev === 'en' ? SAMPLE_EN : DEFAULT_SCRIPT) || (prev === 'vi' && cur === canon(BOOT_SAMPLE))) {
+      /* chỉ đổi tên còn là tên mẫu, giữ avatar và màu bạn đã chỉnh */
+      (typeof users !== 'undefined' ? users : []).forEach(u => {
+        const i = SAMPLE_USERS[prev].indexOf(u.name);
+        if (i >= 0) u.name = SAMPLE_USERS[next][i];
+      });
+      ta.value = en ? SAMPLE_EN : DEFAULT_SCRIPT;
+      setTitle(SAMPLE_TITLE.vi, SAMPLE_TITLE.en);
+      if (typeof renderUsersList === 'function') renderUsersList();
+      rebuildVisual();
       return true;
     }
-    /* 2) Bộ nhân vật game: chỉ cần script còn nguyên bản (tên nhân vật giữ nguyên ở cả hai ngôn ngữ) */
     if (typeof CHAR_GROUPS !== 'undefined') {
-      for (const k of Object.keys(CHAR_GROUPS)) {
-        const g = CHAR_GROUPS[k];
-        if (cur !== nrm(prev === 'en' ? (g.scriptEn || g.script) : g.script)) continue;
-        const en = next === 'en';
+      for (const g of Object.values(CHAR_GROUPS)) {
+        if (cur !== canon(prev === 'en' ? (g.scriptEn || g.script) : g.script)) continue;
         ta.value = (en && g.scriptEn) || g.script;
-        const t = nrm(el('chatTitle') && el('chatTitle').value);
-        if (el('chatTitle') && (t === nrm(g.title) || t === nrm(g.titleEn))) el('chatTitle').value = (en && g.titleEn) || g.title;
+        setTitle(g.title, g.titleEn);
         rebuildVisual();
         return true;
       }
@@ -11829,7 +11898,7 @@ document.addEventListener('click', e => {
     return false;
   }
 
-  /* ---------- 2. Chat mẫu tiếng Anh + bản EN cho các bộ HI3 / Genshin / Star Rail ---------- */
+  /* ---------- 2. Chat mẫu tiếng Anh + bản EN cho các bộ HI3 / Genshin / HSR ---------- */
   const SAMPLE_EN = `[Today 09:00]
 
 [pin: Team sync 2:00 PM · Room 3B]
@@ -12024,22 +12093,12 @@ document.addEventListener('click', e => {
     }, 320);
   };
 
+  if (lang() === 'en') autoReload('vi', 'en');
   syncLangUI();
   /* Bản project đã lưu dựng xong lần đầu trước khi script này nạp → dựng lại một lần để có nút "+" và bản dịch */
   if (typeof isBooting !== 'undefined' && !isBooting && typeof renderChat === 'function') renderChat();
 })();
 </script>
-<style>
-  /* ===== PC: xem trước 3 màn/hàng, cuộn dọc, kéo bằng chuột ===== */
-  @media (min-width: 900px) {
-    .preview-container { display: grid; align-content: safe center; justify-content: safe center; align-items: center; justify-items: center; gap: 24px 0; padding: 16px; cursor: grab; }
-    .preview-container .phone-ins { align-self: center; justify-self: center; }
-    /* nút + nằm giữa phần khung máy, không tính thanh tiêu đề phía trên */
-    .preview-container .phone-ins { margin-top: 40px; }
-    .preview-container.panning, .preview-container.panning * { cursor: grabbing !important; user-select: none !important; }
-    .zoom-val { cursor: pointer; }
-  }
-</style>
 <script>
 (function () {
   'use strict';
@@ -12082,9 +12141,7 @@ document.addEventListener('click', e => {
     document.getElementById('zoomVal').textContent = pct + '%';
   }
 
-  const baseScale = window.applyResponsiveScale, baseZoom = window.setZoom;
-  window.applyResponsiveScale = function () { fit(); baseScale(); place(); };
-  window.setZoom = function (s) { auto = false; baseZoom(s); };
+  window.previewGrid = { fit, place, manual() { auto = false; } };
   window.addEventListener('resize', () => window.applyResponsiveScale());
   if (window.ResizeObserver) new ResizeObserver(() => window.applyResponsiveScale()).observe(area);
   const zv = document.getElementById('zoomVal');
@@ -12138,27 +12195,6 @@ document.addEventListener('click', e => {
 })();
 </script>
 <!-- DÁN SCRIPT THÔ -> TỰ PHIÊN SANG SCRIPT CÓ THẺ -->
-<style>
-#rawModal .guide-modal{max-width:720px}
-#rawModal .rw-body{display:flex;flex-direction:column;gap:8px}
-#rawModal .rw-lab{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--text-sub)}
-#rawModal .rw-acts{display:flex;gap:6px;flex:none}
-#rawIn,#rawOut{width:100%;min-height:130px;resize:vertical;box-sizing:border-box;background:var(--bg-input);color:var(--text-main);border:1px solid var(--border-strong);border-radius:10px;padding:10px;font:13px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre;overflow:auto}
-#rawOut{min-height:150px;color:var(--text-sub)}
-#rawModal .rw-opts{display:flex;flex-direction:column;gap:6px;font-size:12.5px;color:var(--text-sub)}
-#rawModal .rw-opts label{display:flex;align-items:center;gap:8px;cursor:pointer}
-#rawModal .rw-modes{display:flex;flex-wrap:wrap;gap:6px 14px}
-#rawModal .rw-stat{font-weight:500;color:var(--text-muted);text-align:right}
-#rawModal .rw-warn{display:block;margin-top:2px;color:var(--amber,#f59e0b)}
-#rawModal .rw-cheat summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text-sub)}
-#rawModal .rw-cheat ul{margin:8px 0 0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--text-sub)}
-#rawModal .rw-cheat code,#rawModal .hint code{background:var(--bg-input);border-radius:5px;padding:1px 5px;font-size:12px;color:var(--accent-strong)}
-#rawModal .rw-foot{display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
-#rawApply:disabled{opacity:.4;cursor:default}
-#visBar #rawBtnV{flex:none;width:46px;padding:0;display:grid;place-items:center}
-#rawBtnV svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:900px){#rawModal{align-items:flex-end;padding:0}#rawModal .guide-modal{max-width:100%;max-height:90vh;border-bottom-left-radius:0;border-bottom-right-radius:0}}
-</style>
 <div class="modal-backdrop no-i18n" id="rawModal" onclick="if(event.target===this)cmsRawClose()">
   <div class="guide-modal" role="dialog" aria-modal="true" aria-labelledby="rawTitle">
     <div class="gm-head">
@@ -12491,21 +12527,16 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
   const ICON = '<svg viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M12 11v6"/><path d="M9 14l3 3 3-3"/></svg>';
   function mount() {
     /* Bên Script: cạnh dấu ? trên thanh "Kịch bản". Bên Trực quan: cuối thanh "Trực quan | Script" (thanh Kịch bản bị ẩn ở chế độ Trực quan) */
-    let a = !!$('rawBtn'), v = !!$('rawBtnV');
-    const g = $('guideBtn');
-    if (!a && g) {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'sb-ic no-i18n'; b.id = 'rawBtn'; b.innerHTML = ICON; b.onclick = window.cmsRawOpen;
-      g.parentNode.insertBefore(b, g); a = true;
-    }
+    /* chỉ một nút dán, nằm cuối thanh "Trực quan | Script" (dùng được ở cả hai chế độ) */
+    let v = !!$('rawBtnV');
     const bar = $('visBar');
     if (!v && bar) {
       const b = document.createElement('button');
       b.type = 'button'; b.className = 'no-i18n'; b.id = 'rawBtnV'; b.innerHTML = ICON; b.onclick = window.cmsRawOpen;
       bar.appendChild(b); v = true;
     }
-    if (a || v) applyLang();
-    return a && v;
+    if (v) applyLang();
+    return v;
   }
   let tries = 0;
   const iv = setInterval(() => { if (mount() || ++tries > 40) clearInterval(iv); }, 150);
@@ -12513,49 +12544,6 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
 })();
 </script>
 
-<style>
-/* ===== BẢNG CHỌN MÀU ===== */
-input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
-@media (max-width: 899px) {
-  input[type=color] { min-width: 44px; min-height: 38px; }
-  #missionPick { width: 44px !important; height: 38px !important; }
-  #chatBgColor { height: 44px !important; }
-}
-.cp-back { position: fixed; inset: 0; z-index: 100000; }
-.cp-box { position: fixed; width: 320px; max-height: calc(100vh - 16px); overflow-y: auto; overscroll-behavior: contain; box-sizing: border-box; padding: 14px; display: flex; flex-direction: column; gap: 12px; background: var(--bg-panel); color: var(--text-main); border: 1px solid var(--border-strong); border-radius: var(--radius-lg); box-shadow: 0 16px 48px rgba(0,0,0,.55); outline: none; }
-.cp-box > * { flex-shrink: 0; }
-.cp-box button { font: inherit; color: inherit; cursor: pointer; }
-.cp-head, .cp-foot, .cp-hexrow { display: flex; align-items: center; gap: 8px; }
-.cp-title { flex: 1; font-size: 14px; font-weight: 600; }
-.cp-cmp { display: flex; border-radius: 9px; overflow: hidden; border: 1px solid var(--border-strong); }
-.cp-cmp button, .cp-cmp span { width: 40px; height: 30px; border: 0; padding: 0; background: var(--c); }
-.cp-none { --c: repeating-conic-gradient(#8b8f9e 0 25%, #fff 0 50%) 0 0 / 10px 10px; }
-.cp-sample { align-self: flex-end; max-width: 80%; padding: 8px 14px; border-radius: 18px; font-size: 14px; }
-.cp-lab { font-size: 11.5px; color: var(--text-sub); margin-bottom: 6px; }
-.cp-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; }
-.cp-sw { aspect-ratio: 1; padding: 0; border-radius: 50%; border: 1px solid rgba(128,128,128,.55); background: var(--c); }
-.cp-sw.on { box-shadow: 0 0 0 2px var(--bg-panel), 0 0 0 4px var(--accent); }
-.cp-sv { position: relative; height: 140px; border-radius: 10px; touch-action: none; cursor: crosshair; background: linear-gradient(to top, #000, transparent), linear-gradient(to right, #fff, transparent), hsl(var(--h) 100% 50%); }
-.cp-hue { position: relative; height: 22px; margin: 2px 0; border-radius: 11px; touch-action: none; cursor: pointer; background: linear-gradient(to right, #f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00); }
-.cp-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; box-sizing: border-box; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1px rgba(0,0,0,.6); pointer-events: none; }
-.cp-hue .cp-dot { top: 50%; width: 26px; height: 26px; margin: -13px 0 0 -13px; }
-.cp-hex { flex: 1; min-width: 0; height: 38px; box-sizing: border-box; padding: 0 10px; font-family: ui-monospace, monospace; text-transform: uppercase; background: var(--bg-input); color: var(--text-main); border: 1px solid var(--border); border-radius: 9px; }
-.cp-hex.bad { border-color: #f87171; }
-.cp-btn { height: 40px; padding: 0 14px; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border-strong); }
-.cp-foot .cp-btn { flex: 1; }
-.cp-foot .cp-ok { background: var(--accent); border-color: var(--accent); color: #111; font-weight: 600; }
-.cp-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-@media (max-width: 899px) {
-  .cp-back { background: rgba(0,0,0,.35); }
-  .cp-box { left: 0 !important; right: 0; top: auto !important; bottom: 0; width: auto; max-height: 88vh; max-height: 88dvh; border-radius: 20px 20px 0 0; padding-bottom: calc(14px + env(safe-area-inset-bottom)); }
-  .cp-foot { position: sticky; bottom: calc(-14px - env(safe-area-inset-bottom)); margin: 0 -14px calc(-14px - env(safe-area-inset-bottom)); padding: 10px 14px calc(14px + env(safe-area-inset-bottom)); background: var(--bg-panel); }
-  .cp-hex { font-size: 16px; }
-  .cp-box { gap: 10px; }
-  .cp-grid { grid-template-columns: repeat(7, minmax(0, 40px)); justify-content: space-between; gap: 6px; }
-  .cp-sv { height: 118px; }
-  .cp-sample { padding: 5px 12px; }
-}
-</style>
 <script>
 /* ===== BẢNG CHỌN MÀU: thay hộp chọn màu mặc định cho mọi input[type=color] ===== */
 (function () {
@@ -12782,5 +12770,200 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
   }, true);
 })();
 </script>
+<style>
+.phone-card-head{gap:8px 16px;flex-wrap:wrap}
+.phone-card-head .screen-label{white-space:nowrap}
+/* chừa sẵn chỗ thanh cuộn */
+.panel-body,.gm-body,.emo-body,.emo-pend,.cl-body,.cp-box,.tour-card,.preview-container,textarea{scrollbar-gutter:stable}
+.panel-body{padding-right:10px}
+.lang-tg{position:relative;padding:3px;gap:0;min-width:0;letter-spacing:0}
+.lang-tg::before{content:"";position:absolute;top:3px;bottom:3px;left:3px;width:30px;border-radius:99px;background:var(--accent);transition:transform .22s ease}
+.lang-tg[data-lang="en"]::before{transform:translateX(30px)}
+.lang-tg span{position:relative;width:30px;text-align:center;font-size:11px;color:var(--text-muted);transition:color .22s}
+.lang-tg[data-lang="vi"] span:first-child,.lang-tg[data-lang="en"] span:last-child{color:#fff}
+.head-row #btnAll{min-width:0;padding-left:10px;padding-right:10px;white-space:nowrap}
+.pop{transition:opacity .16s,transform .16s,display .16s allow-discrete}
+.pop[hidden]{opacity:0;transform:translateY(-6px)}
+@starting-style{.pop:not([hidden]){opacity:0;transform:translateY(-6px)}}
+details.closing>summary::after{transform:rotate(45deg)!important}
+@media (prefers-reduced-motion:reduce){.pop,.lang-tg::before{transition:none}}
+</style>
+<script>
+/* Hiệu ứng mở / đóng cho các khối gập */
+(function () {
+  const running = new WeakMap(), still = matchMedia('(prefers-reduced-motion: reduce)');
+  function slide(box, from, to, done) {
+    const a = box.animate([{height: from + 'px', overflow: 'hidden', flexShrink: 0, minHeight: 0}, {height: to + 'px', overflow: 'hidden', flexShrink: 0, minHeight: 0}], {duration: 220, easing: 'ease'});
+    running.set(box, a);
+    a.onfinish = () => { running.delete(box); if (done) done(); };
+  }
+  /* isOpen / set: đọc và đặt trạng thái; khi đóng thì giữ nội dung tới hết hiệu ứng */
+  function toggle(box, open, set, mark) {
+    const from = box.offsetHeight, old = running.get(box);
+    if (old) old.cancel();
+    if (mark) box.classList.toggle(mark, !open);
+    set(open);
+    const to = box.offsetHeight;
+    if (!open) set(true);
+    slide(box, from, to, () => { set(open); if (mark) box.classList.remove(mark); });
+  }
+  document.addEventListener('click', e => {
+    const s = e.target.closest('summary'), d = s && s.parentElement;
+    if (!d || d.tagName !== 'DETAILS' || still.matches || e.target.closest('button,input,select,a,label')) return;
+    e.preventDefault();
+    toggle(d, !d.open || d.classList.contains('closing'), v => { d.open = v; }, 'closing');
+  });
+  const ts = window.toggleScript;
+  window.toggleScript = function () {
+    const b = document.getElementById('scriptBox');
+    if (!b || still.matches || running.get(b)) return ts();
+    const open = b.classList.contains('sc-col'), from = b.offsetHeight;
+    ts();
+    const to = b.offsetHeight;
+    if (open) slide(b, from, to);
+    else { ts(); slide(b, from, to, ts); }
+  };
+  if (window.vis && window.vis.tg) {
+    const tg = window.vis.tg.bind(window.vis);
+    const find = i => document.querySelector('.vscr[data-s="' + i + '"]');
+    window.vis.tg = function (i) {
+      const sec = find(i);
+      if (!sec || still.matches) return tg(i);
+      if (running.get(sec)) return;
+      const head = sec.querySelector('.vscr-h').offsetHeight + 2, from = sec.offsetHeight;
+      if (sec.classList.contains('col')) {
+        tg(i);
+        const n = find(i);
+        if (n) slide(n, from, n.offsetHeight);
+      } else slide(sec, from, head, () => tg(i));
+    };
+  }
+})();
+</script>
+<style>
+input[type=range]{-webkit-appearance:none;appearance:none;height:20px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--accent) var(--p),var(--border-strong) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:box-shadow .15s}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--border-strong)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+</style>
+<script>
+/* tô phần đã kéo của thanh trượt, kể cả khi giá trị được đặt bằng code */
+(function () {
+  const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
+  const paint = r => {
+    const min = +(r.min || 0), max = +(r.max || 100), k = (proto.get.call(r) - min) / (max - min || 1);
+    /* bù nửa núm để mép màu luôn nằm ở tâm núm */
+    r.style.setProperty('--p', 'calc(' + k * 100 + '% + ' + (7 - 14 * k) + 'px)');
+  };
+  document.querySelectorAll('input[type=range]').forEach(r => {
+    Object.defineProperty(r, 'value', {configurable: true, get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); paint(this); }});
+    r.addEventListener('input', () => paint(r));
+    paint(r);
+  });
+})();
+</script>
+<style>
+/* khối Script là một thẻ gập giống thẻ Màn hình ở trình soạn trực quan */
+#scriptBox{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0 10px 10px;margin-bottom:10px;flex-shrink:0}
+#scriptBox:hover{border-color:var(--border-strong)}
+#scriptBox>.sbar{margin:0 -10px;padding:8px 12px 8px 14px;cursor:pointer;user-select:none}
+#scriptBox>.hint{margin:8px 2px 0;order:2}
+#scriptBox.sc-col{padding-bottom:0}
+#scriptBox #scToggle{border:0;background:transparent;width:20px}
+#scriptBox #scToggle svg{transform:rotate(180deg)}
+#scriptBox.sc-col #scToggle svg{transform:none}
+</style>
+<script>
+/* nút chép toàn bộ script, cạnh nút dán */
+(function () {
+  const bar = document.getElementById('visBar'), ta = document.getElementById('scriptInput');
+  if (!bar || !ta) return;
+  const en = () => document.getElementById('chatLang')?.value === 'en';
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'copyBtnV'; b.className = 'no-i18n';
+  b.innerHTML = '<svg viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></svg>';
+  const label = () => { b.title = en() ? 'Copy script' : 'Chép script'; b.setAttribute('aria-label', b.title); };
+  b.onmouseenter = b.onfocus = label; label();
+  b.onclick = async () => {
+    let ok = true;
+    try { await navigator.clipboard.writeText(ta.value); }
+    catch (e) {
+      /* trình duyệt chặn clipboard (mở file trực tiếp): chép qua ô tạm */
+      const t = document.createElement('textarea');
+      t.value = ta.value; document.body.appendChild(t); t.select();
+      ok = document.execCommand('copy'); t.remove();
+    }
+    showToast(ok ? (en() ? 'Script copied' : 'Đã chép script') : (en() ? 'Could not copy' : 'Không chép được'));
+  };
+  bar.appendChild(b);
+})();
+</script>
+<style>
+/* công tắc "Chỉ khung chat" luôn một dòng; ô chọn giao diện nhường chỗ */
+#innerOnlyPill{flex:none;white-space:nowrap}
+.preview-toolbar .export-group{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:1}
+#presetQuick{flex:0 1 auto;width:170px;min-width:0;text-overflow:ellipsis}
+</style>
+<style>
+/* ô chọn nhanh mở ra đúng lưới thẻ xem trước của tab Giao diện */
+#presetQuick{display:none}
+#presetBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:170px;min-width:0;flex:0 1 auto;height:34px;padding:0 10px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-surface);color:var(--text-main);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+#presetBtn:hover,#presetBtn[aria-expanded="true"]{border-color:var(--border-strong);background:var(--bg-hover)}
+#presetBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#presetBtn::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg)}
+#presetPop{position:fixed;z-index:200;box-sizing:border-box;width:min(390px,calc(100vw - 16px));grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin:0;padding:14px 12px 12px;overflow-y:auto;scrollbar-width:none;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:opacity .16s,transform .16s,display .16s allow-discrete}
+#presetPop[hidden]{display:none;opacity:0;transform:translateY(6px)}
+@starting-style{#presetPop:not([hidden]){opacity:0;transform:translateY(6px)}}
+</style>
+<script>
+(function () {
+  const sel = document.getElementById('presetQuick'), grid = document.getElementById('presetGrid');
+  if (!sel || !grid) return;
+  const btn = document.createElement('button'), pop = document.createElement('div');
+  btn.type = 'button'; btn.id = 'presetBtn'; btn.innerHTML = '<span></span>';
+  btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
+  sel.after(btn);
+  pop.id = 'presetPop'; pop.className = 'preset-grid'; pop.hidden = true;
+  grid.querySelectorAll('.preset-card').forEach(c => pop.appendChild(c.cloneNode(true)));
+  document.body.appendChild(pop);
+  const label = () => { btn.firstChild.textContent = sel.selectedOptions[0]?.textContent || ''; };
+  const proto = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, 'value');
+  Object.defineProperty(sel, 'value', {configurable: true, get() { return proto.get.call(this); }, set(v) { proto.set.call(this, v); label(); }});
+  const show = on => {
+    pop.hidden = !on; btn.setAttribute('aria-expanded', String(on));
+    if (!on) return;
+    const r = btn.getBoundingClientRect(), up = r.top > innerHeight - r.bottom;
+    pop.style.maxHeight = (up ? r.top : innerHeight - r.bottom) - 16 + 'px';
+    pop.style.top = up ? 'auto' : r.bottom + 8 + 'px';
+    pop.style.bottom = up ? innerHeight - r.top + 8 + 'px' : 'auto';
+    pop.style.left = Math.max(8, Math.min(r.right - pop.offsetWidth, innerWidth - pop.offsetWidth - 8)) + 'px';
+  };
+  btn.addEventListener('click', () => show(pop.hidden));
+  document.addEventListener('click', e => { if (!btn.contains(e.target) && (!pop.contains(e.target) || e.target.closest('.preset-card'))) show(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') show(false); });
+  addEventListener('resize', () => show(false));
+  label();
+})();
+</script>
+<style>
+.warn-ic::before,i.warn-ic{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:4px;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.acc>summary::after,.vscr-h::after,#presetBtn::after,#scToggle::after{content:""!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--text-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;transform:none;transition:transform .18s}
+.acc[open]>summary::after,.vscr:not(.col)>.vscr-h::after,#presetBtn[aria-expanded="true"]::after,#scriptBox:not(.sc-col) #scToggle::after{transform:rotate(180deg)}
+details.closing>summary::after{transform:none!important}
+#scToggle svg{display:none}
+</style>
+<style>
+/* thanh xuất phía dưới: nút Xuất gọn theo chữ, không đẩy tràn hai bên */
+.preview-foot{min-width:0;padding-left:10px;padding-right:10px}
+.preview-foot>.lang-tg,.preview-foot>.menu-wrap{flex:none}
+.preview-foot>#btnAllFoot{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap}
+</style>
+<style>
+/* máy tính đã có nút ở cột trái nên bỏ thanh dưới khung xem trước */
+@media (min-width:900px){.preview-foot{display:none!important}}
+</style>
 </body>
 </html>
