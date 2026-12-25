@@ -3453,7 +3453,7 @@
   @keyframes vflash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
   /* Bấm vào xem trước → nhảy tới phần sửa: gợi ý khi rê chuột + nháy vùng đích */
   @media (hover: hover) {
-    #previewArea [data-n], #previewArea .chat-header-title, #previewArea .chat-header-sub, #previewArea .header-group-avatar { cursor: pointer; }
+    #previewArea [data-n], #previewArea [data-x], #previewArea .pinbar, #previewArea .zl-pin, #previewArea .tg-pin, #previewArea .hsr-sel, #previewArea .chat-header-title, #previewArea .chat-header-sub, #previewArea .header-group-avatar { cursor: pointer; }
     #previewArea .chat-header-title:hover, #previewArea .chat-header-sub:hover, #previewArea .header-group-avatar:hover { outline: 3px dashed rgba(88, 166, 255, 0.85); outline-offset: 4px; }
   }
   .jump-flash { animation: jumpflash 1.6s ease-out; }
@@ -3741,6 +3741,10 @@
 .vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
 .vscr:hover{border-color:var(--border-strong)}
 .vscr-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg-surface);border-radius:var(--radius-lg);font-size:12.5px;font-weight:700;color:var(--text-main)}
+.vr.w-na{border-style:dashed!important;border-left-color:var(--border-strong)!important}
+.vr.w-na>:not(.vh):not(.vna){opacity:.5}
+.vna,.vna-bd{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11.5px;font-weight:500}.vna{margin:0 0 6px}
+.vna-bd{padding:2px 8px;border:1px solid var(--border);border-radius:99px}
 .vscr-h small{font-size:11.5px;font-weight:500;color:var(--text-muted)}.vscr-sp{flex:1}
 .vscr-h::after{content:"";flex:none;width:16px;height:16px;margin:0 2px;background:var(--text-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(180deg);transition:transform .15s}
 .vscr.col>.vscr-h::after{transform:none}
@@ -3808,9 +3812,15 @@
   const pre=()=>typeof currentPreset!=='undefined'?currentPreset:'default';
   const SC=lines=>scanScript(lines.join('\n'),pre());
   const NOREP=['typing','unsent','poll'];
+  /* Loại dòng mà giao diện hiện tại không vẽ ra */
+  const WARN='<svg viewBox="0 0 24 24" width="15" height="15" style="flex:none" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M10.27 3a2 2 0 0 1 3.46 0l8.5 15a2 2 0 0 1-1.73 3h-17a2 2 0 0 1-1.73-3zM10.7 8.5v6a1.3 1.3 0 0 0 2.6 0v-6a1.3 1.3 0 0 0-2.6 0zM12 16.3a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"/></svg>';
+  const NOSTATUS=['hi3','gi','hsr','imessage','whatsapp','line','kakao','x'];
+  const unsupported=k=>(k==='mission'&&!MISSION_PRESETS[pre()])||(k==='select'&&pre()!=='hsr')||(k==='status'&&NOSTATUS.includes(pre()));
   const sv=d=>`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
   const IC={smilePlus:sv('<path d="M21 12a9 9 0 1 1-4.2-7.6"/><path d="M8 14.5c1 1.5 2.5 2.3 4 2.3s3-.8 4-2.3"/><path d="M9 9.5h.01M15 9.5h.01"/><path d="M19 2v6M16 5h6"/>'),sticker:sv('<path d="M15 3H6a3 3 0 0 0-3 3v12a3 3 0 0 0 3 3h8l7-7V6a3 3 0 0 0-3-3z"/><path d="M14 21v-4a3 3 0 0 1 3-3h4"/><path d="M8.5 9.5h.01M13.5 9.5h.01"/><path d="M8.5 13c1 1 2.5 1 3.5 0"/>'),up:sv('<path d="M12 19V5M5 12l7-7 7 7"/>'),down:sv('<path d="M12 5v14M19 12l-7 7-7-7"/>'),plus:sv('<path d="M12 5v14M5 12h14"/>'),x:sv('<path d="M6 6l12 12M18 6L6 18"/>'),smile:sv('<circle cx="12" cy="12" r="9"/><path d="M8 14.5c1 1.5 2.5 2.3 4 2.3s3-.8 4-2.3"/><path d="M9 9.5h.01M15 9.5h.01"/>'),reply:sv('<path d="M9 14L4 9l5-5"/><path d="M20 20v-7a4 4 0 0 0-4-4H4"/>'),edit:sv('<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')};
-  const sync=()=>{ta().value=L.join('\n');ta().dispatchEvent(new Event('input',{bubbles:true}));};
+  let built='';
+  const sig=()=>JSON.stringify([ta().value,pre(),names()]);
+  const sync=()=>{ta().value=L.join('\n');built=sig();ta().dispatchEvent(new Event('input',{bubbles:true}));};
   /* s=1: có người gửi | raw=1: 1 ô nhập nguyên văn | G: nhóm trong menu */
   const D={
     text:{i:'💬',n:'Tin nhắn',G:'Tin nhắn',s:1,f:['Nội dung tin nhắn'],raw:1,d:''},
@@ -3906,12 +3916,12 @@
     join:sv('<path d="M3 12h3M10.5 12h3M18 12h3"/><path d="M8 3l4 4 4-4M8 21l4-4 4 4"/>')
   });
   function build(){
-    L=ta().value.split('\n');const nm=names(),sc=SC(L);let h='';
+    L=ta().value.split('\n');built=sig();const nm=names(),sc=SC(L);let h='';
     const groups={};Object.keys(D).forEach(k=>{if(((k==='select'||k==='mission')&&!isHsr()&&!(L.some(l=>parse(l).k===k)&&false))||k==='raw'||k==='brk')return;(groups[D[k].G]=groups[D[k].G]||[]).push(k);});
     const rowHTML=(ln,i,m,si)=>{
       let h='';
       const o=parse(ln),T=D[o.k],mt=sc.meta[i],selfN=mt?mt.n:0,canRp=!!T.s&&!NOREP.includes(o.k);
-      const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
+      const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].concat(Object.keys(D).filter(k=>k===o.k&&D[k].G===g&&!groups[g].includes(k))).map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
       const typeSel=`<select class="vtype" onchange="vis.type(${i},this.value)">${opts}</select>`;
       const who=T.s?`<select class="vwho" onchange="vis.who(${i},this.value)">${nm.map(n=>`<option${n===o.w?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
       const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button>${m===1?`<button class="vb vsplit" title="Tách sang màn mới từ tin này" aria-label="Tách sang màn mới từ tin này" onclick="vis.split(${i})">${IC.split}</button>`:m===2?`<button class="vb vjoin" title="Gắn vào màn trước" aria-label="Gắn vào màn trước" onclick="vis.join(${si})">${IC.join}</button>`:''}<button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
@@ -3923,7 +3933,7 @@
       const ch=(o.k==='text'&&rxOpen===i)?`<div class="vpick">${['❤️','👍','😂','😮','😢','😤','🔥','🎉'].map(e=>`<button class="vb${o.rx===e?' on':''}" onclick="vis.rx(${i},'${e}')">${e}</button>`).join('')}${o.rx?`<button class="vb" onclick="vis.rx(${i},'${o.rx}')">${IC.x}</button>`:''}</div>`:'';
       const rp=canRp?replyUI(o,i,sc,selfN):'';
       const styRow=o.k==='mission'?`<div class="vseg" role="radiogroup" aria-label="Loại nhiệm vụ" style="--i:${(o.sty||3)-1};--c:${(MISSION_PRESETS.hsr.styles[(o.sty||3)-1]||{}).color}"><i></i>${MISSION_PRESETS.hsr.styles.map((x,n)=>`<button type="button" role="radio" aria-checked="${n+1===(o.sty||3)}" title="${x.name}" onclick="vis.sty(${i},${n+1},this)">${['Khai phá','Tiếp diễn','Phụ','Đồng hành'][n]}</button>`).join('')}</div>`:'';
-      h+=`<div class="vr ${T.s?'vs':'vn'}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${styRow}${fl?`<div class="vfs vtx${o.k==='mission'?' vmis':''}">${fl}${fb}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
+      h+=`<div data-l="${i}" class="vr ${T.s?'vs':'vn'}${unsupported(o.k)?' w-na':''}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${unsupported(o.k)?'<div class="vna">'+WARN+'<span>Không hiện ở giao diện này</span></div>':''}${styRow}${fl?`<div class="vfs vtx${o.k==='mission'?' vmis':''}">${fl}${fb}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
       return h;
     };
     const S=segs();
@@ -3934,7 +3944,7 @@
         last=i;if(sc.meta[i])cnt++;
         rows+=rowHTML(L[i],i,first?(si>0?2:0):1,si);first=false;
       }
-      h+=`<section class="vscr${colS.has(si)?' col':''}" data-s="${si}"><div class="vscr-h" onclick="vis.tg(${si})"><span>Màn hình ${si+1}</span><small>${cnt} tin</small><span class="vscr-bd" hidden></span><span class="vscr-sp"></span>${S.length>1?`<button type="button" class="vscr-x" title="Xoá màn hình này" aria-label="Xoá màn hình ${si+1}" onclick="event.stopPropagation();vis.delScr(${si})">${IC.x}</button>`:''}</div><div class="vscr-b">${rows}<div class="vadd"><button onclick="vis.add(${last})">${IC.plus} Thêm dòng mới</button></div></div></section>`+(si<S.length-1?`<div class="vins"><button type="button" onclick="vis.insScr(${si})" title="Thêm màn hình mới vào giữa màn hình ${si+1} và ${si+2}" aria-label="Thêm màn hình sau màn hình ${si+1}">${IC.plus} Thêm màn</button></div>`:'');
+      h+=`<section class="vscr${colS.has(si)?' col':''}" data-s="${si}"><div class="vscr-h" onclick="vis.tg(${si})"><span>Màn hình ${si+1}</span><small>${cnt} tin</small>${(n=>n?`<span class="vna-bd" title="${n} mục không hiện ở giao diện này">${WARN}${n} bị ẩn</span>`:'')(L.slice(g.a,g.b).filter(l=>l.trim()&&unsupported(parse(l).k)).length)}<span class="vscr-bd" hidden></span><span class="vscr-sp"></span>${S.length>1?`<button type="button" class="vscr-x" title="Xoá màn hình này" aria-label="Xoá màn hình ${si+1}" onclick="event.stopPropagation();vis.delScr(${si})">${IC.x}</button>`:''}</div><div class="vscr-b">${rows}<div class="vadd"><button onclick="vis.add(${last})">${IC.plus} Thêm dòng mới</button></div></div></section>`+(si<S.length-1?`<div class="vins"><button type="button" onclick="vis.insScr(${si})" title="Thêm màn hình mới vào giữa màn hình ${si+1} và ${si+2}" aria-label="Thêm màn hình sau màn hình ${si+1}">${IC.plus} Thêm màn</button></div>`:'');
     });
     box().innerHTML=`<div class="vauto" id="vAuto" hidden></div><div class="vtools"><button type="button" title="Tự tách những màn đang không đủ chỗ cho tới khi vừa" onclick="vis.autoAll()">${IC.split} Tự chia các màn tràn</button><button type="button" title="Bỏ hết các dòng === rồi chia lại để mỗi màn chứa nhiều tin nhất có thể" onclick="vis.reflow()">${IC.join} Chia lại toàn bộ</button></div>`+h+`<div class="vadd vaddscr"><button onclick="vis.addScr()">${IC.plus} Thêm màn hình</button></div>`;
     paint();
@@ -4022,6 +4032,12 @@
       +`<button type="button" class="vsug-auto" onclick="vis.dismissAuto('${sig}')">Để sau</button>`;
   }
   window.visPaint=paint;
+  /* Kịch bản / giao diện / tên nhân vật bị đổi từ bên ngoài (nạp mẫu, hoàn tác, đặt lại…) → dựng lại */
+  window.visSync=()=>{
+    if(!box().classList.contains('on')||sig()===built)return;
+    if(!built||JSON.parse(built)[0]!==ta().value){rxOpen=rpOpen=stOpen=-1;colS.clear();}
+    const y=box().scrollTop;build();box().scrollTop=y;
+  };
   /* Tiêu đề màn hình đang dính mép trên: vuông góc để không lộ nội dung phía sau (class riêng 'vscr-stuck') */
   function vStuck(){const t=box().getBoundingClientRect().top;box().querySelectorAll('.vscr').forEach(sc=>sc.classList.toggle('vscr-stuck',!sc.classList.contains('col')&&sc.getBoundingClientRect().top<t-0.5));}
   box().addEventListener('scroll',vStuck,{passive:true});
@@ -4037,7 +4053,7 @@
       let f=-1;for(let k=sg.a;k<sg.b;k++){if(A[k].trim()){f=k;break;}}
       if(p.i<=f)break;
       L=A;const old=L.slice();L.splice(p.i,0,'===');L=rewire(old,L,k=>k>=p.i?k+1:k);
-      ta().value=L.join('\n');made++;
+      ta().value=L.join('\n');built=sig();made++;
     }
     return made;
   }
@@ -6189,7 +6205,7 @@
     del(i){const old=L.slice();L.splice(i,1);L=rewire(old,L,k=>k===i?-1:(k>i?k-1:k));sync();build();},
     mv(i,d){const j=i+d;if(j<0||j>=L.length)return;const old=L.slice();[L[i],L[j]]=[L[j],L[i]];L=rewire(old,L,k=>k===i?j:(k===j?i:k));sync();build();},
     tg(si){if(colS.has(si))colS.delete(si);else colS.add(si);build();},
-    addScr(){while(L.length&&!L[L.length-1].trim())L.pop();L.push('','===','','['+lastWho(L.length-1)+']: ');sync();build();box().scrollTop=box().scrollHeight;},
+    addScr(){L=ta().value.split('\n');while(L.length&&!L[L.length-1].trim())L.pop();L.push('','===','','['+lastWho(L.length-1)+']: ');sync();build();box().scrollTop=box().scrollHeight;},
     insScr(si){L=ta().value.split('\n');const S=segs();if(si>=S.length-1){window.vis.addScr();return;}
       const g=S[si],at=g.brk+1,ins=['','['+lastWho(g.brk)+']: ','','==='],old=L.slice();
       L.splice(at,0,...ins);L=rewire(old,L,k=>k>=at?k+ins.length:k);
@@ -10092,6 +10108,8 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
   });
 
   let html = '';
+  let xk = 0;
+  const tagX = h => String(h).replace(/^(\s*<\w+)/, `$1 data-x="${xk++}"`);
   const history = [];
   let lastMsgU = null;
 
@@ -10126,19 +10144,20 @@ function buildScreen(txt, bg, ic, styleMode, preset, clock) {
     } else if (it.t === 'poll') {
       if (it.u) lastMsgU = it.u;
       const pu = it.u || lastMsgU || users.find(x => x.side === 'left') || users[0];
-      html += preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo' || preset === 'whatsapp') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+      const ph = preset === 'telegram' ? tgPollHTML(it.p, clock) : (preset === 'messenger' || preset === 'zalo' || preset === 'whatsapp') ? appPollHTML(it.p, preset, bg) : (preset === 'discord' && pu) ? dcPollHTML(it.p, pu, clock) : preset === 'hsr' ? pollHTML(it.p, (users.find(x => x.side === 'left') || {}).color || '#efefef', (users.find(x => x.side === 'right') || users[0] || {}).color || ic) : pollHTML(it.p, bg, ic);
+      html += tagX(ph);
       html += itemStatusHTML(it, preset);
     }
-    else if (it.t === 'mission') html += missionRender(preset, it.p, true, it.kind);
-    else if (it.t === 'div') html += `<div class="divider"><span>${esc(it.x)}</span></div>`;
-    else if (it.t === 'sys') html += preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? ' dc-new' : ''}">${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? esc(it.x.toUpperCase()) : esc(it.x)}</div>`;
-    else if (preset === 'discord' && /^(Khảo sát|The poll) .+(đã đóng|has closed)/i.test(it.x)) html += dcPollEndHTML(it.x, clock);
+    else if (it.t === 'mission') html += tagX(missionRender(preset, it.p, true, it.kind));
+    else if (it.t === 'div') html += tagX(`<div class="divider"><span>${esc(it.x)}</span></div>`);
+    else if (it.t === 'sys') html += tagX(preset === 'gi' ? `<div class="gi-sys">${esc(it.x)}</div>` : `<div class="system-date-notice${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? ' dc-new' : ''}">${preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x) ? esc(it.x.toUpperCase()) : esc(it.x)}</div>`);
+    else if (preset === 'discord' && /^(Khảo sát|The poll) .+(đã đóng|has closed)/i.test(it.x)) html += tagX(dcPollEndHTML(it.x, clock));
     else {
       clock.set(it.x);
-      html += preset === 'gi'
+      html += tagX(preset === 'gi'
         ? (/\d{1,2}:\d{2}|^(Hôm nay|Hôm qua)/i.test(it.x) ? `<div class="gi-time">-${esc(it.x)}-</div>` : `<div class="gi-sys">${esc(it.x)}</div>`)
         : (preset === 'discord' && /tin nhắn mới|new messages/i.test(it.x)) ? `<div class="system-date-notice dc-new">${esc(it.x.toUpperCase())}</div>`
-        : `<div class="system-date-notice">${preset === 'hi3' ? colorTags(esc(it.x)) : esc(it.x)}</div>`;
+        : `<div class="system-date-notice">${preset === 'hi3' ? colorTags(esc(it.x)) : esc(it.x)}</div>`);
     }
   }
   return html;
@@ -10736,7 +10755,7 @@ function renderChat() {
         </div>
       </div>`;
     area.appendChild(w);
-    if (i < renderedCount - 1 && typeof phoneInsBtn === 'function') area.appendChild(phoneInsBtn(i));
+    if (typeof phoneInsBtn === 'function') area.appendChild(phoneInsBtn(i, i === renderedCount - 1));
   }
   if (typeof chatLangApply === 'function') chatLangApply();
 
@@ -10746,6 +10765,7 @@ function renderChat() {
   hsrFitSelect();
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { giFitShapes(); hsrFitSelect(); scheduleCheck(100); });
   scheduleCheck();
+  if (typeof window.visSync === 'function') window.visSync();
 
   if (!isBooting) {
     if (typeof histSchedule === 'function') histSchedule();
@@ -10828,37 +10848,72 @@ function jumpToUser(u) {
 }
 function jumpToMessage(n) {
   const m = _scan && _scan.msgs[n - 1];
-  if (!m) return;
+  if (m) jumpToLine(m.line);
+}
+/* Dòng kịch bản của phần tử không có người gửi: màn thứ si, lọc theo test */
+function screenLines(si) {
+  const out = [];
+  let k = 0;
+  $('scriptInput').value.split('\n').forEach((l, i) => {
+    if (/^\s*===\s*$/.test(l)) k++;
+    else if (k === si) out.push({i, l: l.trim()});
+  });
+  return out;
+}
+function jumpToDirective(si, name) {
+  const x = screenLines(si).find(o => new RegExp('^\\[' + name + ':', 'i').test(o.l));
+  if (x) jumpToLine(x.i);
+  return !!x;
+}
+function jumpToItem(si, k) {
+  const used = {};
+  const list = screenLines(si).filter(o => {
+    const d = o.l.match(/^\[(pin|status|select):.*\]$/i);
+    if (d && !used[d[1].toLowerCase()]) return !(used[d[1].toLowerCase()] = true);
+    if (!readHi3Directives(o.l).trim()) return false;
+    const it = parseScriptLine(o.l, null, currentPreset || 'default', null);
+    return it && ['poll', 'mission', 'div', 'sys', 'notice'].includes(it.t);
+  });
+  if (list[k]) jumpToLine(list[k].i);
+}
+function jumpToLine(line) {
   jumpGoEdit('script');
   const sb = $('scriptBox');
   if (sb && sb.classList.contains('sc-col') && typeof window.toggleScript === 'function') window.toggleScript();
   setTimeout(() => {
-    let vr = document.querySelector('#visEd.on .vr[data-n="' + n + '"]');
+    let vr = document.querySelector('#visEd.on .vr[data-l="' + line + '"]');
     if (vr) {
       const sec = vr.closest('.vscr');
       if (sec && sec.classList.contains('col') && window.vis && typeof window.vis.tg === 'function') {
         window.vis.tg(+sec.dataset.s); /* màn đang thu gọn → mở ra */
-        vr = document.querySelector('#visEd.on .vr[data-n="' + n + '"]') || vr;
+        vr = document.querySelector('#visEd.on .vr[data-l="' + line + '"]') || vr;
       } vr.scrollIntoView({block: 'center', behavior: 'smooth'}); vr.classList.remove('vflash'); void vr.offsetWidth; vr.classList.add('vflash'); return; }
     const ta = $('scriptInput'); if (!ta) return;
     const lines = ta.value.split('\n');
-    let start = 0; for (let i = 0; i < m.line; i++) start += lines[i].length + 1;
+    let start = 0; for (let i = 0; i < line; i++) start += lines[i].length + 1;
     const lh = parseFloat(getComputedStyle(ta).lineHeight) || 21;
     /* Đặt con trỏ cuối dòng (không bôi chọn, để lỡ gõ phím không ghi đè mất dòng). Điện thoại thì không focus để khỏi bật bàn phím */
     if (window.innerWidth > 900) { try { ta.focus({preventScroll: true}); } catch (e) {} }
-    const endPos = start + (lines[m.line] || '').length;
+    const endPos = start + (lines[line] || '').length;
     ta.setSelectionRange(endPos, endPos);
-    ta.scrollTop = Math.max(0, m.line * lh - ta.clientHeight / 3);
-    if ($('lineNums')) { $('lineNums').scrollTop = ta.scrollTop; jumpFlash($('lineNums').children[m.line]); }
+    ta.scrollTop = Math.max(0, line * lh - ta.clientHeight / 3);
+    if ($('lineNums')) { $('lineNums').scrollTop = ta.scrollTop; jumpFlash($('lineNums').children[line]); }
     const wrap = ta.closest('.script-wrap'); if (wrap) wrap.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   }, 30);
 }
 document.addEventListener('click', e => {
   const t = e.target;
   if (!t || !t.closest || !t.closest('#previewArea')) return;
-  if (t.closest('button, a, input, textarea, select, .screen-label, .chk-split, .chk-badge')) return;
+  const wrap = t.closest('.phone-wrapper');
+  const si = wrap ? [...document.querySelectorAll('#previewArea > .phone-wrapper')].indexOf(wrap) : -1;
   const sel = window.getSelection && window.getSelection();
   if (sel && !sel.isCollapsed) return;
+  if (si >= 0 && t.closest('.hsr-sel') && jumpToDirective(si, 'select')) return;
+  if (t.closest('button, a, input, textarea, select, .screen-label, .chk-split, .chk-badge')) return;
+  if (si >= 0 && t.closest('.pinbar, .zl-pin, .tg-pin, [class*="pin-note"]') && jumpToDirective(si, 'pin')) return;
+  if (si >= 0 && t.closest('.chat-header-sub') && jumpToDirective(si, 'status')) return;
+  const x = t.closest('[data-x]');
+  if (x && si >= 0) return jumpToItem(si, +x.dataset.x);
   if (t.closest('.header-group-avatar')) return jumpToField('groupAvatarUrl');
   if (t.closest('.chat-header-title')) return jumpToField('chatTitle');
   if (t.closest('.chat-header-sub')) return jumpToField('subtitle');
@@ -11954,10 +12009,10 @@ document.addEventListener('click', e => {
   }
 
   /* ---------- 3. Nút "+" giữa các khung xem trước ---------- */
-  window.phoneInsBtn = function (i) {
+  window.phoneInsBtn = function (i, last) {
     const d = document.createElement('div');
     d.className = 'phone-ins';
-    d.innerHTML = '<button type="button" title="Thêm màn hình mới giữa màn ' + (i + 1) + ' và màn ' + (i + 2) + '" aria-label="Thêm màn hình sau màn ' + (i + 1) + '" onclick="insertScreenAfter(' + i + ')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>';
+    d.innerHTML = '<button type="button" title="' + (last ? 'Thêm màn hình' : 'Thêm màn hình mới giữa màn ' + (i + 1) + ' và màn ' + (i + 2)) + '" aria-label="Thêm màn hình sau màn ' + (i + 1) + '" onclick="insertScreenAfter(' + i + ')"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>';
     return d;
   };
   window.insertScreenAfter = function (i) {
@@ -12003,7 +12058,7 @@ document.addEventListener('click', e => {
       return;
     }
     const cols = Math.max(1, Math.min(PER, ws.length));
-    area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ') + (ws.length > PER ? ' ' + INS + 'px' : '');
+    area.style.gridTemplateColumns = Array(cols).fill('max-content').join(' ' + INS + 'px ') + ' ' + INS + 'px';
     const col = i => { const k = i % PER; return k * 2 + 1; };
     ws.forEach((w, i) => { w.style.gridRow = Math.floor(i / PER) + 1; w.style.gridColumn = col(i); });
     ins.forEach((d, i) => {
