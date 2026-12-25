@@ -2674,7 +2674,7 @@
   .phone-mockup.preset-gi .bubble.media .imgs, .phone-mockup.preset-gi .bubble.media .vid { border-radius: 28px; overflow: hidden; }
   .phone-mockup.preset-gi .bubble.media .cap { background: transparent; padding: 14px 20px 6px; font-weight: 700; }
   .phone-mockup.preset-gi .bubble.media.gi-shaped { background: transparent !important; border-radius: 0 !important; }
-  /* Star Rail: khung trắng/xám lệch bóng giống bong bóng, góc nhọn phía avatar */
+  /* HSR: khung trắng/xám lệch bóng giống bong bóng, góc nhọn phía avatar */
   .phone-mockup.preset-hsr .bubble.media { background: var(--bc) !important; padding: 12px !important; }
   .phone-mockup.preset-hsr .msg-group.left .bubble.media { border-radius: 0 34px 34px 34px !important; box-shadow: -2px 3px 0 #9ea0a1; }
   .phone-mockup.preset-hsr .msg-group.right .bubble.media { border-radius: 34px 0 34px 34px !important; box-shadow: 2px 3px 0 #9ea0a1; }
@@ -3193,7 +3193,10 @@
   .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row.first .avatar-container,
   .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row.only .avatar-container { visibility: visible; }
   .phone-mockup:is(.preset-line, .preset-kakao) .msg-group { max-width: 84%; }
-  .phone-mockup:is(.preset-line, .preset-kakao) .side-tm { align-self: flex-end; flex: none; margin: 0 -20px 4px; font-size: 24px; line-height: 1.2; white-space: nowrap; color: rgba(0, 0, 0, 0.5); }
+  .phone-mockup:is(.preset-line, .preset-kakao) .bubble-box { position: relative; }
+  .phone-mockup:is(.preset-line, .preset-kakao) .side-tm { position: absolute; bottom: 2px; font-size: 24px; line-height: 1.2; white-space: nowrap; pointer-events: none; color: rgba(0, 0, 0, 0.5); }
+  .phone-mockup:is(.preset-line, .preset-kakao) .msg-group.left .side-tm { left: calc(100% + 14px); }
+  .phone-mockup:is(.preset-line, .preset-kakao) .msg-group.right .side-tm { right: calc(100% + 14px); text-align: right; }
   .phone-mockup:is(.preset-line, .preset-kakao):not(.light) .side-tm { color: rgba(255, 255, 255, 0.5); }
   .wa-inside-name { display: block; font-size: 29px; font-weight: 600; line-height: 1.25; margin-bottom: 6px; }
   .wa-sp { display: inline-flex; align-items: center; gap: 6px; visibility: hidden; margin-left: 28px; font-size: 25px; line-height: 1; white-space: nowrap; vertical-align: bottom; }
@@ -3250,6 +3253,7 @@
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.left,
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.right { max-width: 100%; }
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble-wrapper { max-width: calc(1080px * 0.8); }
+  .phone-mockup:is(.preset-line, .preset-kakao) .bubble-wrapper { max-width: calc(1080px * 0.7); }
   .phone-mockup:is(.preset-whatsapp, .preset-line, .preset-kakao) .msg-row { gap: 22px; }
 
   /* Tin thu hồi của 6 app beta: mờ hơn; chữ đen/trắng tự theo màu bong bóng (inline) */
@@ -3770,6 +3774,17 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
 </div>
 
 
+<div class="modal-backdrop" id="emoModal">
+  <div class="guide-modal emo-modal" role="dialog" aria-modal="true" aria-label="Emoji và sticker">
+    <div class="gm-head"><h3 id="emoTitle">Chọn cảm xúc</h3><button type="button" class="gm-close emo-x" aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="emo-search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="emoQ" placeholder="Tìm: cười, tim, lửa…" autocomplete="off" enterkeyhint="search"><button type="button" class="emo-up" id="emoUp">＋ Tải lên</button><input type="file" id="emoFile" accept="image/*" multiple hidden></div>
+    <div class="emo-cur" id="emoCur"></div>
+    <div class="emo-pend" id="emoPend" style="display:none"></div>
+    <div class="emo-tabs" id="emoTabs"></div>
+    <div class="emo-body" id="emoBody"></div>
+  </div>
+</div>
+
 <div class="control-panel">
   <div class="panel-head">
     <div class="head-top">
@@ -3857,17 +3872,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
 
       <div id="visBar"><button type="button" id="vbV" class="on" onclick="visMode(1)">Trực quan</button><button type="button" id="vbS" onclick="visMode(0)">Script</button></div>
 <div id="visEd" class="on"></div>
-<div class="modal-backdrop" id="emoModal">
-  <div class="guide-modal emo-modal" role="dialog" aria-modal="true" aria-label="Emoji và sticker">
-    <div class="gm-head"><h3 id="emoTitle">Chọn cảm xúc</h3><button type="button" class="gm-close emo-x" aria-label="Đóng"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
-    <div class="emo-search"><svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="search" id="emoQ" placeholder="Tìm: cười, tim, lửa…" autocomplete="off" enterkeyhint="search"><button type="button" class="emo-up" id="emoUp">＋ Tải lên</button><input type="file" id="emoFile" accept="image/*" multiple hidden></div>
-    <div class="emo-cur" id="emoCur"></div>
-    <div class="emo-pend" id="emoPend" style="display:none"></div>
-    <div class="emo-tabs" id="emoTabs"></div>
-    <div class="emo-body" id="emoBody"></div>
-  </div>
-</div>
-<script>
+<script type="text/fcs">
 (function(){
   const $=id=>document.getElementById(id), ta=()=>$('scriptInput'), box=()=>$('visEd');
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
@@ -3911,7 +3916,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
     pin:{i:'📌',n:'Ghim',G:'Không có người gửi',f:['Nội dung ghim'],raw:1,d:'Nội dung ghim'},
     status:{i:'🟢',n:'Trạng thái',G:'Không có người gửi',f:['online / offline 4m / idle / typing'],raw:1,d:'online'},
     mission:{i:'🏷',n:'Thẻ nhiệm vụ',G:'Không có người gửi',f:['Nhãn','Tên nhiệm vụ','Màu #hex'],d:'Đã nhận nhiệm vụ|Tên nhiệm vụ'},
-    select:{i:'🔘',n:'Chọn đáp án (Star Rail)',G:'Không có người gửi',f:['Đáp án 1','Đáp án 2','Đáp án 3','Đáp án 4','Đáp án 5'],d:'Đáp án 1|Đáp án 2'},
+    select:{i:'🔘',n:'Chọn đáp án (HSR)',G:'Không có người gửi',f:['Đáp án 1','Đáp án 2','Đáp án 3','Đáp án 4','Đáp án 5'],d:'Đáp án 1|Đáp án 2'},
     gap:{i:'✂',n:'Ngắt cụm tin',G:'Không có người gửi',f:[],d:''},
     raw:{i:'📝',n:'Dòng script khác',G:'Khác',f:['Script'],raw:1,d:''}
   };
@@ -3989,7 +3994,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
       const opts=Object.keys(groups).map(g=>`<optgroup label="${g}">${groups[g].concat(Object.keys(D).filter(k=>k===o.k&&D[k].G===g&&!groups[g].includes(k))).map(k=>`<option value="${k}"${k===o.k?' selected':''}>${D[k].n}</option>`).join('')}</optgroup>`).join('')+(o.k==='raw'?`<optgroup label="Khác"><option value="raw" selected>Dòng script chưa nhận dạng</option></optgroup>`:'');
       const typeSel=`<select class="vtype" onchange="vis.type(${i},this.value)">${opts}</select>`;
       const who=T.s?`<select class="vwho" onchange="vis.who(${i},this.value)">${nm.map(n=>`<option${n===o.w?' selected':''}>${esc(n)}</option>`).join('')}</select>`:'';
-      const ctl=`<span class="vctl"><button class="vb" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" onclick="vis.mv(${i},1)">${IC.down}</button>${m===1?`<button class="vb vsplit" title="Tách sang màn mới từ tin này" aria-label="Tách sang màn mới từ tin này" onclick="vis.split(${i})">${IC.split}</button>`:m===2?`<button class="vb vjoin" title="Gắn vào màn trước" aria-label="Gắn vào màn trước" onclick="vis.join(${si})">${IC.join}</button>`:''}<button class="vb" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" onclick="vis.del(${i})">${IC.x}</button></span>`;
+      const ctl=`<span class="vctl"><button class="vb" title="Chuyển lên" aria-label="Chuyển lên" onclick="vis.mv(${i},-1)">${IC.up}</button><button class="vb" title="Chuyển xuống" aria-label="Chuyển xuống" onclick="vis.mv(${i},1)">${IC.down}</button>${m===1?`<button class="vb vsplit" title="Tách sang màn mới từ tin này" aria-label="Tách sang màn mới từ tin này" onclick="vis.split(${i})">${IC.split}</button>`:m===2?`<button class="vb vjoin" title="Gắn vào màn trước" aria-label="Gắn vào màn trước" onclick="vis.join(${si})">${IC.join}</button>`:''}<button class="vb" title="Thêm tin bên dưới" aria-label="Thêm tin bên dưới" onclick="vis.add(${i})">${IC.plus}</button><button class="vb" title="Xoá dòng này" aria-label="Xoá dòng này" onclick="vis.del(${i})">${IC.x}</button></span>`;
       const stK=T.s?statusKinds(o.k,pre()):[],stOn=stK.length>0;
       const stRow=stOn?(stOpen===i?`<div class="vpick">${stK.map(k=>`<button class="vb${o.st===k?' on':''}" style="padding:0 10px;gap:6px" onclick="vis.st(${i},'${k}')">${IC['st_'+k]}<span>${k}</span></button>`).join('')}</div>`:'')+(o.st==='seen'&&stK.includes('seen')?`<div class="vfs vact"><input class="vsn" type="text" value="${esc((o.sn||[]).join(', '))}" placeholder="Đã xem: tên, tên hoặc số (trống = 1 người)" oninput="vis.sn(${i},this)"></div>`:''):'';
       const fl=(o.k==='mission'?T.f.slice(0,2):T.f).map((p,k)=>`<input class="vf" type="text" data-li="${i}" value="${esc(o.v[k])}" placeholder="${esc(p)}" oninput="vis.fld(${i},this)">`).join('');
@@ -6329,7 +6334,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
     const hd=[...document.querySelectorAll('details.acc')].find(d=>/Header/.test((d.querySelector('summary')||{}).textContent||'')),bar=$('visBar');
     if(hd&&bar){
       const hint=document.createElement('div');hint.className='hint';
-      hint.textContent='Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.';
+      hint.textContent='HSR: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.';
       hd.querySelector('.acc-body').appendChild(hint);
       hd.querySelector('summary').textContent='Header & thanh nhập';hd.open=false;hd.id='accHeaderBar';
       bar.parentNode.insertBefore(hd,bar);
@@ -6368,38 +6373,39 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
 [Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]
 [Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]
 
+
+
 ===
 
 [09:30]
-
 [Tôi]: 😂😂
 [Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết
 [Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]
 
+
+
 ===
 
 [11:20]
-
 [Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]
 [Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
 
-===
 
 [12:10]
 
 [Tôi]: [audio: 00:45]
+===
 [Nam]: [file: Ke_Hoach.pdf | 3.4 MB]
 [Linh]: [sticker: 🦊]
 
-===
 
 [13:05]
 
 [Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]
 [Linh]: [contact: Chị Mai | 0912 345 678]
+===
 [Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]
 
-===
 
 [15:40]
 
@@ -6407,16 +6413,15 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
 [Nam]: [missed: call]
 [Nam]: [videocall: 12:45]
 
-===
 
 [17:00]
 
 [status: offline 4m]
 [divider: Tin nhắn mới]
+===
 [Linh]: Cuối tuần này mình đi đâu nhỉ?
 [poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
 
-===
 
 [17:20]
 
@@ -6557,7 +6562,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
               <span class="pv-b"><i class="l"></i><i class="r"></i><i class="s"></i><i class="r"></i></span>
               <span class="pv-f"></span>
             </span>
-            <span>Star Rail</span>
+            <span>HSR</span>
           </button>
           <button type="button" class="preset-card" data-preset="messenger" onclick="applyPreset('messenger')">
             <span class="pv" style="--pv-bg:#ffffff;--pv-h:#ffffff;--pv-hi:#0084ff;--pv-l:#f0f0f0;--pv-r:#0084ff;--pv-f:#f0f2f5">
@@ -6986,7 +6991,7 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
       </div>
       <div class="gp-row" id="gpSelect" hidden onclick="pickSyntax('\n[select: Đáp án 1 | Đáp án 2 | Đáp án 3]\n')">
         <div class="gp-codes"><code>[select: A | B | C]</code></div>
-        <span>Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ Star Rail). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn</span>
+        <span>Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ HSR). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn</span>
       </div>
       <div class="gp-row" onclick="pickSyntax('[typing]')">
         <div class="gp-codes"><code>[typing]</code> <code>[unsent]</code></div>
@@ -7037,76 +7042,14 @@ input[type=color] { min-width: 34px; min-height: 30px; cursor: pointer; }
   </div>
 </div>
 
-<script>
+<script type="text/fcs">
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const SAVED = /*S*/null/*E*/;
+const PROJECT_ID = (SAVED && SAVED.pid) || '';
 const FIELDS = ['chatPreset','bubbleStyle','headerBgColor','iconColor','bgType','chatBgColor','chatBgOpacity','bgUrl','chatTitle','subtitle','presence','presenceMin','showGroupAvatar','groupAvatarUrl','theme','hideNames','showRightAvatar','innerOnly','showOnline','draftText','fontSize','fontFamily','autoTime','autoTimeStart','autoTimeGap','showTimes','chatLang','scriptInput'];
 
-const DEFAULT_SCRIPT = `[Hôm nay 09:00]
-
-[pin: Họp nhóm 14:00 · phòng 3B]
-[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️
-[Nam]: Nhớ đọc \`Ke_Hoach.pdf\` và **xác nhận tham gia** trước 12h nhé!
-[Tôi]: [reply: 1] Ok anh [seen: Nam]
-[Linh]: @Nam em đến muộn 15 phút được không? [react: 👍]
-
-===
-
-[09:30]
-
-[Tôi]: 😂😂
-[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết
-[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]
-
-===
-
-[11:20]
-
-[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]
-[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
-
-===
-
-[12:10]
-
-[Tôi]: [audio: 00:45]
-[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]
-[Linh]: [sticker: 🦊]
-
-===
-
-[13:05]
-
-[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]
-[Linh]: [contact: Chị Mai | 0912 345 678]
-[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]
-
-===
-
-[15:40]
-
-[Linh]: [gif: Cảm ơn nhé!]
-[Nam]: [missed: call]
-[Nam]: [videocall: 12:45]
-
-===
-
-[17:00]
-
-[status: offline 4m]
-[divider: Tin nhắn mới]
-[Linh]: Cuối tuần này mình đi ăn gì nhỉ?
-[poll: Cuối tuần này mình đi ăn gì nhỉ? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]
-
-===
-
-[17:20]
-
-[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]
-[Nam]: [unsent]
-[Tôi]: Chốt lịch nhé mọi người! [failed]
-[Linh]: [typing]`;
+const DEFAULT_SCRIPT = "[Hôm nay 09:00]\n\n[pin: Họp nhóm 14:00 · phòng 3B]\n[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️\n[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận** trước 12h\n[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]\n[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]\n\n\n\n===\n\n[09:30]\n[Tôi]: 😂😂\n[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết\n[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]\n\n\n\n===\n\n[11:20]\n[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]\n[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n\n[12:10]\n\n[Tôi]: [audio: 00:45]\n===\n[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]\n[Linh]: [sticker: 🦊]\n\n\n[13:05]\n\n[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]\n[Linh]: [contact: Chị Mai | 0912 345 678]\n===\n[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]\n\n\n[15:40]\n\n[Linh]: [gif: Cảm ơn nhé!]\n[Nam]: [missed: call]\n[Nam]: [videocall: 12:45]\n\n\n[17:00]\n\n[status: offline 4m]\n[divider: Tin nhắn mới]\n===\n[Linh]: Cuối tuần này mình đi đâu nhỉ?\n[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]\n\n\n[17:20]\n\n[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]\n[Nam]: [unsent]\n[Tôi]: Chốt lịch rồi nhé mọi người! [failed]\n[Linh]: [typing]";
 
 const DEFAULT_USERS = [
   {id:'u1', name:'Tôi', avatar:'https://i.pravatar.cc/150?img=12', side:'right', color:'#ffffff'},
@@ -7159,7 +7102,7 @@ function formatSaveTime(ts) {
 async function saveDraftNow() {
   if (isBooting) return;
   const now = Date.now();
-  const payload = { ...getState(), updatedAt: now };
+  const payload = { ...getState(), updatedAt: now, pid: PROJECT_ID };
   let savedOk = false;
 
   try {
@@ -7687,6 +7630,12 @@ async function executeReset() {
   if ($('autoTimeStart')) $('autoTimeStart').value = '09:41';
   if ($('autoTimeGap')) $('autoTimeGap').value = 'rand';
   if ($('fsVal')) $('fsVal').textContent = '42';
+  if ($('showTimes')) $('showTimes').checked = true;
+  if ($('chatBgOpacity')) $('chatBgOpacity').value = '60';
+  if ($('exportMode')) $('exportMode').value = 'zip';
+  if ($('exportRange')) $('exportRange').value = '';
+  syncExportOpts('exportMode');
+  syncExportOpts('exportRange');
   if ($('chatLang')) $('chatLang').value = 'vi';
   if ($('scriptInput')) $('scriptInput').value = DEFAULT_SCRIPT;
 
@@ -7742,20 +7691,14 @@ function applyState(s) {
 }
 
 function exportProjectHTML() {
-  const json = JSON.stringify(getState()).replace(/</g, '\\u003c');
-  const gModal = $('guideModal'), cModal = $('confirmModal');
-  const gOpen = gModal.classList.contains('open'), cOpen = cModal.classList.contains('open');
-  gModal.classList.remove('open');
-  cModal.classList.remove('open');
   flushRender();
-  const heavy = ['previewArea', 'usersList', 'imgLib'].map(k => $(k)).filter(Boolean);
-  const heavyHTML = heavy.map(e => e.innerHTML);
-  heavy.forEach(e => { e.innerHTML = ''; });
-  let html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
-  heavy.forEach((e, k) => { e.innerHTML = heavyHTML[k]; });
-  if (gOpen) gModal.classList.add('open');
-  if (cOpen) cModal.classList.add('open');
-  html = html.replace(new RegExp('/\\*S\\*/.*?/\\*E\\*/'), () => '/*S*/' + json + '/*E*/');
+  const data = {...getState(), pid: Date.now().toString(36) + Math.random().toString(36).slice(2, 8)};
+  /* thoát ký tự để dữ liệu người dùng không đóng sớm thẻ script hay dấu đánh dấu */
+  const json = JSON.stringify(data).replace(/</g, '\\u003c').replace(/\*\//g, '*\\/').replace(/\u2028/g, '\\u2028').replace(/\u2029/g, '\\u2029');
+  /* PRISTINE_HTML được chụp trước khi app chạy, nên file lưu không dính giao diện do code chèn thêm */
+  const html = window.PRISTINE_HTML
+    .replace(/\s*<\/body>\s*<\/html>\s*$/, '\n</body></html>')
+    .replace(/(const SAVED = )\/\*S\*\/.*?\/\*E\*\//, (m, head) => head + '/*S*/' + json + '/*E*/');
   download(new Blob([html], {type: 'text/html'}), 'chat-mockup-project.html');
   showToast('Đã lưu file project HTML');
 }
@@ -7863,7 +7806,8 @@ function imgfPick(b) { b.closest('.imgf').querySelector('input[type=file]').clic
 async function imgfLoad(f) {
   const w = f.closest('.imgf'), inp = w.querySelector('input[type=text]'), file = f.files[0];
   if (!file) return;
-  inp.value = await toDataURL(file, +w.dataset.max || 900);
+  try { inp.value = await toDataURL(file, +w.dataset.max || 900); }
+  catch (e) { f.value = ''; showToast('Không đọc được ảnh: ' + file.name); return; }
   f.value = '';
   imgfSync(inp);
   renderChat();
@@ -7889,7 +7833,7 @@ function renderCharQuickBar() {
   const bar = $('charQuickBar');
   if (!bar) return;
   bar.innerHTML = users.map(u => `
-    <button type="button" class="pill char-pill" onclick="insertAtCursor('\\n[${esc(u.name).replace(/'/g, "\\'")}]: ')">
+    <button type="button" class="pill char-pill" onclick="insertAtCursor('\\n[${jsArg(u.name)}]: ')">
       <span class="pill-dot" style="background:${u.accent || u.color};border:1px solid rgba(255,255,255,0.25)"></span>+ ${esc(u.name)}
     </button>
   `).join('');
@@ -7911,7 +7855,7 @@ function renderUsersList() {
         <div title="Bấm để tải avatar" onclick="this.closest('.user-item').querySelector('input[type=file]').click()">
           ${u.avatar ? `<img class="u-av" src="${esc(u.avatar)}"${avAttrs(u)} data-nm="${esc((u.name || '?')[0])}" data-cl="${esc(u.accent || u.color || '#5865f2')}" ${u.avBg ? `style="background:${esc(u.avBg)}"` : ''}>` : `<div class="u-av" style="background:${u.accent || u.color};color:${contrast(u.accent || u.color)}">${esc((u.name || '?')[0])}</div>`}
         </div>
-        <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)">
+        <input type="text" value="${esc(u.name)}" placeholder="Tên" oninput="updateUser(${i},'name',this.value)" onfocus="this.dataset.old=this.value" onchange="renameInScript(${i},this)">
         <select onchange="updateUser(${i},'side',this.value)">
           <option value="right" ${u.side === 'right' ? 'selected' : ''}>Phải (Tôi)</option>
           <option value="left" ${u.side === 'left' ? 'selected' : ''}>Trái</option>
@@ -7936,7 +7880,7 @@ function renderUsersList() {
       </div>
       ${supports(currentPreset, 'badge') ? `<div class="user-row"><input type="text" value="${esc(u.badge || '')}" maxlength="12" placeholder="${currentPreset === 'discord' ? 'Server Tag (tối đa 4 ký tự), APP hoặc BOT' : 'Member tag (vd: Admin)'}" oninput="updateUser(${i},'badge',this.value)"></div>` : ''}
       <div class="user-row u-act">
-        <span class="u-grp"><button type="button" class="mini" title="Thêm thoại" aria-label="Thêm thoại" onclick="insertAtCursor('\\n[${esc(u.name).replace(/'/g, "\\'")}]: ')"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg></button>
+        <span class="u-grp"><button type="button" class="mini" title="Thêm thoại" aria-label="Thêm thoại" onclick="insertAtCursor('\\n[${jsArg(u.name)}]: ')"><svg class="ico" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><line x1="12" y1="7" x2="12" y2="13"/><line x1="9" y1="10" x2="15" y2="10"/></svg></button>
         <label class="mini avbg" title="Màu nền phía sau avatar (dùng cho ảnh nền trong suốt)"><input type="color" value="${u.avBg || '#ffffff'}" aria-label="Màu nền avatar" oninput="this.nextElementSibling.style.setProperty('--sw',this.value);this.nextElementSibling.classList.remove('unset');updateUser(${i},'avBg',this.value)" onchange="updateUser(${i},'avBg',this.value,true)"><svg class="ico" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2a10 10 0 0 0 0 20c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.9-.5-1.4 0-1.1.9-2 2-2h2.4a4 4 0 0 0 4-4C21 6 17 2 12 2z"/></svg><span class="avbg-sw${u.avBg ? '' : ' unset'}" style="--sw:${esc(u.avBg || '#fff')}"></span></label>
         ${u.avBg ? `<button type="button" class="mini" title="Bỏ màu nền avatar (trong suốt)" aria-label="Bỏ màu nền avatar" onclick="updateUser(${i},'avBg','',true)"><svg class="ico" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>` : ''}
         ${Array.isArray(u.avs) && u.avs.length > 1 ? `<button type="button" class="mini" title="Ava trước" aria-label="Ava trước" onclick="cycleAvatar(${i},-1)">‹</button><span class="mini-n" title="Đổi sang avatar khác của nhân vật này">${(u.avi || 0) + 1}/${u.avs.length}</span><button type="button" class="mini" title="Ava tiếp" aria-label="Ava tiếp" onclick="cycleAvatar(${i},1)">›</button>` : ''}</span>
@@ -7960,9 +7904,31 @@ function renderUsersList() {
   renderCharSuggest();
 }
 
+/* dấu [ ] và xuống dòng làm hỏng cú pháp "[Tên]: nội dung" */
+const cleanName = v => String(v).replace(/[\[\]\r\n]/g, '');
+/* chuỗi nằm trong '...' của thuộc tính onclick */
+const jsArg = v => esc(String(v).replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+
+/* Gọi khi gõ xong tên mới (change): sửa mọi chỗ trong kịch bản đang dùng tên cũ */
+function renameInScript(i, inp) {
+  const from = (inp.dataset.old || '').trim(), to = users[i] ? users[i].name.trim() : '';
+  if (users[i]) inp.value = users[i].name;
+  inp.dataset.old = inp.value;
+  const ta = $('scriptInput');
+  if (!ta || !from || !to || from === to || users.some((u, j) => j !== i && [from, to].includes(u.name.trim()))) return;
+  const q = from.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const next = ta.value
+    .replace(new RegExp('^([ \\t]*\\[)[ \\t]*' + q + '[ \\t]*(\\]:)', 'gm'), (m, a, b) => a + to + b)
+    .replace(new RegExp('(\\[(?:reply|color|badge):[ \\t]*)' + q + '(?=[ \\t]*[|#]|[ \\t]+-)', 'gi'), (m, a) => a + to)
+    .replace(/(\[seen:)([^\]]*)\]/gi, (m, head, list) => head + ' ' + list.split(',').map(x => x.trim() === from ? to : x.trim()).join(', ') + ']');
+  if (next === ta.value) return;
+  ta.value = next;
+  renderChat();
+}
+
 function updateUser(i, k, v, redraw) {
   if (k === 'avatar' && v === '(ảnh đã tải lên)') return;
-  users[i][k] = v;
+  users[i][k] = k === 'name' ? cleanName(v) : v;
   renderCharQuickBar();
   if (redraw || k === 'color' || k === 'side') renderUsersList();
   renderChat();
@@ -8020,14 +7986,16 @@ function importUsers(inp) {
     try {
       const a = JSON.parse(r.result);
       if (!Array.isArray(a)) throw 0;
+      const hex = (v, d) => (typeof v === 'string' && /^#[0-9a-f]{3,8}$/i.test(v)) ? v : d;
+      const str = v => typeof v === 'string' ? v : '';
       const add = a.filter(x => x && x.name).map((x, k) => ({
         id: 'u_' + Date.now() + k,
-        name: String(x.name),
-        avatar: x.avatar || '',
+        name: cleanName(x.name),
+        avatar: str(x.avatar),
         side: x.side === 'right' ? 'right' : 'left',
-        color: x.color || '#33333e',
-        accent: x.accent || '',
-        badge: x.badge || '',
+        color: hex(x.color, '#33333e'),
+        accent: hex(x.accent, ''),
+        badge: str(x.badge),
         ...(x.src ? {src: String(x.src), cid: x.cid, avs: Array.isArray(x.avs) ? x.avs.map(String) : undefined, avi: x.avi | 0} : {})
       }));
       users = users.concat(add);
@@ -8656,13 +8624,15 @@ function clApply(key, id, ai) {
 /* ================= KHO ẢNH ================= */
 async function addImages(files, insert) {
   let last = '';
-  for (const f of files) {
+  for (const f of [...files]) {
     if (!f.type.startsWith('image/')) continue;
     let n = 1;
     while (images.some(x => x.name === 'Anh' + n)) n++;
     const name = 'Anh' + n;
-    images.push({name, src: await toDataURL(f, 900)});
-    last = name;
+    try {
+      images.push({name, src: await toDataURL(f, 900)});
+      last = name;
+    } catch (e) { showToast('Không đọc được ảnh: ' + f.name); }
   }
   renderImages();
   renderChat();
@@ -9278,7 +9248,7 @@ const snap = async i => {
 
 /* "2-4, 6" -> [1,2,3,5] (0-based). Rỗng = tất cả. Sai cú pháp -> null */
 function parseScreenRange(str, n) {
-  str = (str || '').trim();
+  str = (str || '').trim().replace(/\s*[-\u2013\u2014]\s*/g, '-');
   if (!str) return Array.from({length: n}, (_, i) => i);
   const set = new Set();
   for (const tok of str.split(/[,;\s]+/).filter(Boolean)) {
@@ -9896,7 +9866,7 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
   const dfSide = preset === 'default' || preset === 'fakechat';
   const dfTm = dfSide && (tmExplicit || ed || autoShow) && Boolean(tm || ed) && !isTyping;
   const showOutsideTime = !dfSide && (preset === 'instagram' ? ed : (tmExplicit || ed || autoShow)) && preset !== 'telegram' && !waInline && !sideTmOn && preset !== 'hi3' && !(preset === 'zalo' && lastOfGroup && tm && !isTyping);
-  const sideTm = (sideTmOn && !isTyping && (lastOfGroup || tmExplicit)) ? `<div class="side-tm">${preset === 'kakao' && side === 'right' ? '<b class="kk-un">1</b>' : ''}${ed ? 'đã sửa ' : ''}${esc(tm || '09:41')}</div>` : '';
+  const sideTm = (sideTmOn && !isTyping && (lastOfGroup || tmExplicit)) ? `<div class="side-tm">${preset === 'kakao' && side === 'right' ? '<b class="kk-un">1</b>' : ''}${ed ? 'đã sửa<br>' : ''}${esc(tm || '09:41')}</div>` : '';
   const tmText = preset === 'instagram' ? 'đã chỉnh sửa' : (preset === 'imessage' && ed && !tmExplicit) ? 'đã chỉnh sửa' : ((ed ? 'đã chỉnh sửa · ' : '') + tm);
 
   const hi3Tm = preset === 'hi3' && (tmExplicit || ed || autoShow) && Boolean(tm || ed) && !isTyping;
@@ -9915,12 +9885,12 @@ function msgRow(it, cls, side, styleMode, history, preset, clock) {
         ${preset === 'zalo' && /media|zlfile|zlcard/.test(b.cls || '') ? `<span class="zl-act zl-fwd"><svg viewBox="0 0 24 24"><path d="M14 5l8 7-8 7v-4.2C8 14.8 5 16.5 3 19c.5-6 4-9.500 11-10z" fill="currentColor"/></svg></span>${reacts.length ? '' : '<span class="zl-act zl-heart"><svg viewBox="0 0 24 24"><path d="M12 20S3.500 15 3.500 9a4.500 4.500 0 0 1 8.500-2 4.500 4.500 0 0 1 8.500 2c0 6-8.500 11-8.500 11z" fill="none" stroke="currentColor" stroke-width="1.800" stroke-linejoin="round"/></svg></span>'}` : ''}
         ${reacts.length ? `<div class="reacts"${preset === 'gi' && side === 'right' ? ` style="--react-bg:${u.color}"` : ''}>${reacts.map(rxHTML).join(' ')}</div>` : ''}
         ${dfTm ? `<div class="df-tm">${ed ? 'đã sửa' + (tm ? '<br>' : '') : ''}${esc(tm)}</div>` : ''}
-        ${hi3Tm ? `<div class="hi3-tm">${esc(tmText.replace(/\s*·\s*$/, ''))}</div>` : ''}
+        ${hi3Tm ? `<div class="hi3-tm">${ed ? 'đã sửa' + (tm ? '<br>' : '') : ''}${esc(tm)}</div>` : ''}
+        ${sideTm}
       </div>
       ${zaloPill && tm ? `<div class="zalo-pill">${esc(tm)}</div>` : ''}
       ${showOutsideTime ? `<div class="tm">${esc(tmText)}</div>` : ''}
     </div>
-    ${sideTm}
     ${err ? '<div class="error-badge">!</div>' : ''}
   </div>`;
 }
@@ -9997,7 +9967,7 @@ const missionColor = (raw, def) => {
 };
 const MISSION_PRESETS = {
   hsr: {
-    label: 'Star Rail',
+    label: 'HSR',
     styles: [
       {name: 'Khai phá (vàng)', color: '#EFB632', icon: 'trailblaze'},
       {name: 'Khai phá tiếp diễn (cam)', color: '#e58320', icon: 'triangle'},
@@ -10040,11 +10010,14 @@ const hsrBadge = (icon, col) => `<svg class="hm-badge" viewBox="120 35 600 872" 
 const POLL_FLAG = /^#(quiz|them|thêm|mota\s*:.*)$/i;
 const plainPoll = p => p.filter((x, i) => i < 2 || !POLL_FLAG.test(x)).map((x, i) => i < 2 ? x : x.replace(/^[✓✗*!]\s*/, ''));
 
+function pollOption(s) {
+  const m = s.match(/^(.*?)\s*-\s*(\d+(?:[.,]\d+)?)$/);
+  return m ? {l: m[1].trim(), v: +m[2].replace(',', '.')} : {l: s, v: 0};
+}
 function pollHTML(p, bg, ic) {
   const [q, n, ...o] = plainPoll(p);
   const opts = o.map(s => {
-    const k = s.lastIndexOf('-');
-    return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
+    return {...pollOption(s)};
   });
   const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
   return `<div class="poll-container-center" style="background:${bg};color:${contrast(bg)}">
@@ -10065,8 +10038,7 @@ function pollHTML(p, bg, ic) {
 function dcPollHTML(p, u, clock) {
   const [q, n, ...o] = plainPoll(p);
   const opts = o.map(s => {
-    const k = s.lastIndexOf('-');
-    return k < 0 ? {l: s, v: 0} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0};
+    return {...pollOption(s)};
   });
   const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
   const lead = Math.max(0, ...opts.map(x => x.v));
@@ -10084,8 +10056,7 @@ function appPollHTML(p, preset, bg) {
   const [q, n, ...o] = plainPoll(p);
   const raw = p.filter((x, i) => i >= 2 && !POLL_FLAG.test(x));
   const opts = o.map((s, i) => {
-    const k = s.lastIndexOf('-'), mine = /^[✓*]/.test(raw[i]);
-    return k < 0 ? {l: s, v: 0, mine} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0, mine};
+    return {...pollOption(s), mine: /^[✓*]/.test(raw[i])};
   });
   const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
   const me = users.find(u => u.side === 'right') || users[0];
@@ -10120,8 +10091,7 @@ function tgPollHTML(p, clock) {
   const opts = o.map(raw => {
     const mark = /^[✓*]/.test(raw) ? 'ok' : /^[✗!]/.test(raw) ? 'no' : '';
     const s = raw.replace(/^[✓✗*!]\s*/, '');
-    const k = s.lastIndexOf('-');
-    return k < 0 ? {l: s, v: 0, mark} : {l: s.slice(0, k).trim(), v: +s.slice(k + 1) || 0, mark};
+    return {...pollOption(s), mark};
   });
   const tot = +n || opts.reduce((a, b) => a + b.v, 0) || 1;
   const lead = Math.max(0, ...opts.map(x => x.v));
@@ -11001,9 +10971,11 @@ document.addEventListener('click', e => {
   let restoredFromBrowser = false;
   let st = SAVED;
 
-  if (!st) {
-    st = await loadDraftFromBrowser();
-    if (st) restoredFromBrowser = true;
+  /* File project: nếu đã sửa tiếp trong chính file này thì bản nháp (cùng pid) mới hơn dữ liệu nhúng */
+  const draft = await loadDraftFromBrowser();
+  if (draft && (!st || (PROJECT_ID && draft.pid === PROJECT_ID))) {
+    st = draft;
+    restoredFromBrowser = true;
   }
 
   applyState(st);
@@ -11017,7 +10989,7 @@ document.addEventListener('click', e => {
   renderChat();
   histCommit();
 
-  if (SAVED) {
+  if (SAVED && !restoredFromBrowser) {
     await saveDraftNow();
   } else if (restoredFromBrowser) {
     const ts = st.updatedAt || Date.now();
@@ -11068,7 +11040,7 @@ document.addEventListener('click', e => {
 })();
 </script>
 
-<script>
+<script type="text/fcs">
 /* ===== TOUR HƯỚNG DẪN: tự bật lần đầu, nút la bàn ở header để xem lại, Bỏ qua / Esc để thoát =====
    Ngôn ngữ của tour theo nút EN/VI (window.uiLang). Riêng bước 1 (đổi ngôn ngữ) luôn hiện CẢ HAI ngôn ngữ
    và cho phép bấm thử nút EN/VI ngay trong vùng được làm sáng. Mỗi bước: vi:[tiêu đề, nội dung], en:[title, text]. */
@@ -11149,10 +11121,10 @@ document.addEventListener('click', e => {
         'Use the <b>search box</b> to add more characters.')] },
     { sel: '#presetGrid', tab: 'theme', view: 'edit',
       vi: ['3. Giao diện', S(
-        'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Một số giao diện có thẻ riêng (ví dụ Star Rail có <code>[mission]</code> và <code>[select]</code>).',
+        'Joylada, Fake Chat, các game, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk và X. Một số giao diện có thẻ riêng (ví dụ HSR có <code>[mission]</code> và <code>[select]</code>).',
         '<b>Tuỳ chỉnh:</b> <b>Màu &amp; nền</b>, <b>Chữ &amp; bong bóng</b>, <b>Hiển thị</b>.')],
       en: ['3. Theme', S(
-        'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. Some themes have their own tags (for example Star Rail has <code>[mission]</code> and <code>[select]</code>).',
+        'Joylada, Fake Chat, the games, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk and X. Some themes have their own tags (for example HSR has <code>[mission]</code> and <code>[select]</code>).',
         '<b>Customize:</b> <b>Colors &amp; background</b>, <b>Text &amp; bubbles</b>, <b>Display</b>.')] },
     { sel: '#showTimesLine', openSel: '#showTimesLine', tab: 'theme', view: 'edit',
       vi: ['Giờ tin nhắn &amp; tuỳ chọn theo giao diện', S(
@@ -11326,7 +11298,7 @@ document.addEventListener('click', e => {
   window.addEventListener('load', () => setTimeout(() => window.startTour(false), 900));
 })();
 </script>
-<script>
+<script type="text/fcs">
 /* ===== GIAO DIỆN VI/EN TOÀN CỤC =====
    - Nguồn ngôn ngữ duy nhất: ô ẩn #chatLang (đã nằm trong FIELDS → tự lưu / hoàn tác / xuất project).
    - Bản gốc của giao diện là tiếng Việt. Khi chọn EN, mọi chữ (nút, nhãn, tooltip, placeholder, toast, hộp xác nhận,
@@ -11376,7 +11348,7 @@ document.addEventListener('click', e => {
     'Hoàn tác (Ctrl+Z)': 'Undo (Ctrl+Z)', 'Hoàn tác': 'Undo',
     'Làm lại (Ctrl+Shift+Z / Ctrl+Y)': 'Redo (Ctrl+Shift+Z / Ctrl+Y)', 'Làm lại': 'Redo',
     'Đặt lại mặc định': 'Reset to default', 'Lưu': 'Save', 'Lưu project (Ctrl+S)': 'Save project (Ctrl+S)', 'Lưu project': 'Save project',
-    'Xuất tất cả': 'Export all', 'Xuất': 'Export', 'GIF chỉ lấy khung đầu.': 'GIFs use the first frame only.',
+    'Xuất tất cả': 'Export all', 'Xuất': 'Export', 'Chuyển lên': 'Move up', 'Chuyển xuống': 'Move down', 'Thêm tin bên dưới': 'Add a message below', 'Xoá dòng này': 'Delete this line', 'GIF chỉ lấy khung đầu.': 'GIFs use the first frame only.',
     'Xuất các màn đã chọn · Ctrl+Enter: xuất màn đang xem': 'Export the selected screens · Ctrl+Enter: export the screen in view',
     'Xuất các màn đã chọn (cùng tuỳ chọn ZIP / khoảng màn ở nút Xuất tất cả phía trên)': 'Export the selected screens (same ZIP / range options as Export all above)',
     'Tuỳ chọn xuất': 'Export options', 'Chế độ xuất': 'Export mode', 'Từng ảnh': 'Separate images',
@@ -11388,7 +11360,7 @@ document.addEventListener('click', e => {
     'Hướng dẫn cú pháp': 'Syntax guide', 'Thu gọn / mở rộng ô script': 'Collapse / expand the script box',
     'Thu gọn hoặc mở rộng ô script': 'Collapse or expand the script box',
     'Kéo để đổi chiều cao (bấm đúp để đặt lại)': 'Drag to resize (double-click to reset)',
-    'Star Rail: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.': 'Star Rail: to turn the input bar into answer buttons, add a "Choose answer" line at the end of that screen.',
+    'HSR: muốn đổi thanh nhập thành các ô chọn đáp án, thêm dòng "Chọn đáp án" ở cuối màn hình đó.': 'HSR: to turn the input bar into answer buttons, add a "Choose answer" line at the end of that screen.',
     'Header & thanh nhập': 'Header & input bar', 'Header & thanh nhập liệu': 'Header & input bar',
     'có người gửi': 'with a sender',
     '(không tính dòng trống, mốc ngày,': '(blank lines, date markers,',
@@ -11483,8 +11455,8 @@ document.addEventListener('click', e => {
     'Đang nhập…': 'Typing…', 'Đã thu hồi': 'Unsent', 'Mốc ngày giờ': 'Date / time marker', 'VD: Hôm nay 09:00': 'e.g. Today 09:00',
     'Sang màn hình mới': 'New screen', 'Thông báo hệ thống': 'System notice', 'Nội dung': 'Content',
     'Vạch phân cách': 'Divider', 'Chữ trên vạch': 'Text on the divider', 'Ghim': 'Pin', 'Nội dung ghim': 'Pinned text',
-    'Trạng thái': 'Status', 'Thẻ nhiệm vụ (Star Rail)': 'Quest card (Star Rail)', 'Nhãn': 'Label', 'Tên nhiệm vụ': 'Quest name',
-    'Màu #hex': 'Color #hex', 'Chọn đáp án (Star Rail)': 'Choose answer (Star Rail)',
+    'Trạng thái': 'Status', 'Thẻ nhiệm vụ (HSR)': 'Quest card (HSR)', 'Nhãn': 'Label', 'Tên nhiệm vụ': 'Quest name',
+    'Màu #hex': 'Color #hex', 'Chọn đáp án (HSR)': 'Choose answer (HSR)',
     'Đáp án 1': 'Answer 1', 'Đáp án 2': 'Answer 2', 'Đáp án 3': 'Answer 3', 'Đáp án 4': 'Answer 4', 'Đáp án 5': 'Answer 5',
     'Dòng script khác': 'Other script line', 'Dòng script chưa nhận dạng': 'Unrecognized script line',
     'Chưa có tin nào phía trên để trả lời': 'No messages above to reply to yet', 'Người được trả lời': 'Replying to',
@@ -11507,7 +11479,7 @@ document.addEventListener('click', e => {
     '[link: domain | tiêu đề | mô tả]': '[link: domain | title | description]', 'Link xem trước': 'Link preview',
     '[mission1-4: nhãn | tên | #màu]': '[mission1-4: label | name | #color]',
     'Thẻ nhiệm vụ (mỗi thẻ 1 màu, chỉ preset có kiểu nhiệm vụ)': 'Quest card (one color per card; only themes that have a quest style)',
-    'Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ Star Rail). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn': 'Turns that screen’s input bar into answer buttons (Star Rail only). Up to 5 rows: an answer that wraps to 2 lines takes 2 slots, so use fewer answers',
+    'Đổi thanh nhập của màn đó thành nút chọn đáp án (chỉ HSR). Tối đa 5 dòng: đáp án dài 2 dòng chiếm 2 chỗ nên phải ít đáp án hơn': 'Turns that screen’s input bar into answer buttons (HSR only). Up to 5 rows: an answer that wraps to 2 lines takes 2 slots, so use fewer answers',
     'Đang soạn tin · Tin thu hồi': 'Typing · Unsent message', 'Gắn vào tin nhắn': 'Attach to a message',
     '[reply: số tin]': '[reply: msg no.]', '[reply: Tên | nội dung tự nhập]': '[reply: Name | custom quoted text]',
     'Trả lời tin nhắn có số thứ tự đó (chỉ đếm tin có người gửi, xem cột số bên trái; chỉ reply được tin phía trên; tự lấy tên người gửi; ảnh ghi "Hình ảnh")': 'Replies to the message with that number (only messages with a sender are counted, see the number column on the left; you can only reply to messages above; the sender’s name is picked up automatically; an image is shown as "Photo")',
@@ -11751,7 +11723,7 @@ document.addEventListener('click', e => {
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', observe); else observe();
 })();
 </script>
-<script>
+<script type="text/fcs">
 /* ===== NGÔN NGỮ CHAT VI/EN · CHAT MẪU TIẾNG ANH · NÚT THÊM MÀN Ở KHUNG XEM TRƯỚC =====
    - Nút VI/EN (thanh xem trước + tab Nhân vật) đổi NGÔN NGỮ TOÀN CỤC: giao diện (module UI i18n ở script trước) + các chữ cố định trong khung chat
      (Sent, Reply, Poll, Message…) + tự nạp script mẫu nếu chưa bị sửa. Nội dung tin nhắn do bạn tự viết giữ nguyên. Giá trị lưu trong ô ẩn #chatLang (có trong FIELDS → lưu / hoàn tác / xuất project).
@@ -11773,7 +11745,7 @@ document.addEventListener('click', e => {
     'Đang nhập...': 'Typing...', 'đang nhập...': 'typing...', 'trực tuyến': 'online',
     'truy cập gần đây': 'last seen recently', 'Vừa mới truy cập': 'Last seen recently',
     'Đang soạn tin nhắn...': 'Typing a message...', 'Hoạt động gần đây': 'Active recently', 'Đang hoạt động': 'Active now',
-    'Bản dịch': 'Translation', '(đã chỉnh sửa)': '(edited)', 'đã chỉnh sửa': 'Edited', '[Lỗi gửi]': '[Failed to send]', 'Đã nhận nhiệm vụ': 'Quest accepted',
+    'Bản dịch': 'Translation', '(đã chỉnh sửa)': '(edited)', 'đã chỉnh sửa': 'Edited', 'đã sửa': 'edited', '[Lỗi gửi]': '[Failed to send]', 'Đã nhận nhiệm vụ': 'Quest accepted',
     'Bình chọn': 'Poll', 'Câu đố': 'Quiz', 'Thêm lựa chọn': 'Add an option', 'ĐỔI BÌNH CHỌN': 'CHANGE VOTE', 'BÌNH CHỌN': 'VOTE',
     'người đã bình chọn': 'people voted',
     'Chọn một hoặc nhiều câu trả lời': 'Select one or more answers', 'Xóa phiếu bầu': 'Remove vote',
@@ -11866,7 +11838,7 @@ document.addEventListener('click', e => {
     if (el('visEd') && el('visEd').classList.contains('on') && typeof visMode === 'function') visMode(1);
   }
   /* bản mẫu hiện sẵn lúc mở file lần đầu (khác vài câu so với DEFAULT_SCRIPT) */
-  const BOOT_SAMPLE = "[Hôm nay 09:00]\n\n[pin: Họp nhóm 14:00 · phòng 3B]\n[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️\n[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận** trước 12h\n[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]\n[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]\n\n===\n\n[09:30]\n\n[Tôi]: 😂😂\n[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết\n[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]\n\n===\n\n[11:20]\n\n[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]\n[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n===\n\n[12:10]\n\n[Tôi]: [audio: 00:45]\n[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]\n[Linh]: [sticker: 🦊]\n\n===\n\n[13:05]\n\n[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]\n[Linh]: [contact: Chị Mai | 0912 345 678]\n[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]\n\n===\n\n[15:40]\n\n[Linh]: [gif: Cảm ơn nhé!]\n[Nam]: [missed: call]\n[Nam]: [videocall: 12:45]\n\n===\n\n[17:00]\n\n[status: offline 4m]\n[divider: Tin nhắn mới]\n[Linh]: Cuối tuần này mình đi đâu nhỉ?\n[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]\n\n===\n\n[17:20]\n\n[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]\n[Nam]: [unsent]\n[Tôi]: Chốt lịch rồi nhé mọi người! [failed]\n[Linh]: [typing]";
+  const OLD_SAMPLES = {"vi": ["[Hôm nay 09:00]\n\n[pin: Họp nhóm 14:00 · phòng 3B]\n[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️\n[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận** trước 12h\n[Tôi]: [reply: 1] Dạ em nhớ rồi, em đọc xong từ _tối qua_ ạ [seen: Nam]\n[Linh]: @Nam em đến sớm 15 phút được không? [react: 👍]\n\n===\n\n[09:30]\n\n[Tôi]: 😂😂\n[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết\n[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]\n\n===\n\n[11:20]\n\n[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]\n[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n===\n\n[12:10]\n\n[Tôi]: [audio: 00:45]\n[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]\n[Linh]: [sticker: 🦊]\n\n===\n\n[13:05]\n\n[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]\n[Linh]: [contact: Chị Mai | 0912 345 678]\n[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]\n\n===\n\n[15:40]\n\n[Linh]: [gif: Cảm ơn nhé!]\n[Nam]: [missed: call]\n[Nam]: [videocall: 12:45]\n\n===\n\n[17:00]\n\n[status: offline 4m]\n[divider: Tin nhắn mới]\n[Linh]: Cuối tuần này mình đi đâu nhỉ?\n[poll: Cuối tuần này đi đâu? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]\n\n===\n\n[17:20]\n\n[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]\n[Nam]: [unsent]\n[Tôi]: Chốt lịch rồi nhé mọi người! [failed]\n[Linh]: [typing]", "[Hôm nay 09:00]\n\n[pin: Họp nhóm 14:00 · phòng 3B]\n[Nam]: Hôm nay họp lúc 14:00 nhé cả nhà! ☀️\n[Nam]: Nhớ đọc `Ke_Hoach.pdf` và **xác nhận tham gia** trước 12h nhé!\n[Tôi]: [reply: 1] Ok anh [seen: Nam]\n[Linh]: @Nam em đến muộn 15 phút được không? [react: 👍]\n\n===\n\n[09:30]\n\n[Tôi]: 😂😂\n[Linh]: [fwd: Nam] Lịch tuần: T2 họp · T4 báo cáo · T6 tổng kết\n[Tôi]: Hasta luego, mọi người! [translated: Hẹn gặp lại mọi người!] [edited] [time: 09:45] [sent]\n\n===\n\n[11:20]\n\n[Linh]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Cảnh hôm qua]\n[Nam]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n===\n\n[12:10]\n\n[Tôi]: [audio: 00:45]\n[Nam]: [file: Ke_Hoach.pdf | 3.4 MB]\n[Linh]: [sticker: 🦊]\n\n===\n\n[13:05]\n\n[Nam]: [location: Hồ Hoàn Kiếm, Hà Nội]\n[Linh]: [contact: Chị Mai | 0912 345 678]\n[Tôi]: [link: example.com | Thực đơn tiệc | Chọn món trước khi đặt bàn]\n\n===\n\n[15:40]\n\n[Linh]: [gif: Cảm ơn nhé!]\n[Nam]: [missed: call]\n[Nam]: [videocall: 12:45]\n\n===\n\n[17:00]\n\n[status: offline 4m]\n[divider: Tin nhắn mới]\n[Linh]: Cuối tuần này mình đi ăn gì nhỉ?\n[poll: Cuối tuần này mình đi ăn gì nhỉ? | 12 | Lẩu Thái - 5 | Nướng BBQ - 7]\n\n===\n\n[17:20]\n\n[Tôi]: [reply: 19] Em vote nướng BBQ! [delivered]\n[Nam]: [unsent]\n[Tôi]: Chốt lịch nhé mọi người! [failed]\n[Linh]: [typing]"], "en": ["[Today 09:00]\n\n[pin: Team sync 2:00 PM · Room 3B]\n[Alex]: Team sync is at 2:00 PM today, everyone! ☀️\n[Alex]: Please read `Plan.pdf` and **confirm attendance** before noon!\n[Me]: [reply: 1] Okay, got it [seen: Alex]\n[Lily]: @Alex can I be 15 minutes late? [react: 👍]\n\n===\n\n[09:30]\n\n[Me]: 😂😂\n[Lily]: [fwd: Alex] This week: Mon sync · Wed report · Fri wrap-up\n[Me]: Hasta luego, everyone! [translated: See you later, everyone!] [edited] [time: 09:45] [sent]\n\n===\n\n[11:20]\n\n[Lily]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Yesterday's view]\n[Alex]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n===\n\n[12:10]\n\n[Me]: [audio: 00:45]\n[Alex]: [file: Plan.pdf | 3.4 MB]\n[Lily]: [sticker: 🦊]\n\n===\n\n[13:05]\n\n[Alex]: [location: Hoan Kiem Lake, Hanoi]\n[Lily]: [contact: Aunt Mai | +84 912 345 678]\n[Me]: [link: example.com | Party menu | Pick your dishes before booking a table]\n\n===\n\n[15:40]\n\n[Lily]: [gif: Thank you!]\n[Alex]: [missed: call]\n[Alex]: [videocall: 12:45]\n\n===\n\n[17:00]\n\n[status: offline 4m]\n[divider: New messages]\n[Lily]: What should we eat this weekend?\n[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]\n\n===\n\n[17:20]\n\n[Me]: [reply: 19] I vote BBQ! [delivered]\n[Alex]: [unsent]\n[Me]: ! Plan's set, everyone! [failed]\n[Lily]: [typing]"]};
   /* Script mẫu còn nguyên (bỏ qua khác biệt dòng trống / khoảng trắng) thì đổi sang ngôn ngữ mới; đã sửa thì giữ. */
   const canon = x => nrm(x).split('\n').map(l => l.trim()).filter(Boolean).join('\n');
   function autoReload(prev, next) {
@@ -11874,7 +11846,7 @@ document.addEventListener('click', e => {
     if (!ta) return false;
     const cur = canon(ta.value), en = next === 'en';
     const setTitle = (vi, eng) => { if (title && (nrm(title.value) === nrm(vi) || nrm(title.value) === nrm(eng))) title.value = en ? (eng || vi) : vi; };
-    if (cur === canon(prev === 'en' ? SAMPLE_EN : DEFAULT_SCRIPT) || (prev === 'vi' && cur === canon(BOOT_SAMPLE))) {
+    if ([prev === 'en' ? SAMPLE_EN : DEFAULT_SCRIPT, ...OLD_SAMPLES[prev]].some(x => cur === canon(x))) {
       /* chỉ đổi tên còn là tên mẫu, giữ avatar và màu bạn đã chỉnh */
       (typeof users !== 'undefined' ? users : []).forEach(u => {
         const i = SAMPLE_USERS[prev].indexOf(u.name);
@@ -11899,70 +11871,7 @@ document.addEventListener('click', e => {
   }
 
   /* ---------- 2. Chat mẫu tiếng Anh + bản EN cho các bộ HI3 / Genshin / HSR ---------- */
-  const SAMPLE_EN = `[Today 09:00]
-
-[pin: Team sync 2:00 PM · Room 3B]
-[Alex]: Team sync is at 2:00 PM today, everyone! ☀️
-[Alex]: Please read \`Plan.pdf\` and **confirm attendance** before noon!
-[Me]: [reply: 1] Okay, got it [seen: Alex]
-[Lily]: @Alex can I be 15 minutes late? [react: 👍]
-
-===
-
-[09:30]
-
-[Me]: 😂😂
-[Lily]: [fwd: Alex] This week: Mon sync · Wed report · Fri wrap-up
-[Me]: Hasta luego, everyone! [translated: See you later, everyone!] [edited] [time: 09:45] [sent]
-
-===
-
-[11:20]
-
-[Lily]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Yesterday's view]
-[Alex]: [video: https://picsum.photos/id/1043/600/400 | 01:23]
-
-===
-
-[12:10]
-
-[Me]: [audio: 00:45]
-[Alex]: [file: Plan.pdf | 3.4 MB]
-[Lily]: [sticker: 🦊]
-
-===
-
-[13:05]
-
-[Alex]: [location: Hoan Kiem Lake, Hanoi]
-[Lily]: [contact: Aunt Mai | +84 912 345 678]
-[Me]: [link: example.com | Party menu | Pick your dishes before booking a table]
-
-===
-
-[15:40]
-
-[Lily]: [gif: Thank you!]
-[Alex]: [missed: call]
-[Alex]: [videocall: 12:45]
-
-===
-
-[17:00]
-
-[status: offline 4m]
-[divider: New messages]
-[Lily]: What should we eat this weekend?
-[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]
-
-===
-
-[17:20]
-
-[Me]: [reply: 19] I vote BBQ! [delivered]
-[Alex]: [unsent]
-[Me]: ! Plan's set, everyone! [failed]
-[Lily]: [typing]`;
+  const SAMPLE_EN = "[Today 09:00]\n\n[pin: Team sync 2:00 PM · Room 3B]\n[Alex]: Team sync is at 2:00 PM today, everyone! ☀️\n[Alex]: Please read `Plan.pdf` and **confirm attendance** before noon!\n[Me]: [reply: 1] Okay, got it [seen: Alex]\n[Lily]: @Alex can I be 15 minutes late? [react: 👍]\n\n\n\n===\n\n[09:30]\n[Me]: 😂😂\n[Lily]: [fwd: Alex] This week: Mon sync · Wed report · Fri wrap-up\n[Me]: Hasta luego, everyone! [translated: See you later, everyone!] [edited] [time: 09:45] [sent]\n\n\n\n===\n\n[11:20]\n[Lily]: [image: https://picsum.photos/id/1015/600/400 | https://picsum.photos/id/1025/600/400 ; Yesterday's view]\n[Alex]: [video: https://picsum.photos/id/1043/600/400 | 01:23]\n\n\n[12:10]\n\n[Me]: [audio: 00:45]\n===\n[Alex]: [file: Plan.pdf | 3.4 MB]\n[Lily]: [sticker: 🦊]\n\n\n[13:05]\n\n[Alex]: [location: Hoan Kiem Lake, Hanoi]\n[Lily]: [contact: Aunt Mai | +84 912 345 678]\n===\n[Me]: [link: example.com | Party menu | Pick your dishes before booking a table]\n\n\n[15:40]\n\n[Lily]: [gif: Thank you!]\n[Alex]: [missed: call]\n[Alex]: [videocall: 12:45]\n\n\n[17:00]\n\n[status: offline 4m]\n[divider: New messages]\n===\n[Lily]: What should we eat this weekend?\n[poll: What should we eat this weekend? | 12 | Thai hotpot - 5 | BBQ - 7]\n\n\n[17:20]\n\n[Me]: [reply: 19] I vote BBQ! [delivered]\n[Alex]: [unsent]\n[Me]: ! Plan's set, everyone! [failed]\n===\n[Lily]: [typing]";
 
   const GROUP_EN = {
     hi3: {
@@ -12099,7 +12008,7 @@ document.addEventListener('click', e => {
   if (typeof isBooting !== 'undefined' && !isBooting && typeof renderChat === 'function') renderChat();
 })();
 </script>
-<script>
+<script type="text/fcs">
 (function () {
   'use strict';
   const PER = 3, PAD = 16, INS = 48;
@@ -12225,7 +12134,7 @@ document.addEventListener('click', e => {
     </div>
   </div>
 </div>
-<script>
+<script type="text/fcs">
 /* ===== Bộ chuyển script thô -> script có thẻ (hàm thuần, không đụng DOM) ===== */
 function cmsRawConvert(raw, ctx) {
   ctx = ctx || {};
@@ -12544,7 +12453,7 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
 })();
 </script>
 
-<script>
+<script type="text/fcs">
 /* ===== BẢNG CHỌN MÀU: thay hộp chọn màu mặc định cho mọi input[type=color] ===== */
 (function () {
   'use strict';
@@ -12771,6 +12680,7 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
 })();
 </script>
 <style>
+/* ===== Chỉnh sửa giao diện bổ sung ===== */
 .phone-card-head{gap:8px 16px;flex-wrap:wrap}
 .phone-card-head .screen-label{white-space:nowrap}
 /* chừa sẵn chỗ thanh cuộn */
@@ -12787,8 +12697,50 @@ if (typeof module !== 'undefined') module.exports = cmsRawConvert;
 @starting-style{.pop:not([hidden]){opacity:0;transform:translateY(-6px)}}
 details.closing>summary::after{transform:rotate(45deg)!important}
 @media (prefers-reduced-motion:reduce){.pop,.lang-tg::before{transition:none}}
+input[type=range]{-webkit-appearance:none;appearance:none;height:20px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--accent) var(--p),var(--border-strong) var(--p))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:box-shadow .15s}
+input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
+input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--border-strong)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--accent)}
+input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
+/* khối Script là một thẻ gập giống thẻ Màn hình ở trình soạn trực quan */
+#scriptBox{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0 10px 10px;margin-bottom:10px;flex-shrink:0}
+#scriptBox:hover{border-color:var(--border-strong)}
+#scriptBox>.sbar{margin:0 -10px;padding:8px 12px 8px 14px;cursor:pointer;user-select:none}
+#scriptBox>.hint{margin:8px 2px 0;order:2}
+#scriptBox.sc-col{padding-bottom:0}
+#scriptBox #scToggle{border:0;background:transparent;width:20px}
+#scriptBox #scToggle svg{transform:rotate(180deg)}
+#scriptBox.sc-col #scToggle svg{transform:none}
+/* công tắc "Chỉ khung chat" luôn một dòng; ô chọn giao diện nhường chỗ */
+#innerOnlyPill{flex:none;white-space:nowrap}
+.preview-toolbar .export-group{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:1}
+#presetQuick{flex:0 1 auto;width:170px;min-width:0;text-overflow:ellipsis}
+/* ô chọn nhanh mở ra đúng lưới thẻ xem trước của tab Giao diện */
+#presetQuick{display:none}
+#presetBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:170px;min-width:0;flex:0 1 auto;height:34px;padding:0 10px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-surface);color:var(--text-main);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
+#presetBtn:hover,#presetBtn[aria-expanded="true"]{border-color:var(--border-strong);background:var(--bg-hover)}
+#presetBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#presetBtn::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg)}
+#presetPop{position:fixed;z-index:200;box-sizing:border-box;width:min(390px,calc(100vw - 16px));grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin:0;padding:14px 12px 12px;overflow-y:auto;scrollbar-width:none;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:opacity .16s,transform .16s,display .16s allow-discrete}
+#presetPop[hidden]{display:none;opacity:0;transform:translateY(6px)}
+@starting-style{#presetPop:not([hidden]){opacity:0;transform:translateY(6px)}}
+.warn-ic::before,i.warn-ic{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:4px;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat}
+.acc>summary::after,.vscr-h::after,#presetBtn::after,#scToggle::after{content:""!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--text-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;transform:none;transition:transform .18s}
+.acc[open]>summary::after,.vscr:not(.col)>.vscr-h::after,#presetBtn[aria-expanded="true"]::after,#scriptBox:not(.sc-col) #scToggle::after{transform:rotate(180deg)}
+details.closing>summary::after{transform:none!important}
+#scToggle svg{display:none}
+/* thanh xuất phía dưới: nút Xuất gọn theo chữ, không đẩy tràn hai bên */
+.preview-foot{min-width:0;padding-left:10px;padding-right:10px}
+.preview-foot>.lang-tg,.preview-foot>.menu-wrap{flex:none}
+.preview-foot>#btnAllFoot{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap}
+/* máy tính đã có nút ở cột trái nên bỏ thanh dưới khung xem trước */
+@media (min-width:900px){.preview-foot{display:none!important}}
+#vAuto:not([hidden]):has([onclick="vis.reflow()"])~.vtools [onclick="vis.reflow()"]{display:none}
+#vAuto:not([hidden]):has([onclick="vis.autoAll()"])~.vtools [onclick="vis.autoAll()"]{display:none}
 </style>
-<script>
+<script type="text/fcs">
 /* Hiệu ứng mở / đóng cho các khối gập */
 (function () {
   const running = new WeakMap(), still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -12839,17 +12791,6 @@ details.closing>summary::after{transform:rotate(45deg)!important}
     };
   }
 })();
-</script>
-<style>
-input[type=range]{-webkit-appearance:none;appearance:none;height:20px;margin:0;padding:0;background:transparent!important;border:0!important;box-shadow:none!important;outline:none!important;--p:50%}
-input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:99px;background:linear-gradient(to right,var(--accent) var(--p),var(--border-strong) var(--p))}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;margin-top:-5px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45);transition:box-shadow .15s}
-input[type=range]:hover::-webkit-slider-thumb,input[type=range]:active::-webkit-slider-thumb,input[type=range]:focus-visible::-webkit-slider-thumb{box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 35%,transparent)}
-input[type=range]::-moz-range-track{height:4px;border-radius:99px;background:var(--border-strong)}
-input[type=range]::-moz-range-progress{height:4px;border-radius:99px;background:var(--accent)}
-input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.45)}
-</style>
-<script>
 /* tô phần đã kéo của thanh trượt, kể cả khi giá trị được đặt bằng code */
 (function () {
   const proto = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value');
@@ -12864,19 +12805,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
     paint(r);
   });
 })();
-</script>
-<style>
-/* khối Script là một thẻ gập giống thẻ Màn hình ở trình soạn trực quan */
-#scriptBox{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:0 10px 10px;margin-bottom:10px;flex-shrink:0}
-#scriptBox:hover{border-color:var(--border-strong)}
-#scriptBox>.sbar{margin:0 -10px;padding:8px 12px 8px 14px;cursor:pointer;user-select:none}
-#scriptBox>.hint{margin:8px 2px 0;order:2}
-#scriptBox.sc-col{padding-bottom:0}
-#scriptBox #scToggle{border:0;background:transparent;width:20px}
-#scriptBox #scToggle svg{transform:rotate(180deg)}
-#scriptBox.sc-col #scToggle svg{transform:none}
-</style>
-<script>
 /* nút chép toàn bộ script, cạnh nút dán */
 (function () {
   const bar = document.getElementById('visBar'), ta = document.getElementById('scriptInput');
@@ -12900,25 +12828,6 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
   };
   bar.appendChild(b);
 })();
-</script>
-<style>
-/* công tắc "Chỉ khung chat" luôn một dòng; ô chọn giao diện nhường chỗ */
-#innerOnlyPill{flex:none;white-space:nowrap}
-.preview-toolbar .export-group{display:flex;align-items:center;justify-content:flex-end;gap:8px;min-width:0;flex:1}
-#presetQuick{flex:0 1 auto;width:170px;min-width:0;text-overflow:ellipsis}
-</style>
-<style>
-/* ô chọn nhanh mở ra đúng lưới thẻ xem trước của tab Giao diện */
-#presetQuick{display:none}
-#presetBtn{display:flex;align-items:center;justify-content:space-between;gap:8px;width:170px;min-width:0;flex:0 1 auto;height:34px;padding:0 10px 0 12px;border:1px solid var(--border);border-radius:10px;background:var(--bg-surface);color:var(--text-main);font:inherit;font-size:12.5px;font-weight:600;cursor:pointer}
-#presetBtn:hover,#presetBtn[aria-expanded="true"]{border-color:var(--border-strong);background:var(--bg-hover)}
-#presetBtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#presetBtn::after{content:"";flex:none;width:6px;height:6px;border-right:2px solid var(--text-muted);border-bottom:2px solid var(--text-muted);transform:rotate(45deg)}
-#presetPop{position:fixed;z-index:200;box-sizing:border-box;width:min(390px,calc(100vw - 16px));grid-template-columns:repeat(5,minmax(0,1fr));gap:10px 8px;margin:0;padding:14px 12px 12px;overflow-y:auto;scrollbar-width:none;background:var(--bg-panel);border:1px solid var(--border-strong);border-radius:14px;box-shadow:0 16px 40px rgba(0,0,0,.5);transition:opacity .16s,transform .16s,display .16s allow-discrete}
-#presetPop[hidden]{display:none;opacity:0;transform:translateY(6px)}
-@starting-style{#presetPop:not([hidden]){opacity:0;transform:translateY(6px)}}
-</style>
-<script>
 (function () {
   const sel = document.getElementById('presetQuick'), grid = document.getElementById('presetGrid');
   if (!sel || !grid) return;
@@ -12948,22 +12857,17 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
   label();
 })();
 </script>
-<style>
-.warn-ic::before,i.warn-ic{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:4px;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat}
-.acc>summary::after,.vscr-h::after,#presetBtn::after,#scToggle::after{content:""!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--text-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;transform:none;transition:transform .18s}
-.acc[open]>summary::after,.vscr:not(.col)>.vscr-h::after,#presetBtn[aria-expanded="true"]::after,#scriptBox:not(.sc-col) #scToggle::after{transform:rotate(180deg)}
-details.closing>summary::after{transform:none!important}
-#scToggle svg{display:none}
-</style>
-<style>
-/* thanh xuất phía dưới: nút Xuất gọn theo chữ, không đẩy tràn hai bên */
-.preview-foot{min-width:0;padding-left:10px;padding-right:10px}
-.preview-foot>.lang-tg,.preview-foot>.menu-wrap{flex:none}
-.preview-foot>#btnAllFoot{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap}
-</style>
-<style>
-/* máy tính đã có nút ở cột trái nên bỏ thanh dưới khung xem trước */
-@media (min-width:900px){.preview-foot{display:none!important}}
-</style>
+<script>
+/* BỘ NẠP - luôn để cuối <body>.
+   Chụp HTML sạch trước khi app sửa giao diện (dùng cho nút Lưu), rồi chạy lần lượt các khối script của app.
+   Thêm khối mã mới: dùng <script type="text/fcs">. */
+window.PRISTINE_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+document.querySelectorAll('script[type="text/fcs"]').forEach(src => {
+  const run = document.createElement('script');
+  run.textContent = src.textContent;
+  document.body.appendChild(run);
+  run.remove();
+});
+</script>
 </body>
 </html>
