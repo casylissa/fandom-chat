@@ -3674,6 +3674,10 @@
 .vsug button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--amber);border-radius:8px;background:transparent;color:var(--amber);font-weight:700;cursor:pointer}
 .vtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
 .vauto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;line-height:1.4}.vauto[hidden]{display:none}.vauto span{flex:1 1 200px;min-width:0}.vauto button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer}.vauto button svg{width:16px;height:16px}.vauto .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}
+.vauto>span,.vsug>span{flex:1 1 100%!important}
+.vauto>button,.vsug>button{order:2}
+.vauto>.vsug-auto,.vsug>.vsug-auto{order:1;margin-right:auto}
+.vauto>.vsug-auto+*,.vauto>span+button:not(.vsug-auto),.vsug>span+button:not(.vsug-auto){margin-left:auto}
 .vtools button{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
 .vtools button:hover{border-color:var(--accent);color:var(--accent-strong)}.vtools button svg{width:16px;height:16px}
 .vsug .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}.vsug button svg{width:16px;height:16px}.vsug button:hover{background:rgba(245,165,36,.16)}
@@ -13160,19 +13164,8 @@ body.ez #ezUI{display:flex}body.ez #tourRoot{display:none!important}#confirmModa
 #ezUI button.ezb.iconly svg,.ezback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ezback.at-preview{display:none}
 @media(max-width:899px){.ezback.at-preview{display:inline-grid}}
-#ezTour{position:fixed;inset:0;z-index:2000;animation:ezFade .25s ease-out}
-#ezTour i{transition:left .35s,top .35s,width .35s,height .35s;transition-timing-function:cubic-bezier(.3,.7,.2,1)}
-#ezTour>div{transition:left .35s,top .35s;transition-timing-function:cubic-bezier(.3,.7,.2,1)}
-#ezTour p{animation:ezRise .3s ease-out}
-#ezTour i::after{content:"";position:absolute;inset:-6px;border:2px solid #fff;border-radius:14px;opacity:0;animation:ezPulse 1.5s ease-out .35s infinite}
-@keyframes ezFade{from{opacity:0}}@keyframes ezRise{from{opacity:0;transform:translateY(6px)}}
-@keyframes ezPulse{0%{opacity:.8;transform:scale(.97)}100%{opacity:0;transform:scale(1.06)}}
-@media(prefers-reduced-motion:reduce){#ezTour,#ezTour *,#ezTour i::after{animation:none!important;transition:none!important}}#ezTour[hidden]{display:none}
-#ezTour i{position:fixed;border:2px solid #fff;border-radius:10px;box-shadow:0 0 0 9999px #0009;pointer-events:none}
-#ezTour>div{position:fixed;width:min(290px,calc(100vw - 16px));box-sizing:border-box;padding:12px;background:var(--bg-surface);color:var(--text-main);border:1px solid var(--border-strong);border-radius:12px;font:14px/1.45 Inter,sans-serif}
-#ezTour p{margin:0 0 10px}#ezTour div div{display:flex;align-items:center;gap:8px}#ezTour small{margin-right:auto}
-#ezTour button{font:600 13px Inter,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-main);cursor:pointer}
-#ezTour button.main{background:var(--accent);border-color:var(--accent);color:var(--bg-canvas)}
+#ezTour{animation:ezFade .25s ease-out}@keyframes ezFade{from{opacity:0}}
+@media(prefers-reduced-motion:reduce){#ezTour,#ezTour *{animation:none!important;transition:none!important}}
 </style>
 <script type="text/fcs">
 (function(){
@@ -13898,30 +13891,42 @@ function setMode(on,save=true){
   window.applyResponsiveScale();
   if(save)try{localStorage.setItem('fcs_ui',on?'ez':'studio');}catch(e){}
 }
-/* ===== tour giao diện Cơ bản ===== */
-const tMask=mk('div',{id:'ezTour',hidden:true},document.body),tHole=mk('i',{},tMask),tCard=mk('div',{role:'dialog'},tMask),tText=mk('p',{},tCard),tRow=mk('div',{},tCard);
+/* ===== tour giao diện Cơ bản (dùng chung kiểu dáng với tour Chuyên nghiệp) ===== */
+const tMask=mk('div',{id:'ezTour',className:'tour-root',hidden:true,role:'dialog'},document.body);
+tMask.innerHTML='<div class="tour-block"></div><div class="tour-spot"></div><div class="tour-card"><button type="button" class="tour-x" aria-label="Đóng">×</button><h4></h4><p></p><div class="tour-foot"><div class="tour-dots"></div><button type="button" class="tour-skip"></button><button type="button" class="btn btn-ghost sm"></button><button type="button" class="btn btn-purple sm"></button></div></div>';
+const tQ=q=>tMask.querySelector(q),tHole=tQ('.tour-spot'),tCard=tQ('.tour-card'),tPrev=tQ('.btn-ghost'),tNext=tQ('.btn-purple');
 let step=0;
 const STEPS=[
-  [()=>comp,'Gõ tin rồi nhấn Enter. Ba nút bên cạnh gửi nhanh ảnh, sticker, tin thoại.','Type and press Enter. The three buttons send a photo, sticker or voice message.'],
-  [()=>main.querySelector('#previewArea [data-n]'),'Chạm vào tin để sửa chữ, đổi người gửi, di chuyển hoặc xoá.','Tap a message to edit, change sender, move or delete it.'],
-  [()=>kBtn,'Thêm ảnh, cuộc gọi, mốc giờ… Cũng có thể bấm dấu + giữa hai tin để chèn.','Add photos, calls, timestamps… or use the + between two messages.'],
-  [()=>[...bar.children].find(b=>b.title==='Chọn nhiều'||b.title==='Select'),'Chọn nhiều tin để xoá, chuyển màn hoặc đổi người gửi một lượt.','Select several messages to delete, move or reassign at once.'],
-  [()=>proB,'Nút này sang giao diện Chuyên nghiệp, soạn bằng kịch bản.','Switch to Pro mode and write with a script.']];
+  [()=>comp,['Nhắn tin','Gõ vào ô dưới cùng rồi nhấn <b>Enter</b>. Ảnh, sticker và tin thoại có nút riêng ngay bên cạnh. Bấm vào ảnh đại diện để đổi người gửi.'],['Send messages','Type below and press <b>Enter</b>. Photos, stickers and voice messages have their own buttons. Tap the avatar to switch sender.']],
+  [()=>main.querySelector('#previewArea [data-n]'),['Sửa tin','Bấm vào tin nào là sửa được tin đó: đổi chữ, đổi người gửi, dời lên xuống hoặc xoá.'],['Edit messages','Tap any message to change its text or sender, move it or delete it.']],
+  [()=>kBtn,['Thêm kiểu tin khác','Video, cuộc gọi, bình chọn, mốc giờ… đều ở đây. Muốn chèn vào giữa, bấm dấu <b>+</b> giữa hai tin.'],['More message types','Videos, calls, polls and timestamps live here. To insert in between, use the <b>+</b> between two messages.']],
+  [()=>[...bar.children].find(b=>b.title==='Chọn nhiều'||b.title==='Select'),['Chọn nhiều tin','Đánh dấu vài tin rồi xoá, chuyển sang màn khác hoặc đổi người gửi cùng một lúc.'],['Select several','Mark a few messages, then delete them, move them or change their sender together.']],
+  [()=>proB,['Chế độ Chuyên nghiệp','Hợp khi bạn muốn viết cả đoạn chat bằng kịch bản. Chuyển qua lại lúc nào cũng được.'],['Pro mode','Handy for writing a whole chat as a script. You can switch back any time.']]];
 const tEnd=()=>{tMask.hidden=true;try{localStorage.setItem('fcs_ez_tour','1');}catch(e){}};
 function tShow(){
   if(tMask.hidden)return;
-  const [get,vi,en]=STEPS[step],isEn=window.uiLang&&uiLang()==='en',el=get();
+  const st=STEPS[step],isEn=window.uiLang&&uiLang()==='en',c=st[isEn?2:1],el=st[0]();
+  tQ('h4').innerHTML=c[0];tQ('p').innerHTML=c[1];
+  tQ('.tour-dots').innerHTML=STEPS.map((_,k)=>`<i class="${k===step?'on':''}"></i>`).join('');
+  tQ('.tour-skip').textContent=isEn?'Skip':'Bỏ qua';tPrev.textContent=isEn?'Back':'Quay lại';
+  tPrev.style.visibility=step?'visible':'hidden';
+  tNext.textContent=step===STEPS.length-1?(isEn?'Done':'Xong'):(isEn?'Next':'Tiếp theo');
   el?.scrollIntoView({block:'nearest'});
-  const r=el?el.getBoundingClientRect():{left:innerWidth/2,top:innerHeight/2,width:0,height:0,bottom:innerHeight/2};
-  Object.assign(tHole.style,{left:r.left-4+'px',top:r.top-4+'px',width:r.width+8+'px',height:r.height+8+'px'});
-  tText.textContent=isEn?en:vi;tText.style.animation='none';void tText.offsetWidth;tText.style.animation='';tRow.innerHTML='';
-  mk('small',{textContent:(step+1)+'/'+STEPS.length},tRow);
-  btn(isEn?'Skip':'Bỏ qua',tEnd,tRow);
-  btn(step<STEPS.length-1?(isEn?'Next':'Tiếp'):(isEn?'Done':'Xong'),()=>{if(++step<STEPS.length)tShow();else tEnd();},tRow,'main');
-  const w=tCard.offsetWidth,h=tCard.offsetHeight;
-  tCard.style.left=Math.max(8,Math.min(r.left+r.width/2-w/2,innerWidth-w-8))+'px';
-  tCard.style.top=Math.max(8,Math.min(r.bottom+h+16<innerHeight?r.bottom+12:r.top-h-12,innerHeight-h-8))+'px';
+  const r=el?.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,cw=tCard.offsetWidth,ch=tCard.offsetHeight,pad=6,gap=16;
+  tHole.classList.toggle('none',!r);
+  if(r)Object.assign(tHole.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
+  let x=(vw-cw)/2,y=(vh-ch)/2;
+  if(r){
+    if(r.right+gap+cw<=vw-12){x=r.right+gap;y=r.top;}
+    else if(r.bottom+gap+ch<=vh-12){x=r.left;y=r.bottom+gap;}
+    else if(r.top-gap-ch>=12){x=r.left;y=r.top-gap-ch;}
+    else y=vh-ch-16;
+  }
+  tCard.style.left=Math.min(Math.max(12,x),vw-cw-12)+'px';tCard.style.top=Math.min(Math.max(12,y),vh-ch-12)+'px';
 }
+tPrev.onclick=()=>{step--;tShow();};
+tNext.onclick=()=>{if(++step<STEPS.length)tShow();else tEnd();};
+tQ('.tour-skip').onclick=tQ('.tour-x').onclick=tEnd;
 function tStart(){if(!document.body.classList.contains('ez'))return;shut();close();if(picking)setPicking(false);step=0;tMask.hidden=false;tShow();}
 const tB=btn('Hướng dẫn',tStart,bar,'ghost iconly','compass');tB.setAttribute('aria-label','Hướng dẫn');proB.after(tB);
 addEventListener('resize',tShow);
