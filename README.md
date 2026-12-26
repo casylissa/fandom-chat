@@ -1,57 +1,44 @@
 # Fandom Chat Studio
 
-Tạo ảnh đoạn chat giả cho fandom, truyện chat và roleplay ngay trên trình duyệt. Gõ tin nhắn, chọn giao diện, rồi xuất ảnh 1080×1920.
+Make fake chat screenshots for fandoms, chat stories and roleplay, right in your browser. Type your messages, pick a style, and export 1080×1920 images.
 
-## Xem trước
+**[Try it now](https://casylissa.github.io/fandom-chat/)** · **[▶ Watch the preview](https://casylissa.github.io/fandom-chat/web%20app%20preview.mp4)**
 
-<!-- Dán link video GitHub vào đúng dòng dưới, thay cho dòng này -->
-[▶ Xem video](./web%20app%20preview.mp4)
+## Features
 
-## Tính năng
+- **15 chat styles:** Joylada, Fake Chat, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk, X (Twitter), Honkai Impact 3rd, Genshin Impact, Honkai: Star Rail.
+- **Two modes:** *Basic* to type and edit messages right on the chat, *Pro* to write a whole chat as a script.
+- **Many message types:** images, videos, stickers, GIFs, voice messages, calls, files, locations, contacts, links, polls, replies, reactions and delivery statuses.
+- **Multiple screens:** add or split screens, or let the app split them when messages overflow.
+- **Export:** download images one by one or as a single ZIP, and choose which screens to export.
+- **Autosave** in your browser, with undo and redo.
+- **English and Vietnamese interface.**
 
-- **14 giao diện:** Joylada, Fake Chat, Messenger, Telegram, Zalo, Discord, iMessage, WhatsApp, Instagram, LINE, KakaoTalk, Honkai Impact 3rd, Genshin Impact, Honkai: Star Rail.
-- **Hai chế độ:** *Cơ bản* để gõ và sửa tin ngay trên khung chat, *Chuyên nghiệp* để viết cả đoạn chat bằng kịch bản.
-- **Nhiều kiểu tin:** ảnh, video, sticker, GIF, tin thoại, cuộc gọi, file, vị trí, danh bạ, link, bình chọn, trả lời, cảm xúc, trạng thái gửi.
-- **Nhiều màn hình:** thêm, tách hoặc tự chia màn khi tin bị tràn.
-- **Xuất ảnh:** tải từng ảnh hoặc gộp một file ZIP, chọn được màn cần xuất.
-- **Tự động lưu** trong trình duyệt, hoàn tác và làm lại.
-- **Giao diện tiếng Việt và tiếng Anh.**
+## Usage
 
-## Cách dùng
+Open the [web app](https://casylissa.github.io/fandom-chat/). Nothing to install.
 
-Không cần cài đặt hay build. Tải repo về rồi mở `index.html` bằng trình duyệt.
-
-Một số tính năng đọc file trong thư mục `asset/` (ví dụ bộ nhân vật HI3, Genshin, HSR) nên cần chạy qua máy chủ cục bộ:
-
-```bash
-python -m http.server 8000
-```
-
-Sau đó mở <http://localhost:8000>.
-
-Một số thư viện và font được tải từ CDN, nên cần có mạng.
-
-## Cú pháp kịch bản
+## Script syntax
 
 ```text
-[Hôm nay 09:00]
-[Nam]: Hôm nay họp lúc 14:00 nhé!
-[Tôi]: [reply: 1] Dạ em nhớ rồi [seen: Nam]
-[Linh]: **In đậm**, _in nghiêng_, @Nam [react: 👍]
-[Linh]: [sticker: 🦊]
-[Nam]: [poll: Đi đâu? | 12 | Lẩu - 5 | Nướng - 7]
+[Today 09:00]
+[Alex]: Team sync is at 2:00 PM today!
+[Me]: [reply: 1] Got it [seen: Alex]
+[Lily]: **Bold**, _italic_, @Alex [react: 👍]
+[Lily]: [sticker: 🦊]
+[Alex]: [poll: Where to? | 12 | Hotpot - 5 | BBQ - 7]
 ===
-[Tôi]: Sang màn hình mới
+[Me]: This is a new screen
 ```
 
-## Cấu trúc
+## Project structure
 
 ```text
-index.html      Toàn bộ ứng dụng
-asset/          Favicon, font và bộ nhân vật
-web app preview.mp4   Video giới thiệu
+index.html            The whole app
+asset/                Favicon, fonts and character sets
+web app preview.mp4   Preview video
 ```
 
-## Lưu ý
+## Disclaimer
 
-Công cụ dành cho sáng tác và giải trí. Đừng dùng để giả mạo người thật, lừa đảo hay bôi nhọ. Tên, logo, nhân vật và font của các ứng dụng và trò chơi thuộc về chủ sở hữu tương ứng; dự án này không liên kết với họ.
+This tool is for creative work and entertainment. Do not use it to impersonate real people, scam or defame anyone. App and game names, logos, characters and fonts belong to their respective owners; this project is not affiliated with them.
