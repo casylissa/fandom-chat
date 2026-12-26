@@ -13650,13 +13650,10 @@ body.ez #charLibModal,body.ez #cropModal{z-index:1000!important}
 #ezComp input{flex:1;min-width:0;max-width:640px;height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--border-strong);background:var(--bg-input);color:var(--text-main);font:16px Inter,sans-serif}
 #ezComp{justify-content:center;position:relative}
 #ezComp select{pointer-events:none}
-#ezWhoBar{position:absolute;left:0;right:0;bottom:100%;z-index:160;display:flex;gap:4px;justify-content:safe center;overflow-x:auto;padding:8px 12px;background:var(--bg-panel);border-top:1px solid var(--border);scrollbar-width:none}
-#ezWhoBar[hidden]{display:none}
-#ezWhoBar button{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:64px;padding:7px 2px 5px;border:1px solid transparent;border-radius:12px;background:none;color:var(--text-main);font:600 11px/1.1 Inter,sans-serif;cursor:pointer}
-#ezWhoBar button:hover{background:var(--bg-hover)}
-#ezWhoBar button[aria-selected="true"]{background:var(--accent-soft);color:var(--accent-strong);border-color:var(--accent)}
-#ezWhoBar b{position:relative;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;overflow:hidden}
-#ezWhoBar span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#ezUI #ezMenu.who.comp{width:220px;max-height:min(420px,70vh);overflow:auto;background:var(--bg-panel);backdrop-filter:none;opacity:1}
+#ezUI #ezMenu.who.comp>*{opacity:1}
+#ezMenu.comp hr{flex:none;border:0;border-top:1px solid var(--border);margin:4px 6px}
+#ezMenu.comp span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #ezComp .ezq{flex:none;display:grid;place-items:center;width:36px;height:40px;padding:0;border:0;background:none;color:var(--text-main);cursor:pointer}
 #ezComp .ezq svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 @media(max-width:420px){#ezComp{gap:4px;padding-left:8px;padding-right:8px}#ezComp .ezq{width:30px}}
@@ -14344,20 +14341,34 @@ sel0.onfocus=sel0.onpointerdown=()=>{if(sel0.options.length!==users.length||[...
 sel0.onchange=()=>{syncWho();txt.focus();};txt.onfocus=()=>{close();syncWho();};
 txt.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'&&!e.isComposing){e.preventDefault();send();}};go.onclick=send;
 setTimeout(syncWho,400);
-const whoBar=mk('div',{id:'ezWhoBar',hidden:true,role:'listbox',ariaLabel:'Người gửi'},comp);
-const whoClose=()=>{whoBar.hidden=true;who.setAttribute('aria-expanded','false');};
+/* menu người gửi: cùng kiểu #ezMenu khi bấm ava trên tin, xổ lên từ ô nhập */
+const whoOpened=()=>!menu.hidden&&menu.dataset.mode==='comp';
+const whoClose=()=>{if(whoOpened())menu.hidden=true;who.setAttribute('aria-expanded','false');};
+const compIx=()=>users.findIndex(u=>u.name===sel0.value);
+const compAva=mk('input',{type:'file',accept:'image/*',hidden:true},ui);
+compAva.onchange=async()=>{const i=compIx();if(i<0)return;await uploadAvatar(i,compAva);syncWho();sync();};
 function whoOpen(){
-  syncWho();close();shut();
-  whoBar.innerHTML=users.map((u,i)=>`<button type="button" role="option" data-i="${i}" aria-selected="${u.name===sel0.value}">${face(u.name)}<span>${esc(u.name)}</span></button>`).join('');
-  whoBar.hidden=false;who.setAttribute('aria-expanded','true');
-  whoBar.querySelector('[aria-selected="true"]')?.focus({preventScroll:true});
+  close();shut();syncWho();
+  menu.innerHTML='';menu.dataset.mode='comp';menu.className='who comp';menu.style.cssText='';
+  const add=(html,fn,cls)=>mk('button',{type:'button',className:'ezb'+(cls||''),innerHTML:html,onclick:()=>{whoClose();fn();}},menu);
+  users.forEach(u=>add(face(u.name)+`<span>${esc(u.name)}</span>`,()=>{sel0.value=u.name;syncWho();txt.focus();},u.name===sel0.value?' on':''));
+  mk('hr',{},menu);
+  add(ic('plus')+'<span>Thêm nhân vật</span>',()=>{addUser();sel0.innerHTML='';syncWho();sel0.value=users[users.length-1].name;syncWho();sync();whoOpen();});
+  add(ic('image')+'<span>Tải ava mới…</span>',()=>compAva.click());
+  add(ic('user')+'<span>Chọn ava từ thư viện</span>',()=>openCharLib(compIx()));
+  menu.hidden=false;who.setAttribute('aria-expanded','true');
+  const r=who.getBoundingClientRect();
+  menu.style.left=Math.max(6,Math.min(r.left,innerWidth-menu.offsetWidth-6))+'px';
+  menu.style.top=Math.max(6,r.top-menu.offsetHeight-10)+'px';
 }
-sel0.tabIndex=-1;who.tabIndex=0;who.setAttribute('role','button');who.setAttribute('aria-haspopup','listbox');who.setAttribute('aria-expanded','false');who.setAttribute('aria-label','Người gửi');
-who.addEventListener('click',e=>{if(whoBar.contains(e.target))return;e.preventDefault();whoBar.hidden?whoOpen():whoClose();});
-who.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();whoBar.hidden?whoOpen():whoClose();}});
-whoBar.onclick=e=>{const b=e.target.closest('button');if(!b)return;sel0.value=users[b.dataset.i].name;syncWho();whoClose();txt.focus();};
-document.addEventListener('pointerdown',e=>{if(!who.contains(e.target)&&!whoBar.contains(e.target))whoClose();},true);
+/* ava đổi từ thư viện → khung xem trước vẽ lại → cập nhật ava ở ô nhập */
+new MutationObserver(()=>syncWho()).observe(area,{childList:true});
+sel0.tabIndex=-1;who.tabIndex=0;who.setAttribute('role','button');who.setAttribute('aria-haspopup','menu');who.setAttribute('aria-expanded','false');who.setAttribute('aria-label','Người gửi');
+who.addEventListener('click',e=>{e.preventDefault();whoOpened()?whoClose():whoOpen();});
+who.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();whoOpened()?whoClose():whoOpen();}});
+document.addEventListener('pointerdown',e=>{if(!who.contains(e.target)&&!menu.contains(e.target))whoClose();},true);
 addEventListener('keydown',e=>{if(e.key==='Escape')whoClose();});
+addEventListener('resize',whoClose);
 /* ===== gửi nhanh ảnh / sticker / tin thoại ===== */
 const toEnd=()=>setTimeout(()=>{const a=area.querySelectorAll('#previewArea [data-n]');a[a.length-1]?.scrollIntoView({block:'center'});},80);
 function quick(k,tok){
