@@ -11881,6 +11881,21 @@ document.addEventListener('click', e => {
 
   /* ---------- 1. Khớp nguyên văn (đã chuẩn hoá khoảng trắng) ---------- */
   const EN = {
+    'Nhiệm vụ (HSR)': 'Quest (HSR)',
+    'Lựa chọn (HSR)': 'Choices (HSR)',
+    '✨ Chuẩn hoá': '✨ Tidy up',
+    '==== khoá': '==== lock',
+    'Ngắt màn khoá: Tự xếp không động vào': 'Locked screen break: Auto fit leaves it alone',
+    'Chuẩn hoá kịch bản': 'Tidy up script',
+    'Áp dụng': 'Apply',
+    'Tên chưa có': 'New names',
+    'Dòng chưa rõ của ai': 'Lines without a sender',
+    'Mới · trái': 'New · left',
+    'Mới · phải': 'New · right',
+    'Không phải tên': 'Not a name',
+    'Để nguyên': 'Keep as is',
+    'Xem & chuẩn hoá': 'Review & tidy up',
+    'Kịch bản đã đúng cú pháp': 'The script syntax is already correct',
     'Mặt cười & cảm xúc': 'Smileys & emotion',
     'Người & cử chỉ': 'People & gestures',
     'Động vật & thiên nhiên': 'Animals & nature',
@@ -12074,6 +12089,11 @@ document.addEventListener('click', e => {
 
   /* ---------- 2. Khớp theo mẫu (toàn chuỗi) ---------- */
   const RE = [
+    [/^Là (.+)$/, 'Is $1'],
+    [/^Lời của (.+)$/, 'Said by $1'],
+    [/^Thay đổi \((\d+)\)$/, 'Changes ($1)'],
+    [/^(\d+) dòng chưa đúng cú pháp$/, '$1 lines with wrong syntax'],
+    [/^Đã chuẩn hoá (\d+) dòng$/, 'Tidied up $1 lines'],
     [/^Đã lưu tự động \((.+)\)$/, 'Auto-saved ($1)'],
     [/^Trạng thái tin(: .+)?$/, 'Message status$1'],
     [/^Tin nhắn số (\d+)$/, 'Message no. $1'],
@@ -14349,7 +14369,7 @@ function openTypes(){
   ['Cuộc gọi','call:phone:Gọi thoại|videocall:vcall:Gọi video|missed:missed:Cuộc gọi nhỡ'],
   ['Hệ thống','date:clock:Mốc giờ|sys:bell:Thông báo|divider:divider:Vạch chia|pin:tack:Ghim']]
   .forEach(([title,items])=>{mk('h4',{textContent:title},types);const g=mk('div',{className:'g'},types);items.split('|').forEach(x=>{const [k,i,n]=x.split(':');btn(n,()=>addMsg(k),g,'',i);});});
-  const hsr=[['mission','spark','Nhiệm vụ (quest)'],['select','opts','Chọn đáp án (selector)']].filter(x=>hsrOk(x[0]));
+  const hsr=[['mission','spark','Nhiệm vụ (HSR)'],['select','opts','Lựa chọn (HSR)']].filter(x=>hsrOk(x[0]));
   if(hsr.length){mk('h4',{textContent:'Honkai: Star Rail'},types);const hg=mk('div',{className:'g'},types);hsr.forEach(([k,i,n])=>btn(n,()=>addMsg(k),hg,'',i));}
   types.hidden=false;state();
 }
