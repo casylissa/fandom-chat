@@ -26,7 +26,6 @@
     --text-muted: #747a94;
     --accent: #9d93ff;
     --accent-strong: #b6afff;
-    --accent-blue: #5aa9ff;
     --accent-soft: rgba(157, 147, 255, 0.15);
     --amber: #f5a524;
     --red: #f87171;
@@ -2226,26 +2225,6 @@
   .preset-card > span:last-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .pv { aspect-ratio: 1 / 1.05; border-radius: 8px; }
 
-  /* ---------- CHAT STORY (bóng trắng, đuôi góc trên, avatar 2 bên) ---------- */
-  .phone-mockup.preset-story .chat-body { padding: 40px 30px; gap: 38px; }
-  .phone-mockup.preset-story.inner-only .chat-body { padding: 60px 30px; }
-  .phone-mockup.preset-story .msg-group,
-  .phone-mockup.preset-story.style-top-tail .msg-group { max-width: 90%; gap: 22px; }
-  .phone-mockup.preset-story.style-top-tail .msg-row { gap: 26px; }
-  .phone-mockup.preset-story.style-top-tail .avatar-container { width: 120px; height: 120px; margin-top: 0; }
-  .phone-mockup.preset-story .sender-name {
-    font-size: 27px; font-weight: 600; color: #ffffff;
-    margin: 0 4px 6px; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.65);
-  }
-  .phone-mockup.light.preset-story .sender-name { color: #3a3d4a; text-shadow: none; }
-  .phone-mockup.preset-story.style-top-tail .bubble { border-radius: 50px !important; padding: 26px 42px; line-height: 1.38; }
-  .phone-mockup.preset-story.style-top-tail .msg-group.left .bubble:not(.media):not(.big) { border-top-left-radius: 50px !important; }
-  .phone-mockup.preset-story.style-top-tail .msg-group.right .bubble:not(.media):not(.big) { border-top-right-radius: 50px !important; }
-  .phone-mockup.preset-story .top-tail-svg { width: 40px; height: 30px; top: -2px; }
-  .phone-mockup.preset-story .msg-group.left .top-tail-svg { left: -10px; }
-  .phone-mockup.preset-story .msg-group.right .top-tail-svg { right: -10px; }
-  .phone-mockup.light.preset-story .bubble:not(.media):not(.big) { box-shadow: 0 2px 6px rgba(40, 30, 80, 0.12); }
-
   /* ===== JOYLADA: avatar to; tin gộp nhóm chỉ hiện 1 avatar + tên ở trên cùng, tin tách rời hiện từng avatar ===== */
   .phone-mockup.preset-default .msg-group { max-width: 88%; gap: 18px; }
   .phone-mockup.preset-default .msg-row { gap: 24px; }
@@ -2681,6 +2660,8 @@
   .hi3-tm { position: absolute; bottom: 0; white-space: nowrap; font-size: 26px; line-height: 1; font-weight: 500; color: #d6e6f6; text-shadow: 0 2px 3px rgba(0, 30, 70, 0.45); pointer-events: none; }
   .phone-mockup.preset-hi3 .msg-group.left .hi3-tm { left: 100%; margin-left: 18px; }
   .phone-mockup.preset-hi3 .msg-group.right .hi3-tm { right: 100%; margin-right: 18px; }
+  .phone-mockup.preset-hi3 .hi3-tm { line-height: 1.35; } /* "đã sửa" và giờ không dính nhau */
+  .phone-mockup.preset-hi3 .msg-group.right .hi3-tm { text-align: right; }
   .phone-mockup.preset-hi3:not(.hide-tm) .msg-group { max-width: 88%; }
   .hide-tm .hi3-tm { display: none; }
   .phone-mockup.preset-hi3 .reply-box b { color: #1b2d44; opacity: 1; }
@@ -3268,7 +3249,6 @@
 
 
   /* Bubble dùng cùng một hệ số bề ngang cho mọi bên: tối đa 80% màn hình (864px/1080px), không tính avatar */
-  .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) { --bubble-max: 80%; }
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.left,
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .msg-group.right { max-width: 100%; }
   .phone-mockup:is(.preset-imessage, .preset-whatsapp, .preset-instagram, .preset-line, .preset-kakao, .preset-x) .bubble-wrapper { max-width: calc(1080px * 0.8); }
@@ -3355,7 +3335,6 @@
   }
 
   /* Khung tin trực quan: thu padding, hàng nút (người gửi + trả lời/cảm xúc/sửa/trạng thái) luôn nằm 1 dòng */
-  #visEd .vscr-b { padding: 0 6px 2px; }
   #visEd .vr { padding: 8px 9px !important; }
   .vr.vs, .vr.vn { border-left-width: 3px; }
   #visEd .vfs.vact { flex-wrap: nowrap; gap: 5px; }
@@ -3368,7 +3347,6 @@
   #visEd .vfs.vact .vwho { flex: 1 1 0; min-width: 0; max-width: none; width: auto; }
   #visEd .vfs .vi { flex: none; width: 38px; min-width: 38px !important; }
   
-  #visEd .vtools button { flex: 1 1 0; min-width: 0; padding: 0 8px; font-size: 12.5px; white-space: nowrap; }
   @media (max-width: 899px) { #visEd { margin: 0 -4px; } }
 
   /* ===== TOUR HƯỚNG DẪN ===== */
@@ -3471,9 +3449,6 @@
   .vins:hover::before, .vins:hover::after { border-top-color: var(--accent); }
   @media (max-width: 899px) { .vins { min-height: 34px; } .vins button { min-height: 32px; padding: 0 14px; font-size: 12px; } }
 
-  .vscr.vflash { animation: vflash 1.2s ease-out; }
-  .vr.vflash { animation: vflash 1.4s ease-out; }
-  @keyframes vflash { 0% { box-shadow: 0 0 0 2px var(--accent); } 100% { box-shadow: 0 0 0 0 transparent; } }
   /* Bấm vào xem trước → nhảy tới phần sửa: gợi ý khi rê chuột + nháy vùng đích */
   @media (hover: hover) {
     #previewArea [data-n], #previewArea [data-x], #previewArea .pinbar, #previewArea .zl-pin, #previewArea .tg-pin, #previewArea .hsr-sel, #previewArea .chat-header-title, #previewArea .chat-header-sub, #previewArea .header-group-avatar { cursor: pointer; }
@@ -3597,7 +3572,6 @@
   .phone-mockup.preset-whatsapp .msg-row .bubble-box:has(.reacts) { margin-bottom: 80px; }
   .phone-mockup.preset-whatsapp .bubble :is(.wa-sp, .wa-meta) { font-size: 34px; }
   /* ===== WhatsApp: ghi âm, file, trả lời, bình chọn ===== */
-  .phone-mockup.preset-whatsapp .bubble.wavoice { width: 865px; max-width: 100%; }
   .wa-voice { display: flex; align-items: center; gap: 34px; padding: 12px 18px 0; }
   .wa-vav { position: relative; width: 140px; height: 140px; flex: none; }
   .wa-vav img[src^="data:image/svg"], .wap-v img[src^="data:image/svg"] { filter: brightness(.6) saturate(1.5); }
@@ -3647,26 +3621,10 @@
 .vr select{width:auto;min-width:96px;flex:0 0 auto}
 .vr input[type=text]{flex:1;min-width:140px}
 .vr .vb{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:36px;border:1px solid var(--border-strong);border-radius:8px;background:var(--bg-input);color:var(--text-main);cursor:pointer}
-.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}.vt{font-weight:700;color:var(--accent-strong);white-space:nowrap}.vr.typ input.vf{flex:1 1 120px}.vr.sep{background:transparent;border:1px dashed var(--accent);justify-content:center;color:var(--accent-strong);font-weight:700}
-.vr.raw input{font-family:ui-monospace,monospace;font-size:12px}
-.vr.sel{flex-direction:column;align-items:stretch}
-.vr.sel small{color:var(--text-muted)}
-.vadd{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-.vscr{background:var(--bg-surface);border:1px solid var(--border);border-radius:var(--radius-lg);margin-bottom:10px;transition:border-color .15s}
-.vscr:hover{border-color:var(--border-strong)}
-.vscr-h{display:flex;align-items:center;gap:8px;padding:12px 12px 12px 14px;cursor:pointer;user-select:none;position:sticky;top:0;z-index:2;background:var(--bg-surface);border-radius:var(--radius-lg);font-size:12.5px;font-weight:700;color:var(--text-main)}
+.vr .vb.on{background:var(--accent-soft);border-color:var(--accent)}
 .vr.w-na{border-style:dashed!important;border-left-color:var(--border-strong)!important}
 .vr.w-na>:not(.vh):not(.vna){opacity:.5}
-.vna,.vna-bd{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11.5px;font-weight:500}.vna{margin:0 0 6px}
-.vna-bd{padding:2px 8px;border:1px solid var(--border);border-radius:99px}
-.vscr-h small{font-size:11.5px;font-weight:500;color:var(--text-muted)}.vscr-sp{flex:1}
-.vscr-h::after{content:"";flex:none;width:16px;height:16px;margin:0 2px;background:var(--text-muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") center/contain no-repeat;transform:rotate(180deg);transition:transform .15s}
-.vscr.col>.vscr-h::after{transform:none}
-.vscr:not(.col)>.vscr-h{border-radius:calc(var(--radius-lg) - 1px) calc(var(--radius-lg) - 1px) 0 0}.vscr.vscr-stuck>.vscr-h{border-radius:0;background:transparent;box-shadow:inset 0 18px 0 0 var(--bg-panel),0 -18px 0 1px var(--bg-panel)}.vscr.vscr-stuck>.vscr-h::before{content:"";position:absolute;inset:0 -1px;border-radius:var(--radius-lg);border:1px solid var(--border);background:var(--bg-surface);z-index:-1}
-.vscr-x{flex:none;width:28px;height:28px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--text-muted);cursor:pointer}
-.vscr-x:hover{background:var(--bg-hover);color:var(--red)}.vscr-x svg{width:15px;height:15px}
-.vscr-bd{font-size:11px;font-weight:700;color:var(--red);background:rgba(248,113,113,.14);border-radius:999px;padding:2px 8px}
-.vscr-b{padding:0 10px 2px}.vscr.col .vscr-b{display:none}
+.vna{display:flex;align-items:center;gap:5px;color:var(--text-muted);font-size:11.5px;font-weight:500}.vna{margin:0 0 6px}
 #scriptBox{display:flex;flex-direction:column}
 .sbar{display:flex;align-items:center;gap:6px;margin-bottom:8px}
 .sbar-t{flex:1;min-width:0;text-align:left;background:transparent;border:0;padding:4px 2px;font:inherit;font-size:12.5px;font-weight:700;color:var(--text-main);cursor:pointer}
@@ -3678,23 +3636,8 @@
 .sgrip{height:16px;display:flex;align-items:center;justify-content:center;cursor:ns-resize;touch-action:none;user-select:none}
 .sgrip i{width:38px;height:4px;border-radius:2px;background:var(--border-strong);transition:background .15s}
 .sgrip:hover i{background:var(--accent)}
-.vr.w-hid{outline:2px solid var(--red)}.vr.w-cut{outline:2px solid var(--amber)}
-.vwn{font-size:12px;font-weight:700;margin-bottom:6px;color:#fca5a5}.vr.w-cut .vwn{color:var(--amber)}
 .chk-badge{margin-left:8px;color:#f87171;font-weight:700}.chk-badge[hidden]{display:none}
-.vsug{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:2px 0 8px;padding:8px 10px;border:1px dashed var(--amber);border-radius:10px;background:rgba(245,165,36,.09);color:var(--text-main);font-size:12.5px;line-height:1.4}
-.vsug span{flex:1 1 180px;min-width:0}.vsug.vsug-hl{animation:vflash 1.5s ease-out}
-.vsug button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--amber);border-radius:8px;background:transparent;color:var(--amber);font-weight:700;cursor:pointer}
-.vtools{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
-.vauto{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 8px;padding:10px 12px;border:1px dashed var(--accent);border-radius:10px;background:var(--accent-soft);font-size:12.5px;line-height:1.4}.vauto[hidden]{display:none}.vauto span{flex:1 1 200px;min-width:0}.vauto button{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border:1px solid var(--accent);border-radius:8px;background:transparent;color:var(--accent-strong);font-weight:700;cursor:pointer}.vauto button svg{width:16px;height:16px}.vauto .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}
-.vauto>span,.vsug>span{flex:1 1 100%!important}
-.vauto>button,.vsug>button{order:2}
-.vauto>.vsug-auto,.vsug>.vsug-auto{order:1;margin-right:auto}
-.vauto>.vsug-auto+*,.vauto>span+button:not(.vsug-auto),.vsug>span+button:not(.vsug-auto){margin-left:auto}
-.vtools button{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:6px;min-height:38px;padding:0 10px;border:1px solid var(--border-strong);border-radius:10px;background:var(--bg-input);color:var(--text-sub);font-weight:600;cursor:pointer}
-.vtools button:hover{border-color:var(--accent);color:var(--accent-strong)}.vtools button svg{width:16px;height:16px}
-.vsug .vsug-auto{border-color:var(--border-strong);color:var(--text-sub);font-weight:600}.vsug button svg{width:16px;height:16px}.vsug button:hover{background:rgba(245,165,36,.16)}
 .chk-split{margin-left:8px;padding:2px 9px;border:1px solid var(--amber);border-radius:99px;background:transparent;color:var(--amber);font-size:11.5px;font-weight:700;cursor:pointer}.chk-split[hidden]{display:none}.chk-split:hover{background:rgba(245,165,36,.16)}
-.vadd button{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-width:110px;min-height:38px;border:1px dashed var(--accent);border-radius:10px;background:transparent;color:var(--accent-strong);font-weight:600;cursor:pointer}
 @media(max-width:899px){.vr .vb{min-height:40px}.vr select,.vr input[type=text]{min-height:40px;font-size:14px;padding-left:8px;padding-right:8px}.vh select{background-position:right 4px center;padding-right:18px}}
 .vr{display:block!important;padding:10px!important}
 .vr.vs{border-left:4px solid var(--accent)}.vr.vn{border-left:4px solid var(--amber);background:rgba(245,165,36,.06)}
@@ -4093,7 +4036,7 @@ window.ScriptOps=(function(){
   const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
   const names=()=>(users||[]).map(u=>u.name);
   const isHsr=()=>typeof currentPreset!=='undefined'&&currentPreset==='hsr';
-  let L=[],rxOpen=-1,rpOpen=-1,stOpen=-1;const colS=new Set();
+  let L=[],rxOpen=-1,rpOpen=-1,stOpen=-1;
   const pre=()=>typeof currentPreset!=='undefined'?currentPreset:'default';
   const SC=lines=>scanScript(lines.join('\n'),pre());
   const NOREP=['typing','unsent','poll'];
@@ -4152,19 +4095,14 @@ window.ScriptOps=(function(){
       h+=`<div data-l="${i}" class="vr ${T.s?'vs':'vn'}${unsupported(o.k)?' w-na':''}"${selfN?` data-n="${selfN}"`:''}><div class="vh">${selfN?`<span class="vidx" title="Tin nhắn số ${selfN}">#${selfN}</span>`:''}${typeSel}${ctl}</div>${unsupported(o.k)?'<div class="vna">'+WARN+'<span>Không hiện ở giao diện này</span></div>':''}${styRow}${fl?`<div class="vfs vtx${o.k==='mission'?' vmis':''}">${fl}${fb}</div>`:''}${act?`<div class="vfs vact">${act}</div>`:''}${stRow}${ch}${rp}</div>`;
       return h;
     };
-    const S=segs();
-    S.forEach((g,si)=>{
-      let rows='',cnt=0,last=g.a-1,first=true;
+    segs().forEach((g,si)=>{
+      let first=true;
       for(let i=g.a;i<g.b;i++){
         if(!L[i].trim())continue;
-        last=i;if(sc.meta[i])cnt++;
-        rows+=rowHTML(L[i],i,first?(si>0?2:0):1,si);first=false;
+        h+=rowHTML(L[i],i,first?(si>0?2:0):1,si);first=false;
       }
-      h+=`<section class="vscr${colS.has(si)?' col':''}" data-s="${si}"><div class="vscr-h" onclick="vis.tg(${si})"><span>Màn hình ${si+1}</span><small>${cnt} tin</small>${(n=>n?`<span class="vna-bd" title="${n} mục không hiện ở giao diện này">${WARN}${n} bị ẩn</span>`:'')(L.slice(g.a,g.b).filter(l=>l.trim()&&unsupported(parse(l).k)).length)}<span class="vscr-bd" hidden></span><span class="vscr-sp"></span>${S.length>1?`<button type="button" class="vscr-x" title="Xoá màn hình này" aria-label="Xoá màn hình ${si+1}" onclick="event.stopPropagation();vis.delScr(${si})">${IC.x}</button>`:''}</div><div class="vscr-b">${rows}<div class="vadd"><button onclick="vis.add(${last})">${IC.plus} Thêm dòng mới</button></div></div></section>`+(si<S.length-1?`<div class="vins"><button type="button" onclick="vis.insScr(${si})" title="Thêm màn hình mới vào giữa màn hình ${si+1} và ${si+2}" aria-label="Thêm màn hình sau màn hình ${si+1}">${IC.plus} Thêm màn</button></div>`:'');
     });
-    box().innerHTML=`<div class="vauto" id="vAuto" hidden></div><div class="vtools"><button type="button" title="Tự tách những màn đang không đủ chỗ cho tới khi vừa" onclick="vis.autoAll()">${IC.split} Tự chia các màn tràn</button><button type="button" title="Bỏ hết các dòng === rồi chia lại để mỗi màn chứa nhiều tin nhất có thể" onclick="vis.reflow()">${IC.join} Chia lại toàn bộ</button></div>`+h+`<div class="vadd vaddscr"><button onclick="vis.addScr()">${IC.plus} Thêm màn hình</button></div>`;
-    paint();
-    vStuck();
+    box().innerHTML=h;
   }
   /* Các màn hình = các đoạn cách nhau bởi dòng === */
   function segs(A){A=A||L;const r=[];let st=0;A.forEach((ln,i)=>{if(/^\s*={3,}\s*$/.test(ln)){r.push({a:st,b:i,brk:i});st=i+1;}});r.push({a:st,b:A.length,brk:-1});return r;}
@@ -4200,63 +4138,12 @@ window.ScriptOps=(function(){
     });
   }
   window.visPivots=pivots;
-  /* Cảnh báo tin bị che / bị cắt (kết quả từ checkScreens) — chỉ sửa DOM, không dựng lại để không mất con trỏ đang gõ */
-  function paint(){
-    const chk=(window.chkGet&&window.chkGet())||[],pv=pivots();
-    box().querySelectorAll('.vscr').forEach(sec=>{
-      const r=chk[+sec.dataset.s],bd=sec.querySelector('.vscr-bd');
-      {const si=+sec.dataset.s,p=pv[si],body=sec.querySelector(':scope > .vscr-b');let sg=body&&body.querySelector(':scope > .vsug');
-        if(p&&body){const key=si+':'+p.n+':'+p.bad;if(!sg){sg=document.createElement('div');sg.className='vsug';}
-          /* gợi ý nằm ngay phía trên tin đầu tiên không đủ chỗ (chỗ sẽ tách), không nằm đầu màn */
-          const prow=body.querySelector(':scope > .vr[data-n="'+p.n+'"]');
-          if(prow){if(sg.parentNode!==body||sg.nextElementSibling!==prow)body.insertBefore(sg,prow);}else if(sg.parentNode!==body)body.insertBefore(sg,body.firstChild);
-          if(window._vsugFocus===si){window._vsugFocus=-1;sg.classList.add('vsug-hl');if(prow)prow.classList.add('vflash');if(sg.scrollIntoView)sg.scrollIntoView({block:'center',behavior:'smooth'});setTimeout(()=>{sg.classList.remove('vsug-hl');if(prow)prow.classList.remove('vflash');},1600);}
-          if(sg.dataset.k!==key){sg.dataset.k=key;sg.innerHTML=`<span>💡 Từ tin #${p.n} trở xuống không đủ chỗ trong màn hình ${si+1} (${p.bad} tin bị che/cắt). Gợi ý: tách sang màn mới từ tin này.</span><button type="button" onclick="vis.splitN(${p.n})">${IC.split} Tách từ tin #${p.n}</button><button type="button" class="vsug-auto" onclick="vis.autoSplit(${si})">Tự tách đến khi vừa</button>`;}}
-        else if(sg)sg.remove();}
-      const nh=r?r.hidden.length:0,nc=r?r.cut.length+r.wide.length:0;
-      if(bd){if(nh||nc){bd.hidden=false;bd.classList.add('warn-ic');bd.textContent=[nh?nh+' bị che':'',nc?nc+' bị cắt':''].filter(Boolean).join(' · ');bd.title=window.chkTitle?chkTitle(r):'';}else{bd.hidden=true;bd.textContent='';}}
-      sec.querySelectorAll('.vr[data-n]').forEach(row=>{
-        const n=+row.dataset.n;let k='';
-        if(r){if(r.hidden.some(x=>x.n===n))k='hid';else if(r.cut.some(x=>x.n===n)||r.wide.some(x=>x.n===n))k='cut';}
-        row.classList.toggle('w-hid',k==='hid');row.classList.toggle('w-cut',k==='cut');
-        let wn=row.querySelector(':scope > .vwn');
-        if(k){if(!wn){wn=document.createElement('div');wn.className='vwn';row.insertBefore(wn,row.children[1]||null);}
-          wn.classList.add('warn-ic');wn.textContent=k==='hid'?'Bị che hoàn toàn — không hiện trên màn hình':'Hiện không đầy đủ — bị cắt / tràn khỏi màn hình';}
-        else if(wn)wn.remove();
-      });
-    });
-    autoPanel();
-  }
-  /* Bảng gợi ý tự chia màn: có màn tràn > 3 tin không hiện được, hoặc màn (không phải màn cuối) trống quá nửa */
-  let autoDismiss='';
-  function autoPanel(){
-    const el=$('vAuto');if(!el)return;
-    const chk=(window.chkGet&&window.chkGet())||[],over=[],empty=[],total=chk.length;
-    chk.forEach((r,i)=>{if(!r)return;
-      if(r.hidden.length+r.cut.length>3)over.push(i+1);
-      else if(i<total-1&&r.empty>0.5)empty.push(i+1);});
-    const sig=over.join(',')+'|'+empty.join(',');
-    if((!over.length&&!empty.length)||sig===autoDismiss){el.hidden=true;el.innerHTML='';el.dataset.k='';return;}
-    if(el.dataset.k===sig&&!el.hidden)return;
-    el.dataset.k=sig;el.hidden=false;
-    const parts=[];
-    if(over.length)parts.push('Màn '+over.join(', ')+' có trên 3 tin không hiện được');
-    if(empty.length)parts.push('Màn '+empty.join(', ')+' còn trống hơn một nửa');
-    el.innerHTML=`<span>💡 ${parts.join('; ')}. Bạn có muốn app tự chia lại các màn?</span>`
-      +(over.length?`<button type="button" onclick="vis.autoAll()">${IC.split} Tách các màn tràn</button>`:'')
-      +(empty.length?`<button type="button" onclick="vis.reflow()">${IC.join} Chia lại toàn bộ</button>`:'')
-      +`<button type="button" class="vsug-auto" onclick="vis.dismissAuto('${sig}')">Để sau</button>`;
-  }
-  window.visPaint=paint;
   /* Kịch bản / giao diện / tên nhân vật bị đổi từ bên ngoài (nạp mẫu, hoàn tác, đặt lại…) → dựng lại */
   window.visSync=()=>{
     if(!box().classList.contains('on')||sig()===built)return;
-    if(!built||JSON.parse(built)[0]!==ta().value){rxOpen=rpOpen=stOpen=-1;colS.clear();}
-    const y=box().scrollTop;build();box().scrollTop=y;
+    if(!built||JSON.parse(built)[0]!==ta().value)rxOpen=rpOpen=stOpen=-1;
+    build();
   };
-  /* Tiêu đề màn hình đang dính mép trên: vuông góc để không lộ nội dung phía sau (class riêng 'vscr-stuck') */
-  function vStuck(){const t=box().getBoundingClientRect().top;box().querySelectorAll('.vscr').forEach(sc=>sc.classList.toggle('vscr-stuck',!sc.classList.contains('col')&&sc.getBoundingClientRect().top<t-0.5));}
-  box().addEventListener('scroll',vStuck,{passive:true});
   const edit=(i,f)=>{L=Ops.patch(L,i,f);sync();};
   const measurable=()=>{const b=document.querySelector('#previewArea .phone-mockup .chat-body');return !!(b&&b.offsetHeight)&&typeof renderChat==='function'&&typeof checkScreens==='function';};
   /* tách lặp lại: dựng lại bản xem trước, đo, ngắt tại tin đầu tiên không còn chỗ, cho tới khi màn này vừa */
@@ -4273,19 +4160,12 @@ window.ScriptOps=(function(){
     }
     return made;
   }
-  /* Sau khi gắn/tách: dựng lại, đo ngay, rồi chạy xuống tin đầu tiên không đủ chỗ của màn si và gợi ý tách từ đó */
+  /* Sau khi gắn/tách: dựng lại, đo ngay, báo nếu màn si vẫn còn tin không đủ chỗ */
   function chase(si,msg){
-    colS.delete(si);
-    const ok=measurable();
-    if(ok){renderChat();checkScreens();}
-    window._vsugFocus=si;build();
-    if(ok)window._vsugFocus=-1;else setTimeout(()=>{if(window._vsugFocus===si)window._vsugFocus=-1;},2500);
-    const p=(pivots()||[])[si];
-    if(!p){
-      const sec=box().querySelector('.vscr[data-s="'+si+'"]');
-      if(sec){sec.classList.add('vflash');setTimeout(()=>sec.classList.remove('vflash'),1300);if(sec.scrollIntoView)sec.scrollIntoView({block:'nearest',behavior:'smooth'});}
-    }
-    if(typeof showToast==='function')showToast(msg+(p?' · tin #'+p.n+' trở xuống không đủ chỗ, đã gợi ý tách từ đó':''));
+    if(measurable()){renderChat();checkScreens();}
+    build();
+    const p=pivots()[si];
+    if(typeof showToast==='function')showToast(msg+(p?' · tin #'+p.n+' trở xuống không đủ chỗ':''));
   }
 
   /* ===== Emoji & Sticker: hộp thoại chọn, tìm kiếm, tải emoji/sticker riêng (đặt tên kiểu Discord) ===== */
@@ -6453,36 +6333,26 @@ window.ScriptOps=(function(){
     sn(i,el){edit(i,o=>{o.sn=el.value.split(',').map(x=>x.trim()).filter(Boolean);});},
     del(i){L=Ops.del(L,i);sync();build();},
     mv(i,d){if(i+d<0||i+d>=L.length)return;L=Ops.move(L,i,d);sync();build();},
-    tg(si){if(colS.has(si))colS.delete(si);else colS.add(si);build();},
-    addScr(){L=ta().value.split('\n');while(L.length&&!L[L.length-1].trim())L.pop();L.push('','===','','['+lastWho(L.length-1)+']: ');sync();build();box().scrollTop=box().scrollHeight;},
+    addScr(){L=ta().value.split('\n');while(L.length&&!L[L.length-1].trim())L.pop();L.push('','===','','['+lastWho(L.length-1)+']: ');sync();build();},
     insScr(si){L=ta().value.split('\n');const S=segs();if(si>=S.length-1){window.vis.addScr();return;}
       const g=S[si],at=g.brk+1,ins=['','['+lastWho(g.brk)+']: ','','==='];
       L=Ops.insert(L,at,ins);
-      const nc=[...colS].map(x=>x>si?x+1:x);colS.clear();nc.forEach(x=>colS.add(x));
       sync();build();
-      const sec=box().querySelector('.vscr[data-s="'+(si+1)+'"]');
-      if(sec){sec.classList.add('vflash');setTimeout(()=>sec.classList.remove('vflash'),1300);if(sec.scrollIntoView)sec.scrollIntoView({block:'nearest',behavior:'smooth'});}
       if(typeof showToast==='function')showToast('Đã thêm màn hình '+(si+2));},
     split(i){L=ta().value.split('\n');const S=segs(),si=S.findIndex(g=>i>=g.a&&i<g.b);if(si<0)return;
       let f=-1;for(let k=S[si].a;k<S[si].b;k++){if(L[k].trim()){f=k;break;}}
       if(i<=f)return;
       const old=L.slice();L.splice(i,0,'===');L=rewire(old,L,k=>k>=i?k+1:k);
-      const nc=[...colS].map(x=>x>si?x+1:x);colS.clear();nc.forEach(x=>colS.add(x));
       sync();chase(si+1,'Đã tách sang màn hình '+(si+2));},
     join(si){L=ta().value.split('\n');const S=segs();if(si<1||si>=S.length)return;
       const b=S[si-1].brk;if(b<0)return;
       const old=L.slice();L.splice(b,1);L=rewire(old,L,k=>k===b?-1:(k>b?k-1:k));
-      const nc=[...colS].filter(x=>x!==si).map(x=>x>si?x-1:x);colS.clear();nc.forEach(x=>colS.add(x));
       sync();chase(si-1,'Đã gắn vào màn hình '+si);},
-    autoSplit(si){
-      if(!measurable()){window.vis.splitN((pivots()[si]||{}).n);return;}
-      const made=fitScreen(si);colS.clear();sync();build();
-      if(made&&typeof showToast==='function')showToast('Đã tách thêm '+made+' màn hình');},
     autoAll(){
       if(!measurable()){if(typeof showToast==='function')showToast('Cần mở khung xem trước để đo');return;}
       let made=0;
       for(let si=0;si<segs(ta().value.split('\n')).length&&si<80;si++)made+=fitScreen(si);
-      colS.clear();sync();build();
+      sync();build();
       if(typeof showToast==='function')showToast(made?'Đã tách thêm '+made+' màn hình':'Các màn đều đã vừa, không cần tách');},
     flow(){ /* dồn lại rồi tách màn cho vừa, không hỏi, không toast */
       if(!measurable())return false;
@@ -6490,23 +6360,8 @@ window.ScriptOps=(function(){
       old.forEach((l,i)=>{if(/^\s*===\s*$/.test(l))map.set(i,-1);else{map.set(i,keep.length);keep.push(l);}});
       L=rewire(old,keep,k=>map.has(k)?map.get(k):-1);ta().value=L.join('\n');
       for(let si=0;si<segs(ta().value.split('\n')).length&&si<80;si++)fitScreen(si);
-      colS.clear();sync();build();return true;},
-    reflow(){
-      const go=()=>{
-        if(!measurable()){if(typeof showToast==='function')showToast('Cần mở khung xem trước để đo');return;}
-        const old=ta().value.split('\n');
-        const keep=[],map=new Map();old.forEach((l,i)=>{if(/^\s*===\s*$/.test(l))map.set(i,-1);else{map.set(i,keep.length);keep.push(l);}});
-        L=rewire(old,keep,k=>map.has(k)?map.get(k):-1);
-        ta().value=L.join('\n');
-        window.vis.autoAll();
-      };
-      if(typeof openConfirm==='function')openConfirm('Chia lại toàn bộ các màn?','Các dòng === sẽ bị bỏ (dòng ==== đã khoá thì giữ), rồi app tự chia lại để mỗi màn chứa được nhiều tin nhất.','Chia lại',go);else go();},
-    dismissAuto(sig){autoDismiss=sig;autoPanel();},
+      sync();build();return true;},
     splitN(n){if(!n)return;L=ta().value.split('\n');const sc=SC(L);for(let i=0;i<L.length;i++){if(sc.meta[i]&&sc.meta[i].n===n){window.vis.split(i);return;}}},
-    delScr(si){const S=segs();if(S.length<2)return;const g=S[si];let a=g.a,b=g.b;
-      if(g.brk>=0)b=g.brk+1;else if(a>0)a=a-1;
-      const go=()=>{const old=L.slice(),n=b-a;L.splice(a,n);L=rewire(old,L,k=>k>=a&&k<b?-1:(k>=b?k-n:k));colS.clear();sync();build();};
-      if(L.slice(g.a,g.b).some(l=>l.trim())&&typeof openConfirm==='function')openConfirm('Xoá màn hình '+(si+1),'Toàn bộ tin nhắn trong màn hình này sẽ bị xoá.','Xoá',go);else go();},
     mvTo(ix,t){const old=L.slice(),set=new Set(ix),sel=[...set].sort((a,b)=>a-b),S=segs(old),ord=[];
       S.forEach((g,si)=>{const own=[];for(let i=g.a;i<g.b;i++)if(!set.has(i))own.push(i);
         if(si===t){let p=own.length;while(p&&!old[own[p-1]].trim())p--;own.splice(p,0,...sel);}
@@ -11215,7 +11070,6 @@ function paintCheck() {
     if (p) { sb.hidden = false; sb.dataset.from = p.n; sb.title = 'Tách sang màn mới từ tin #' + p.n; }
     else { sb.hidden = true; sb.title = ''; }
   });
-  if (typeof window.visPaint === 'function') window.visPaint();
 }
 // ảnh/font tải xong làm đổi chiều cao -> kiểm tra lại
 document.addEventListener('load', e => { if (e.target && e.target.closest && e.target.closest('#previewArea')) scheduleCheck(500); }, true);
@@ -11789,23 +11643,23 @@ document.addEventListener('click', e => {
       en: ['Change language', 'Flip the <b>VI</b> / <b>EN</b> switch to change the <b>whole interface</b> and the chat frame. Try it now.'] },
     { vi: ['Chào mừng đến Fandom Chat Studio', 'Tạo ảnh chat giả từ kịch bản. Bấm <b>Bỏ qua</b> (Esc) để thoát, mở lại bằng nút la bàn.'],
       en: ['Welcome to Fandom Chat Studio', 'Create fake chat screenshots from a script. This tour covers the <b>less obvious</b> features (splitting/joining screens, hidden-message warnings, replies, exporting…). You can <b>Skip</b> at any time (or press Esc) and replay it with the compass button.'] },
-    { sel: '#rawBtnV', tab: 'script', view: 'edit', mode: 'script',
+    { sel: '#rawBtnV', tab: 'script', view: 'edit',
       vi: ['Dán script thô', S(
         'Bấm nút <b>dán</b> (cạnh tab <b>Script</b>), dán chat thô để chuyển thành script: <code>Linh: ahhkdj</code> → <code>[Linh]: ahhkdj</code>.',
         'Nhận cả file, cuộc gọi, ảnh, voice… <code>---</code> sang màn mới. Xem trước rồi bấm <b>Chuyển &amp; áp dụng</b>.')],
       en: ['Paste raw script', S(
         'Tap <b>paste</b> (next to <b>?</b>) and paste raw chat to turn it into a script: <code>Linh: ahhkdj</code> → <code>[Linh]: ahhkdj</code>.',
         'Files, calls, images, voice… are recognized. <code>---</code> starts a new screen. Preview, then tap <b>Convert &amp; apply</b>.')] },
-    { sel: '#visEd, .script-wrap', tab: 'script', view: 'edit', mode: 'visual',
+    { sel: '.script-wrap', tab: 'script', view: 'edit',
       vi: ['1. Soạn tin nhắn', S(
-        'Mỗi hàng là một tin: chọn <b>loại</b>, <b>người gửi</b>, nhập nội dung.',
-        '<b>Trực quan</b> sửa bằng nút, <b>Script</b> gõ chữ. Cả hai dùng chung kịch bản.',
+        'Mỗi dòng trong kịch bản là một tin.',
+        'Gõ chữ ở ô kịch bản, hoặc bấm vào tin trong khung xem trước để sửa bằng nút.',
         '<b>Header &amp; thanh nhập:</b> tên hội thoại, trạng thái, chữ đang soạn, chat mẫu và bộ nhân vật.')],
       en: ['1. Write messages', S(
-        'Each row is a message: pick <b>type</b> and <b>sender</b>, then write.',
-        '<b>Visual</b> edits with buttons, <b>Script</b> with text. Both share one script.',
+        'Each line of the script is one message.',
+        'Type in the script box, or tap a message in the preview to edit it with buttons.',
         '<b>Header &amp; input bar:</b> chat name, status, draft text, sample chat and character sets.')] },
-    { sel: '.script-wrap', tab: 'script', view: 'edit', mode: 'script',
+    { sel: '.script-wrap', tab: 'script', view: 'edit',
       vi: ['Cách dùng Script', S(
         'Mỗi dòng: <code>[Tên]: nội dung</code>. <code>===</code> sang màn mới, <code>[Hôm nay 09:00]</code> là mốc giờ. Thẻ như <code>[react: ❤️]</code> chèn bằng các nút phía trên.',
         '<b>Reply:</b> đặt con trỏ vào tin trả lời, bấm <b>số</b> của tin gốc. Số <b>đỏ</b> = reply sai.',
@@ -11814,20 +11668,6 @@ document.addEventListener('click', e => {
         'Each line: <code>[Name]: text</code>. <code>===</code> starts a new screen, <code>[Hôm nay 09:00]</code> marks time. Insert tags like <code>[react: ❤️]</code> with the buttons above.',
         '<b>Reply:</b> put the cursor on your reply, tap the original’s <b>number</b>. <b>Red</b> = invalid.',
         '<b>?</b> opens the syntax list; tap a card to insert.')] },
-    { sel: '#visEd .vr', tab: 'script', view: 'edit', mode: 'visual',
-      vi: ['Nút trên tin &amp; màn hình', S(
-        '<b>↑ ↓</b> đổi chỗ, <b>+</b> thêm, <b>×</b> xoá. Hàng dưới: trả lời, cảm xúc, đã sửa, trạng thái gửi.',
-        'Bấm tiêu đề màn để <b>thu gọn / mở</b>, <b>×</b> xoá màn, <b>Thêm màn</b> để chèn.')],
-      en: ['Message buttons &amp; screens', S(
-        '<b>↑ ↓</b> move, <b>+</b> add, <b>×</b> delete. Bottom row: reply, reaction, edited, send status.',
-        'Tap a screen title to <b>collapse / expand</b>, <b>×</b> to delete it, <b>Add screen</b> to insert one.')] },
-    { sel: '#visEd .vsplit, #visEd .vjoin', tab: 'script', view: 'edit', mode: 'visual',
-      vi: ['Tách / gắn &amp; tự chia màn', S(
-        '<b>Tách</b> màn từ tin này; ở tin đầu màn thì thành <b>gắn vào màn trước</b>.',
-        '<b>Tự chia các màn tràn</b> chỉ tách màn thiếu chỗ. <b>Chia lại toàn bộ</b> xếp lại từ đầu.')],
-      en: ['Split / join &amp; auto-split', S(
-        '<b>Split</b> a screen from this message; on a screen’s first message it becomes <b>join previous</b>.',
-        '<b>Split overflowing screens</b> only splits full ones. <b>Re-split all</b> starts over.')] },
     { sel: '#previewArea .phone-wrapper .screen-label', view: 'preview',
       vi: ['Cảnh báo tin bị che / bị cắt', '<i class="warn-ic"></i> báo tin không hiện đủ; bấm <b>✂ Tách màn</b>. Viền <b>đỏ</b> = bị che, <b>vàng</b> = bị cắt.'],
       en: ['Hidden / cut-off warnings', '<i class="warn-ic"></i> flags messages that don’t fit; tap <b>✂ Split</b>. <b>Red</b> border = hidden, <b>yellow</b> = cut off.'] },
@@ -11895,7 +11735,7 @@ document.addEventListener('click', e => {
   const MENU = { ask: true, menu: true, vi: ['Hướng dẫn', 'Bạn đã xem phần cơ bản.'], en: ['Guide', 'You have seen the basics.'] };
   BASIC.push(ASK);
   let list = BASIC;
-  let i = 0, on = false, prevTab = 'script', prevVis = true;
+  let i = 0, on = false, prevTab = 'script';
   const $q = id => document.getElementById(id);
   const mobile = () => window.innerWidth <= 900;
   const qsa = sel => { try { return [...document.querySelectorAll(sel)]; } catch (e) { return []; } };
@@ -11957,7 +11797,6 @@ document.addEventListener('click', e => {
     const st = list[i];
     if (st.view && mobile() && typeof setMobileView === 'function') setMobileView(st.view);
     if (st.tab && typeof switchTab === 'function') switchTab(st.tab);
-    if (st.mode && typeof visMode === 'function') visMode(st.mode === 'script' ? 0 : 1);
     if (st.openSel) { const oe = document.querySelector(st.openSel), od = oe && oe.closest('details'); if (od) od.open = true; }
     const c = content(st);
     $q('tourTitle').innerHTML = c.title;
@@ -11998,7 +11837,6 @@ document.addEventListener('click', e => {
     const blk = document.querySelector('#tourRoot .tour-block'); if (blk) blk.style.clipPath = '';
     $q('tourRoot').hidden = true;
     if (typeof switchTab === 'function') switchTab(prevTab);
-    if (typeof visMode === 'function') visMode(prevVis ? 1 : 0);
     if (mobile() && typeof setMobileView === 'function') setMobileView('edit');
   };
   window.startTour = function (manual) {
@@ -12006,7 +11844,6 @@ document.addEventListener('click', e => {
     if (!manual && seen()) return;
     const act = document.querySelector('.tab-btn.active');
     prevTab = act ? act.dataset.tab : 'script';
-    const vb = document.getElementById('vbV'); prevVis = !vb || vb.classList.contains('on');
     if (typeof closeMenus === 'function') closeMenus();
     list = (manual && basicDone()) ? [MENU] : BASIC;
     i = 0; on = true;
@@ -13507,8 +13344,8 @@ input[type=range]::-moz-range-thumb{width:14px;height:14px;border:0;border-radiu
 #presetPop[hidden]{display:none;opacity:0;transform:translateY(6px)}
 @starting-style{#presetPop:not([hidden]){opacity:0;transform:translateY(6px)}}
 .warn-ic::before,i.warn-ic{content:"";display:inline-block;width:1.15em;height:1.15em;margin-right:4px;vertical-align:-.2em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20fill-rule%3D%27evenodd%27%20d%3D%27M10.27%203a2%202%200%200%201%203.46%200l8.5%2015a2%202%200%200%201-1.73%203h-17a2%202%200%200%201-1.73-3zM10.7%208.5v6a1.3%201.3%200%200%200%202.6%200v-6a1.3%201.3%200%200%200-2.6%200zM12%2016.3a1.5%201.5%200%201%200%200%203%201.5%201.5%200%200%200%200-3z%27/%3E%3C/svg%3E") center/contain no-repeat}
-.acc>summary::after,.vscr-h::after,#presetBtn::after,#scToggle::after{content:""!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--text-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;transform:none;transition:transform .18s}
-.acc[open]>summary::after,.vscr:not(.col)>.vscr-h::after,#presetBtn[aria-expanded="true"]::after,#scriptBox:not(.sc-col) #scToggle::after{transform:rotate(180deg)}
+.acc>summary::after,#presetBtn::after,#scToggle::after{content:""!important;flex:none;width:16px!important;height:16px!important;margin:0!important;border:0!important;background:var(--text-muted)!important;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20%3E%3Cpath%20d%3D%27M6%209l6%206%206-6%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%272.4%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27/%3E%3C/svg%3E") center/contain no-repeat!important;transform:none;transition:transform .18s}
+.acc[open]>summary::after,#presetBtn[aria-expanded="true"]::after,#scriptBox:not(.sc-col) #scToggle::after{transform:rotate(180deg)}
 details.closing>summary::after{transform:none!important}
 #scToggle svg{display:none}
 /* thanh xuất phía dưới: nút Xuất gọn theo chữ, không đẩy tràn hai bên */
@@ -13517,8 +13354,6 @@ details.closing>summary::after{transform:none!important}
 .preview-foot>#btnAllFoot{flex:1 1 0;min-width:0;justify-content:center;white-space:nowrap}
 /* máy tính đã có nút ở cột trái nên bỏ thanh dưới khung xem trước */
 @media (min-width:900px){.preview-foot{display:none!important}}
-#vAuto:not([hidden]):has([onclick="vis.reflow()"])~.vtools [onclick="vis.reflow()"]{display:none}
-#vAuto:not([hidden]):has([onclick="vis.autoAll()"])~.vtools [onclick="vis.autoAll()"]{display:none}
 </style>
 <script type="text/fcs">
 /* Hiệu ứng mở / đóng cho các khối gập */
@@ -13555,21 +13390,7 @@ details.closing>summary::after{transform:none!important}
     if (open) slide(b, from, to);
     else { ts(); slide(b, from, to, ts); }
   };
-  if (window.vis && window.vis.tg) {
-    const tg = window.vis.tg.bind(window.vis);
-    const find = i => document.querySelector('.vscr[data-s="' + i + '"]');
-    window.vis.tg = function (i) {
-      const sec = find(i);
-      if (!sec || still.matches) return tg(i);
-      if (running.get(sec)) return;
-      const head = sec.querySelector('.vscr-h').offsetHeight + 2, from = sec.offsetHeight;
-      if (sec.classList.contains('col')) {
-        tg(i);
-        const n = find(i);
-        if (n) slide(n, from, n.offsetHeight);
-      } else slide(sec, from, head, () => tg(i));
-    };
-  }
+
 })();
 /* tô phần đã kéo của thanh trượt, kể cả khi giá trị được đặt bằng code */
 (function () {
@@ -13771,9 +13592,8 @@ body.ez #ezUI{display:flex}body.ez #tourRoot{display:none!important}#confirmModa
 #ezUI #ezTypes .g button.ezb span{display:none}
 #ezUI #ezTypes .g button.ezb svg{width:21px;height:21px}
 }
-#ezUI button.ezb.iconly span{display:none}
-#ezUI button.ezb.iconly,.ezback{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;padding:0}
-#ezUI button.ezb.iconly svg,.ezback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ezback{display:inline-grid;place-items:center;flex:none;width:36px;height:36px;padding:0}
+.ezback svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ezback.at-preview{display:none}
 @media(max-width:899px){.ezback.at-preview{display:inline-grid}}
 #ezTour{animation:ezFade .25s ease-out}@keyframes ezFade{from{opacity:0}}
@@ -14828,6 +14648,32 @@ const proAutoB=btn('Tự xếp',()=>setProAuto(!proAuto),proBar,'ezauto','stair'
 btn('Chọn nhiều',()=>setPicking(!picking),proBar,'','check2');
 btn('Kiểu tin',()=>openTypes(),proBar,'','chat');
 setProAuto(proAuto,true);
+/* còn chỗ thì đưa 3 nút lên chung hàng với thanh thu phóng: đủ chữ → bỏ chữ "Thu phóng" → chỉ còn icon → hết chỗ mới xuống hàng riêng */
+function fitPro(){
+  const bar=document.querySelector('.preview-toolbar');
+  if(!bar||!bar.clientWidth||document.body.classList.contains('ez'))return;
+  const zoom=bar.querySelector('.zoom-controls'),group=bar.querySelector('.export-group'),lab=zoom.querySelector('span');
+  const px=v=>parseFloat(v)||0,cs=getComputedStyle(bar),room=bar.clientWidth-px(cs.paddingLeft)-px(cs.paddingRight)-2*px(cs.columnGap);
+  const kids=[...group.children].filter(e=>e.offsetWidth&&getComputedStyle(e).position!=='absolute');
+  const gw=kids.reduce((n,e)=>n+(e.id==='presetBtn'?170:e.offsetWidth),0)+px(getComputedStyle(group).columnGap)*Math.max(0,kids.length-1);
+  const narrow=innerWidth<900,labW=narrow?0:lab.scrollWidth+px(getComputedStyle(zoom).columnGap);
+  bar.classList.remove('nozl');
+  const zw=narrow?170:[...zoom.children].reduce((n,e)=>n+e.offsetWidth,0)+px(getComputedStyle(zoom).columnGap)*2;
+  proBar.classList.add('inl');proBar.classList.remove('mini');
+  const full=proBar.scrollWidth;proBar.classList.add('mini');const mini=proBar.scrollWidth;
+  const free=room-zw-gw-2; /* chừa 2px sai số làm tròn */
+  const mode=full<=free?'full':full<=free+labW?'nolab':mini<=free?'ico':mini<=free+labW?'iconolab':'row';
+  proBar.classList.toggle('mini',mode==='ico'||mode==='iconolab');
+  bar.classList.toggle('nozl',mode==='nolab'||mode==='iconolab');
+  if(mode==='row'){proBar.classList.remove('inl');if(proBar.nextSibling!==home)home.before(proBar);}
+  else{if(proBar.parentElement!==bar)bar.insertBefore(proBar,group);bar.classList.remove('two-row');}
+}
+{let raf=0;const later=()=>{cancelAnimationFrame(raf);raf=requestAnimationFrame(fitPro);};
+const ro=new ResizeObserver(later),tb=document.querySelector('.preview-toolbar');
+if(tb){ro.observe(tb);const pill=document.getElementById('innerOnlyPill');if(pill)ro.observe(pill);}
+new MutationObserver(later).observe(proBar,{subtree:true,childList:true,characterData:true});
+new MutationObserver(later).observe(document.body,{attributes:true,attributeFilter:['class']});
+addEventListener('resize',later);document.fonts?.ready.then(later);later();setTimeout(later,600);}
 /* ô nhắn tin và thanh Chọn nhiều nằm liền dưới khung xem trước, không chừa khe */
 const compAt=document.createComment('comp'),selAt=document.createComment('sel');comp.before(compAt);sb.before(selAt);
 function dock(){
@@ -14990,6 +14836,11 @@ body.ez #ezPro{display:none}
 #ezPro{container-type:inline-size;flex-wrap:nowrap}
 @container (max-width:360px){#ezPro button span{display:none}#ezPro button{justify-content:center;min-width:44px}}
 #ezPro button[aria-pressed="true"]{color:var(--accent-strong);background:var(--accent-soft);border-color:var(--accent)}
+#ezPro.inl{container-type:normal;flex:none;margin-left:auto;padding:0;gap:6px;background:none;border:0}
+#ezPro.inl button{white-space:nowrap}
+#ezPro.mini button{justify-content:center;min-width:38px;padding:6px 9px}
+#ezPro.mini button span{display:none}
+.preview-toolbar.nozl .zoom-controls>span:first-child{display:none}
 #ezPro svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 body:not(.ez) :is(#ezComp,#ezSel){flex:none;position:relative;z-index:6}
 body:not(.ez) #ezComp button.ezb.main{font:600 13px Inter,sans-serif;background:var(--accent);border:1px solid var(--accent);color:var(--bg-canvas);border-radius:var(--radius-sm);padding:8px 12px;cursor:pointer}
